@@ -42,3 +42,23 @@ Unit tests use jsdom and mocked export adapters. Browser tests use actual layout
 `npm run build` outputs the demo application to `demo-dist/`. `npm run build-component` outputs `dist/vue-orgchart.js`, `dist/vue-orgchart.cjs`, `dist/vue-orgchart.css` and declarations. Vue stays external, export libraries stay as dynamic imports, and demo-only OpenLayers code is not included in the library. `npm pack --dry-run` should list only distribution and package documentation/license files.
 
 The gate runs lint, typecheck, unit coverage, both builds and all browser tests. Run `npm audit --omit=dev` to check published runtime dependencies separately from build/test tooling. Coverage reports describe observed coverage, not a claim that every browser/version or all private native OrgChart internals are identical. Cross-browser Firefox/WebKit and device-specific performance are not currently release gates.
+
+## Publishing To npm
+
+In the npm settings for `vue-organization-chart`, add a GitHub Actions Trusted Publisher for owner `dabeng`, repository `vue-orgchart`, and workflow filename `publish.yaml`. Leave the environment field empty. The workflow uses OIDC and does not need an npm token secret.
+
+Once the publishing workflow is merged, tag the release commit. The repository already declares `2.0.0` in `package.json`, so the first release with this workflow does not need a version bump:
+
+```sh
+git tag v2.0.0
+git push origin v2.0.0
+```
+
+For subsequent releases, run `npm version patch` (or `minor` or `major`) on a clean worktree to update the package and lockfile, commit them, and create the matching tag. Push the release commit and then the new tag. For example, after a patch bump from `2.0.0`:
+
+```sh
+git push origin HEAD
+git push origin v2.0.1
+```
+
+The tag must be `v` followed by the exact stable version in `package.json`. The CI workflow runs the same checks on branch pushes, pull requests, and release tags. Only a matching release tag that passes those checks publishes the resulting archive to npm with provenance.
