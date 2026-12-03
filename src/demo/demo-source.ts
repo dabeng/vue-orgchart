@@ -282,8 +282,8 @@ const city = computed(() => selected.value?.city as string | undefined)`)
   const toolbarMarkup = action?.toolbar ? '\n  ' + action.toolbar : controlsBeforeChart ? controlMarkup : ''
   const code = `<script setup lang="ts">
 import { ${imports.join(', ')} } from 'vue'
-import OrgChart, { ${chartImports.length ? chartImports.join(', ') + ', ' : ''}type ChartOptions, type Datasource, type OrgChartInstance, type OrgNode } from 'vue-organization-chart'
-import 'vue-organization-chart/style.css'
+import OrgChart, { ${chartImports.length ? chartImports.join(', ') + ', ' : ''}type ChartOptions, type Datasource, type OrgChartInstance, type OrgNode } from '@dabeng/vue-orgchart'
+import '@dabeng/vue-orgchart/style.css'
 import './demo.css'
 ${extraImports.join('\n')}
 

@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: ['**']
+    branches: ['**', '!gh-pages']
     tags: ['v*']
   pull_request:
 
@@ -41,7 +41,7 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/')
         with:
           name: npm-package
-          path: ${{ runner.temp }}/vue-organization-chart-*.tgz
+          path: ${{ runner.temp }}/dabeng-vue-orgchart-*.tgz
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
         if: always()

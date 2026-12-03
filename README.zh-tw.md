@@ -20,8 +20,8 @@ npm run dev
 ```vue
 <script setup lang="ts">
 import { shallowRef } from 'vue'
-import OrgChart from 'vue-organization-chart'
-import 'vue-organization-chart/style.css'
+import OrgChart from '@dabeng/vue-orgchart'
+import '@dabeng/vue-orgchart/style.css'
 const data = shallowRef({ id: '1', name: '總經理', children: [{ id: '2', name: '部門經理' }] })
 </script>
 <template><OrgChart v-model:data="data" pan zoom minimap draggable /></template>
@@ -36,8 +36,8 @@ const data = shallowRef({ id: '1', name: '總經理', children: [{ id: '2', name
 ```vue
 <script setup lang="ts">
 import { reactive, shallowRef, useTemplateRef } from 'vue'
-import OrgChart, { type ChartOptions, type OrgChartInstance, type OrgNode } from 'vue-organization-chart'
-import 'vue-organization-chart/style.css'
+import OrgChart, { type ChartOptions, type OrgChartInstance, type OrgNode } from '@dabeng/vue-orgchart'
+import '@dabeng/vue-orgchart/style.css'
 const chart = useTemplateRef<OrgChartInstance>('chart')
 const data = shallowRef<OrgNode>({ id: 'company', name: 'Company',
   children: [{ id: 'engineering', name: 'Engineering' }] })

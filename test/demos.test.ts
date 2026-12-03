@@ -37,7 +37,7 @@ describe('demo catalogue', () => {
       if (typeof value !== 'function') expect(files[0]!.code).toContain(`${key}: ${JSON.stringify(value)}`)
       else expect(files[0]!.code).not.toContain(`${key}: undefined`)
     }
-    expect(files[0]!.code).toContain("from 'vue-organization-chart'")
+    expect(files[0]!.code).toContain("from '@dabeng/vue-orgchart'")
     expect(files[0]!.code).not.toContain('buildDemo(')
     if (demo.kind === 'large') expect(files.map(file => file.code).join('').length).toBeLessThan(4000)
   })

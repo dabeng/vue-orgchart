@@ -15,7 +15,7 @@ const element = ref<HTMLElement | null>(null)
 let map: Map | undefined
 const controller = new AbortController()
 onMounted(async () => {
-  const response = await fetch('/data/world.geojson', { signal: controller.signal }).catch(() => null)
+  const response = await fetch(`${import.meta.env.BASE_URL}data/world.geojson`, { signal: controller.signal }).catch(() => null)
   if (!response?.ok || controller.signal.aborted || !element.value) return
   const features = new GeoJSON().readFeatures(await response.json(), { featureProjection: 'EPSG:3857' })
   if (controller.signal.aborted) return

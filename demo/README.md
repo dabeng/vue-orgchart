@@ -1,5 +1,7 @@
 # Demo Catalogue
 
+Open the [live demo](https://dabeng.github.io/vue-orgchart/).
+
 Run `npm ci` and `npm run dev`. Open `http://127.0.0.1:5173/#/ID` using the IDs below. All 46 source OrgChart demo pages have an equivalent scenario.
 
 The demo application lives in [src/demo](../src/demo/), separate from the published chart library in [src/components](../src/components/):
@@ -58,3 +60,13 @@ The demo application lives in [src/demo](../src/demo/), separate from the publis
 | `options-hybrid-navigation` | Vertical + navigation/minimap |
 
 Family and export portraits are copied from the original repository into `public/avatar/`. JSON fixtures and schematic map geometry live in `public/data/`. There are no third-party image/tile requests. Use hash routes when serving `demo-dist/`; historical native `.html` paths require the server's SPA fallback. Test commands and limitations are described in [Testing](../docs/testing.md).
+
+## GitHub Pages Deployment
+
+With dependencies installed and Git push access to `origin`, run:
+
+```sh
+npm run deploy:demo
+```
+
+This builds the current working tree and pushes only the generated site to `origin/gh-pages`. It does not change the current branch or publish to npm. After the first push creates `gh-pages`, set **Settings > Pages** to **Deploy from a branch > gh-pages > / (root)** once. Subsequent deployments use the same command.

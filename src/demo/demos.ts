@@ -198,7 +198,7 @@ export function buildDemo(id: string): { data: Datasource; options: ChartOptions
   if (id === 'color-coded') options.chartClass = 'color-coded'
   if (id === 'custom-icons') options.icons = { theme: 'demo-icon', parentNode: 'icon-parent', collapsed: 'icon-plus', expanded: 'icon-minus', expandToUp: 'icon-up', collapseToDown: 'icon-down', collapseToLeft: 'icon-left', expandToRight: 'icon-right' }
   if (id === 'option-createNode') options.createNode = (element, node) => { const tag = document.createElement('span'); tag.className = 'node-tag'; tag.textContent = `ID ${node.id}`; element.append(tag) }
-  if (id === 'custom-template' || id === 'options-horizontal-template') options.nodeTemplate = node => h('div', { class: 'employee-template' }, [h('img', { src: `/avatar/${node.id}.jpg`, alt: '', crossorigin: 'anonymous' }), h('div', [h('strong', String(node.name)), h('small', String(node.title)), h('a', { href: `mailto:employee${node.id}@example.com` }, 'Email')])])
+  if (id === 'custom-template' || id === 'options-horizontal-template') options.nodeTemplate = node => h('div', { class: 'employee-template' }, [h('img', { src: `${import.meta.env.BASE_URL}avatar/${node.id}.jpg`, alt: '', crossorigin: 'anonymous' }), h('div', [h('strong', String(node.name)), h('small', String(node.title)), h('a', { href: `mailto:employee${node.id}@example.com` }, 'Email')])])
   if (id === '10000-nodes') {
     let nextId = 1
     const node = () => { const id = `n${nextId++}`; return { id, name: id } }

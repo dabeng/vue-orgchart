@@ -41,13 +41,13 @@ Open the URL printed by Vite, normally `http://127.0.0.1:5173`. Each example is 
 
 ## Usage
 
-Build this checkout with `npm run build-component`, then use its package exports. Version 2.0.0 in this checkout has not been published by this change; npm installations resolve whatever version the registry currently provides.
+Once the scoped package is published, install it with `npm install @dabeng/vue-orgchart`. To use this checkout before publication, build it with `npm run build-component`, then use its package exports.
 
 ```vue
 <script setup lang="ts">
 import { shallowRef, useTemplateRef } from 'vue'
-import OrgChart, { type OrgNode, type OrgChartInstance } from 'vue-organization-chart'
-import 'vue-organization-chart/style.css'
+import OrgChart, { type OrgNode, type OrgChartInstance } from '@dabeng/vue-orgchart'
+import '@dabeng/vue-orgchart/style.css'
 
 const chart = useTemplateRef<OrgChartInstance>('chart')
 const data = shallowRef<OrgNode>({
@@ -116,8 +116,8 @@ No relationship metadata is required. Controls describe loaded relations. Errors
 ```vue
 <script setup lang="ts">
 import { reactive, shallowRef, useTemplateRef } from 'vue'
-import OrgChart, { type ChartOptions, type OrgChartInstance, type OrgNode } from 'vue-organization-chart'
-import 'vue-organization-chart/style.css'
+import OrgChart, { type ChartOptions, type OrgChartInstance, type OrgNode } from '@dabeng/vue-orgchart'
+import '@dabeng/vue-orgchart/style.css'
 
 const chart = useTemplateRef<OrgChartInstance>('chart')
 const data = shallowRef<OrgNode>({ id: 'company', name: 'Company',
@@ -590,7 +590,7 @@ Import helpers directly from the package, not through the component ref. Inputs 
 | `OrgChart` | Named component export; also the default export, with optional app.use registration. |
 
 ```ts
-import { flatToFamily, type Datasource } from 'vue-organization-chart'
+import { flatToFamily, type Datasource } from '@dabeng/vue-orgchart'
 import { shallowRef } from 'vue'
 const familyData = shallowRef<Datasource>(flatToFamily([
   { id: 'mother', family_id: 'parents', parent_id: null, name: 'Mother' },

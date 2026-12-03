@@ -30,8 +30,8 @@ npm run check
 ```vue
 <script setup lang="ts">
 import { shallowRef, useTemplateRef } from 'vue'
-import OrgChart, { type OrgNode, type OrgChartInstance } from 'vue-organization-chart'
-import 'vue-organization-chart/style.css'
+import OrgChart, { type OrgNode, type OrgChartInstance } from '@dabeng/vue-orgchart'
+import '@dabeng/vue-orgchart/style.css'
 
 const chart = useTemplateRef<OrgChartInstance>('chart')
 const data = shallowRef<OrgNode>({
@@ -61,8 +61,8 @@ const data = shallowRef<OrgNode>({
 ```vue
 <script setup lang="ts">
 import { reactive, shallowRef, useTemplateRef } from 'vue'
-import OrgChart, { type ChartOptions, type OrgChartInstance, type OrgNode } from 'vue-organization-chart'
-import 'vue-organization-chart/style.css'
+import OrgChart, { type ChartOptions, type OrgChartInstance, type OrgNode } from '@dabeng/vue-orgchart'
+import '@dabeng/vue-orgchart/style.css'
 const chart = useTemplateRef<OrgChartInstance>('chart')
 const data = shallowRef<OrgNode>({ id: 'company', name: 'Company',
   children: [{ id: 'engineering', name: 'Engineering' }] })

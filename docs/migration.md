@@ -4,7 +4,7 @@ Version 2 is a major rewrite. Vue 2 and Vue CLI are removed. Vue 3.5+ is a peer 
 
 ## From The Old Vue Component
 
-Keep `import OrgChart from 'vue-organization-chart'`, local component registration, `:datasource` and `@node-click`. Change stylesheet import to `vue-organization-chart/style.css`. Replace Vue 2 `slot-scope` with `#default="{ nodeData }"` or `#node`. Use `createApp` and `app.use`, not `new Vue`/`Vue.use`. `OrganizationChartContainer.vue` remains an internal compatibility entry, but package exports are the supported import surface.
+The Vue 3 package is published under `@dabeng/vue-orgchart` rather than `vue-organization-chart`. Update the dependency and use `import OrgChart from '@dabeng/vue-orgchart'` and `import '@dabeng/vue-orgchart/style.css'`. Keep local component registration, `:datasource` and `@node-click`. Replace Vue 2 `slot-scope` with `#default="{ nodeData }"` or `#node`. Use `createApp` and `app.use`, not `new Vue`/`Vue.use`. `OrganizationChartContainer.vue` remains an internal compatibility entry, but package exports are the supported import surface.
 
 Use `data` or `v-model:data` for new code. The model clones inputs; editing will not mutate the object you supplied. Save `getHierarchy(true)`/`getFlatDatasource()`. Both `v-model:data` and `v-model:datasource` emit after structural mutations.
 

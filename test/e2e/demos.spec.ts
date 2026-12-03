@@ -219,7 +219,7 @@ for (const demo of demos) {
     await expect(page.locator('.view-heading').getByText(demo.subtitle, { exact: true })).toBeVisible()
     const source = page.getByRole('region', { name: 'Source code' })
     await expect(source.getByRole('tab', { name: `${demo.id}.vue`, exact: true })).toHaveAttribute('aria-selected', 'true')
-    await expect(source.getByRole('tabpanel')).toContainText("from 'vue-organization-chart'")
+    await expect(source.getByRole('tabpanel')).toContainText("from '@dabeng/vue-orgchart'")
     await expect(page.locator('html')).toHaveAttribute('lang', 'en')
     await expect(page.locator('body')).not.toContainText(/[\u3400-\u9fff]/u)
     const labels = await page.locator('[aria-label], [title], [placeholder]').evaluateAll(elements => elements.flatMap(element => ['aria-label', 'title', 'placeholder'].map(attribute => element.getAttribute(attribute) ?? '')).join('\n'))

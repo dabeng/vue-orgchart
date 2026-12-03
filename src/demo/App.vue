@@ -10,6 +10,7 @@ import type { ChartOptions, Datasource, Direction, OrgNode } from '../components
 import type { OrgChartInstance } from '../components/useChart'
 import './app.css'
 import './compact.css'
+const baseUrl = import.meta.env.BASE_URL
 const GeoMap = defineAsyncComponent(() => import('./GeoMap.vue'))
 function routeId() { return location.hash.replace(/^#\/?/, '') || new URLSearchParams(location.search).get('demo') || location.pathname.match(/\/demo\/([^/]+)\.html$/)?.[1] || 'local-datasource' }
 const currentId = ref(routeId()); const chart = ref<OrgChartInstance | null>(null)
@@ -85,7 +86,7 @@ async function openDemo() {
   }
   if (configuration.demo.kind === 'remote') {
     pending.value = true
-    try { const response = await fetch('/data/company.json', { signal: controller.signal }); if (!response.ok) throw new Error(`HTTP ${response.status}`); const data = await response.json(); if (!controller.signal.aborted) { datasource.value = data; sourceEditor.value = JSON.stringify(data, null, 2) } }
+    try { const response = await fetch(`${baseUrl}data/company.json`, { signal: controller.signal }); if (!response.ok) throw new Error(`HTTP ${response.status}`); const data = await response.json(); if (!controller.signal.aborted) { datasource.value = data; sourceEditor.value = JSON.stringify(data, null, 2) } }
     catch (value) { if (!controller.signal.aborted) error.value = value instanceof Error ? value.message : String(value) }
     finally { if (loadController === controller) pending.value = false }
   }
@@ -133,7 +134,7 @@ async function requestChildren(node: OrgNode) {
   if (id == null || !instance || state.children.has(id)) return
   await run(async () => {
     const loaded = await instance.loadChildren(id, async (_data, signal) => {
-      const response = await fetch('/data/children.json', { signal }); if (!response.ok) throw new Error(`HTTP ${response.status}`)
+      const response = await fetch(`${baseUrl}data/children.json`, { signal }); if (!response.ok) throw new Error(`HTTP ${response.status}`)
       const children = await response.json() as OrgNode[]
       function unique(record: OrgNode): OrgNode { return { ...record, id: `${id}-${record.id}`, children: record.children ? (record.children as OrgNode[]).map(unique) : undefined } }
       return children.map(unique)
@@ -147,7 +148,7 @@ async function requestAncestors() {
   state.ancestors = 'loading'
   await run(async () => {
     try {
-      const response = await fetch('/data/ancestors.json', { signal }); if (!response.ok) throw new Error(`HTTP ${response.status}`)
+      const response = await fetch(`${baseUrl}data/ancestors.json`, { signal }); if (!response.ok) throw new Error(`HTTP ${response.status}`)
       const data = await response.json()
       if (!signal.aborted) { instance.addAncestors(data, 'ancestor-2'); state.ancestors = 'loaded' }
     } catch (value) { if (!signal.aborted) throw value }
@@ -215,7 +216,7 @@ onBeforeUnmount(() => { loadController?.abort(); window.removeEventListener('has
       <div v-if="pending" class="loading-banner" role="status">Loading</div>
       <div v-else-if="currentDemo.kind === 'large'" class="loading-banner" role="status">{{ largeInitialized ? 'Initialization completed. Check the browser console for timing details.' : 'Initializing chart...' }}</div>
       <OrgChart :key="currentDemo.kind === 'large' ? largeRun : currentId" ref="chart" :data="datasource" v-bind="chartOptions" class="demo-chart" :class="{ 'demo-report-active': reportActive && path.length, 'demo-large-chart': currentDemo.kind === 'large' }" @init="onInit" @node-click="select" @deselect="deselect" @change="refresh" @show="refresh" @hide="refresh">
-        <template v-if="portraitSlot" #default="{ nodeData, loading }"><div class="portrait-node"><img v-if="currentDemo.kind !== 'loading'" :src="`/avatar/${nodeData.id}.jpg`" :alt="String(nodeData.name)" crossorigin="anonymous" /><strong>{{ nodeData.name }}</strong><span>{{ nodeData.title }}</span><div v-if="currentDemo.kind === 'family-tags'" class="property-tags"><span>{{ nodeData.gender }}</span><span v-if="nodeData.outsider">Spouse</span></div><button v-if="currentDemo.kind === 'loading'" class="load-button" :disabled="loading || onDemand.children.has(nodeData.id!)" @click.stop="requestChildren(nodeData)"><Check v-if="onDemand.children.has(nodeData.id!)" :size="13" /><Plus v-else :size="13" />{{ loading ? 'Loading' : onDemand.children.has(nodeData.id!) ? 'Children loaded' : 'Load children' }}</button></div></template>
+        <template v-if="portraitSlot" #default="{ nodeData, loading }"><div class="portrait-node"><img v-if="currentDemo.kind !== 'loading'" :src="`${baseUrl}avatar/${nodeData.id}.jpg`" :alt="String(nodeData.name)" crossorigin="anonymous" /><strong>{{ nodeData.name }}</strong><span>{{ nodeData.title }}</span><div v-if="currentDemo.kind === 'family-tags'" class="property-tags"><span>{{ nodeData.gender }}</span><span v-if="nodeData.outsider">Spouse</span></div><button v-if="currentDemo.kind === 'loading'" class="load-button" :disabled="loading || onDemand.children.has(nodeData.id!)" @click.stop="requestChildren(nodeData)"><Check v-if="onDemand.children.has(nodeData.id!)" :size="13" /><Plus v-else :size="13" />{{ loading ? 'Loading' : onDemand.children.has(nodeData.id!) ? 'Children loaded' : 'Load children' }}</button></div></template>
       </OrgChart>
       <GeoMap v-if="currentDemo.kind === 'map'" :coordinates="selectedCoordinates" :city="selectedCity" />
       <section class="edit-section">

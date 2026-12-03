@@ -45,18 +45,19 @@ The gate runs lint, typecheck, unit coverage, both builds and all browser tests.
 
 ## Publishing To npm
 
-In the npm settings for `vue-organization-chart`, add a GitHub Actions Trusted Publisher for owner `dabeng`, repository `vue-orgchart`, and workflow filename `publish.yaml`. Leave the environment field empty. The workflow uses OIDC and does not need an npm token secret.
-
-Once the publishing workflow is merged, tag the release commit. The repository already declares `2.0.0` in `package.json`, so the first release with this workflow does not need a version bump:
+`@dabeng/vue-orgchart` is a separate npm package from `vue-organization-chart` and does not inherit its Trusted Publisher. If the scoped package does not exist yet, sign in to npm with access to the `@dabeng` scope, install the Playwright browser as above, and publish its initial version locally:
 
 ```sh
-git tag v2.0.0
-git push origin v2.0.0
+npm run check
+npm publish --access public
 ```
 
-For subsequent releases, run `npm version patch` (or `minor` or `major`) on a clean worktree to update the package and lockfile, commit them, and create the matching tag. Push the release commit and then the new tag. For example, after a patch bump from `2.0.0`:
+In the npm settings for `@dabeng/vue-orgchart`, add a GitHub Actions Trusted Publisher for owner `dabeng`, repository `vue-orgchart`, and workflow filename `publish.yaml`. Leave the environment field empty and allow direct `npm publish`. The workflow uses OIDC and does not need an npm token secret.
+
+For subsequent releases, run `npm version patch` (or `minor` or `major`) on a clean worktree to update the package and lockfile, commit them, and create the matching tag. Push the release commit and then the new tag. For example, after publishing `2.0.0` locally:
 
 ```sh
+npm version patch
 git push origin HEAD
 git push origin v2.0.1
 ```
