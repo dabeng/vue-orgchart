@@ -188,7 +188,7 @@ onBeforeUnmount(() => { loadController?.abort(); window.removeEventListener('has
     <aside id="demo-sidebar" class="sidebar" :class="{ open: sidebarOpen }">
       <div class="sidebar-heading"><strong>Demos</strong><span>{{ demos.length }}</span><button class="icon-button mobile-menu" title="Close demos" aria-label="Close demos" @click="sidebarOpen = false"><X :size="16" /></button></div>
       <label class="search-field"><Search :size="16" /><input v-model="search" placeholder="Search demos" aria-label="Search demos" /></label>
-      <nav aria-label="Demos"><section v-for="group in groups" :key="group.category"><h2>{{ group.category }}</h2><a v-for="demo in group.demos" :key="demo.id" :href="`#/${demo.id}`" :class="{ active: currentId === demo.id }" :aria-current="currentId === demo.id ? 'page' : undefined">{{ demo.name }}<ArrowRight v-if="currentId === demo.id" :size="14" /></a></section></nav>
+      <nav aria-label="Demos"><section v-for="group in groups" :key="group.category"><h2>{{ group.category }}</h2><a v-for="demo in group.demos" :key="demo.id" :href="`#/${demo.id}`" :class="{ active: currentId === demo.id }" :aria-current="currentId === demo.id ? 'page' : undefined">{{ demo.name }}</a></section></nav>
     </aside>
     <main class="main-panel">
       <div class="view-heading">
