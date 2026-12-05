@@ -19,6 +19,11 @@ const responsiveViewport = window.matchMedia(responsiveViewportQuery)
 const currentDemo = computed(() => demos.find(demo => demo.id === currentId.value) ?? demos[0]!)
 const reloadIndex = ref(0)
 const search = ref(''); const filter = ref(''); const selected = ref<OrgNode | null>(null)
+const demoSearchInput = ref<HTMLInputElement | null>(null)
+function clearDemoSearch() {
+  search.value = ''
+  demoSearchInput.value?.focus()
+}
 const sidebarOpen = ref(false); const inspectorTab = ref('hierarchy'); const snapshot = shallowRef<OrgNode | OrgNode[][] | string | null>(null)
 const sidebarCollapsed = ref(false)
 const sidebarToggleLabel = computed(() => sidebarCollapsed.value ? 'Expand demos' : 'Collapse demos')
@@ -186,8 +191,16 @@ onBeforeUnmount(() => { loadController?.abort(); window.removeEventListener('has
       <img src="/logo.png" width="30" height="30" alt="" /><h1>Vue OrgChart</h1><span class="version">Vue 3</span><a class="repository" href="https://github.com/dabeng/vue-orgchart" target="_blank" rel="noreferrer">GitHub</a>
     </header>
     <aside id="demo-sidebar" class="sidebar" :class="{ open: sidebarOpen }">
-      <div class="sidebar-heading"><strong>Demos</strong><span>{{ demos.length }}</span><button class="icon-button mobile-menu" title="Close demos" aria-label="Close demos" @click="sidebarOpen = false"><X :size="16" /></button></div>
-      <label class="search-field"><Search :size="16" /><input v-model="search" placeholder="Search demos" aria-label="Search demos" /></label>
+      <div class="sidebar-search">
+        <div class="search-field">
+          <Search :size="16" aria-hidden="true" />
+          <div class="search-input-wrap">
+            <input ref="demoSearchInput" v-model="search" type="search" :placeholder="`Search within ${demos.length} demos`" aria-label="Search demos" />
+            <button v-if="search" type="button" class="icon-button clear-demo-search" title="Clear search" aria-label="Clear search" @click="clearDemoSearch"><X :size="14" aria-hidden="true" /></button>
+          </div>
+        </div>
+        <button class="icon-button mobile-menu" title="Close demos" aria-label="Close demos" @click="sidebarOpen = false"><X :size="16" /></button>
+      </div>
       <nav aria-label="Demos"><section v-for="group in groups" :key="group.category"><h2>{{ group.category }}</h2><a v-for="demo in group.demos" :key="demo.id" :href="`#/${demo.id}`" :class="{ active: currentId === demo.id }" :aria-current="currentId === demo.id ? 'page' : undefined">{{ demo.name }}</a></section></nav>
     </aside>
     <main class="main-panel">

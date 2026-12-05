@@ -37,7 +37,7 @@ npm ci
 npm run dev
 ```
 
-Open the URL printed by Vite, normally `http://127.0.0.1:5173`. Each example is a hash route, for example `/#/family-tree`, `/#/edit-chart` or `/#/10000-nodes`. The first screen is the interactive workbench. Its JSON editor, editing controls, layout controls, snapshots and export work across examples. Remote demos fetch repository-owned JSON fixtures, not third-party services.
+Open the URL printed by Vite, normally `http://127.0.0.1:5173`. Each example is a hash route, for example `/#/family-tree`, `/#/edit-chart` or `/#/10000-nodes`. The first screen is the interactive workbench. Its header logo is 64 pixels on desktop and 30 pixels on narrow screens. The sidebar search placeholder includes the total number of examples. Click the clear button inside the right edge of the search input to restore the full demo list. Its JSON editor, editing controls, layout controls, snapshots and export work across examples. Remote demos fetch repository-owned JSON fixtures, not third-party services.
 
 ## Usage
 

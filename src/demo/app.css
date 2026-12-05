@@ -1,11 +1,17 @@
 :root { font-family: 'Avenir Next', 'Avenir', 'Bahnschrift', 'Microsoft YaHei', sans-serif; color: #23372d; font-synthesis: none; --accent: #136b5a; --border: #d8e2dc; --muted: #687a70; background: #f4f7f5; }
 * { box-sizing: border-box; letter-spacing: 0; }
 body { margin: 0; } button, input, select, textarea { font: inherit; } button { cursor: pointer; } button:disabled { cursor: default; opacity: .4; } a { color: inherit; } input, select { min-width: 0; border: 1px solid #cbd8d0; border-radius: 4px; background: white; color: #23372d; padding: 7px 9px; font-size: 12px; } input:focus, textarea:focus { outline: 2px solid #136b5a; outline-offset: 1px; } button:focus-visible, a:focus-visible { outline: 2px solid #136b5a; outline-offset: 2px; }
-.workbench { display: grid; grid-template-columns: 232px minmax(0, 1fr); grid-template-rows: 64px 1fr; min-height: 100vh; }
+.workbench { --header-height: 80px; display: grid; grid-template-columns: 232px minmax(0, 1fr); grid-template-rows: var(--header-height) 1fr; min-height: 100vh; }
 .app-header { grid-column: 1 / -1; position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--border); padding: 0 24px; background: #ffffff; }
 .app-header h1 { font-size: 22px; font-weight: 650; margin: 0; } .version { font-size: 11px; color: var(--accent); padding-left: 12px; border-left: 1px solid var(--border); } .repository { margin-left: auto; font-size: 12px; text-decoration: none; color: var(--muted); }
-.sidebar { border-right: 1px solid var(--border); background: #ffffff; padding: 22px 14px; height: calc(100vh - 64px); position: sticky; top: 64px; overflow-y: auto; scrollbar-width: thin; }
-.sidebar-heading { display: flex; gap: 10px; align-items: center; padding: 0 8px 16px; font-size: 13px; } .sidebar-heading span { color: var(--muted); font-size: 11px; }
+.sidebar { border-right: 1px solid var(--border); background: #ffffff; padding: 22px 14px; height: calc(100vh - var(--header-height)); position: sticky; top: var(--header-height); overflow-y: auto; scrollbar-width: thin; }
+.sidebar-search { display: flex; align-items: center; gap: 8px; }
+.sidebar-search .search-field { flex: 1; min-width: 0; }
+.search-field svg { flex: none; }
+.search-input-wrap { position: relative; flex: 1; min-width: 0; }
+.search-input-wrap:has(.clear-demo-search) input { padding-inline-end: 32px; }
+.search-field input::-webkit-search-cancel-button { display: none; }
+.search-field .clear-demo-search { position: absolute; inset-block-start: 50%; inset-inline-end: 2px; transform: translateY(-50%); width: 28px; height: 28px; }
 .search-field, .filter-field { display: flex; align-items: center; color: var(--muted); } .search-field { gap: 8px; border: 1px solid var(--border); border-radius: 4px; padding-left: 10px; } .search-field input { border: 0; width: 100%; background: transparent; }
 .sidebar nav h2 { font-size: 11px; font-weight: 600; color: #7c8c82; margin: 24px 10px 8px; } .sidebar nav a { display: flex; align-items: center; justify-content: space-between; font-size: 12px; text-decoration: none; padding: 9px 10px; border-radius: 4px; margin: 2px 0; } .sidebar nav a:hover { background: #f0f5f2; } .sidebar nav a.active { color: var(--accent); background: #e7f2ec; box-shadow: inset 3px 0 var(--accent); font-weight: 600; }
 .main-panel { min-width: 0; padding: 24px 30px 18px; max-width: 1800px; width: 100%; margin: 0 auto; }
@@ -54,6 +60,7 @@ body { margin: 0; } button, input, select, textarea { font: inherit; } button { 
 footer { display: flex; justify-content: space-between; margin-top: 20px; font-size: 10px; color: #829287; } .desktop-menu, .mobile-menu { display: none; }
 @media (max-width: 1000px) { .workbench { grid-template-columns: 200px minmax(0, 1fr); } .main-panel { padding: 20px 18px; } .metrics { gap: 8px; } }
 @media (width > 760px) {
+	.app-header > img { flex: none; width: 64px; height: 64px; }
 	.desktop-menu { display: inline-grid; }
 	.workbench.sidebar-collapsed { grid-template-columns: minmax(0, 1fr); }
 	.sidebar-collapsed .sidebar { display: none; }

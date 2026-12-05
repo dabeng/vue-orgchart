@@ -1,6 +1,29 @@
 import { expect, test, type Locator, type Page } from '@playwright/test'
 import { demos } from '../../src/demo/demos'
 
+test('clearing the sidebar search restores all demos and returns focus to the search box', async ({ page, isMobile }) => {
+  await page.goto('/')
+  if (isMobile) await page.getByRole('button', { name: 'Demos', exact: true }).tap()
+  const search = page.getByRole('searchbox', { name: 'Search demos' })
+  const clear = page.getByRole('button', { name: 'Clear search' })
+  const links = page.getByRole('navigation', { name: 'Demos' }).getByRole('link')
+  await expect(clear).toBeHidden()
+  await search.fill('Compact branches')
+  await expect(links).toHaveCount(1)
+  await expect(search).toBeFocused()
+  await expect(clear).toBeVisible()
+  const inputBox = (await search.boundingBox())!
+  const clearBox = (await clear.boundingBox())!
+  expect(clearBox.x).toBeGreaterThan(inputBox.x)
+  expect(clearBox.x + clearBox.width).toBeLessThan(inputBox.x + inputBox.width)
+  expect(Math.abs(clearBox.y + clearBox.height / 2 - (inputBox.y + inputBox.height / 2))).toBeLessThan(1)
+  await clear.click()
+  await expect(search).toHaveValue('')
+  await expect(search).toBeFocused()
+  await expect(links).toHaveCount(demos.length)
+  await expect(clear).toBeHidden()
+})
+
 test('demo sidebar can be toggled without resetting the chart', async ({ page, isMobile }) => {
   await page.goto('/#/data-prop-compact')
   const navigation = page.getByRole('navigation', { name: 'Demos' })
@@ -26,7 +49,7 @@ test('demo sidebar can be toggled without resetting the chart', async ({ page, i
     const collapse = page.getByRole('button', { name: 'Collapse demos' })
     await expect(collapse).toHaveAttribute('aria-expanded', 'true')
     await expect(navigation).toBeVisible()
-    await page.getByRole('textbox', { name: 'Search demos' }).fill('Compact branches')
+    await page.getByRole('searchbox', { name: 'Search demos' }).fill('Compact branches')
     await collapse.click()
     const expand = page.getByRole('button', { name: 'Expand demos' })
     await expect(expand).toHaveAttribute('aria-expanded', 'false')
@@ -37,7 +60,7 @@ test('demo sidebar can be toggled without resetting the chart', async ({ page, i
     await expand.press('Enter')
     await expect(collapse).toBeFocused()
     await expect(navigation.getByRole('link', { name: 'Compact branches' })).toHaveAttribute('aria-current', 'page')
-    await expect(page.getByRole('textbox', { name: 'Search demos' })).toHaveValue('Compact branches')
+    await expect(page.getByRole('searchbox', { name: 'Search demos' })).toHaveValue('Compact branches')
     await expect.poll(chartWidth).toBe(originalWidth)
   }
 
