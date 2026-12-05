@@ -1,3 +1,5 @@
+![Vue OrgChart](./cover.jpg)
+
 # Vue OrgChart
 
 [English](README.md) · [繁體中文](README.zh-tw.md) · [完整 API](docs/api.md) · [示例清单](demo/README.md) · [功能对照](docs/parity.md)

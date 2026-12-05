@@ -1,3 +1,5 @@
+![Vue OrgChart](./cover.jpg)
+
 # Vue OrgChart
 
 [简体中文](README.zh-cn.md) · [繁體中文](README.zh-tw.md) · [API](docs/api.md) · [Demos](demo/README.md) · [Migration](docs/migration.md) · [Testing](docs/testing.md)
