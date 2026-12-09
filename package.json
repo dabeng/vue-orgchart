@@ -35,8 +35,12 @@
   "sideEffects": [
     "**/*.css"
   ],
+  "publishConfig": {
+    "access": "public"
+  },
   "files": [
     "dist",
+    "cover.jpg",
     "docs/*.md",
     "demo/README.md"
   ],

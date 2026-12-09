@@ -84,7 +84,7 @@ describe('Vue developer documentation', () => {
     const text = source(file)
     expect(options).toBeDefined(); expect(methods.length).toBeGreaterThan(0); expect(events.length).toBeGreaterThan(0)
     for (const prop of options!.members) expect(text, `Missing prop ${prop.name?.getText(types)}`).toContain(`\`${prop.name!.getText(types)}\``)
-    for (const method of methods) expect(text, `Missing method ${method}`).toMatch(new RegExp(`^### ${method}\\(`, 'm'))
+    for (const method of methods) expect(text, `Missing method ${method}`).toMatch(new RegExp(`^#### ${method}\\(`, 'm'))
     for (const event of events) expect(text, `Missing Vue emit ${event}`).toContain(`\`${event}\``)
     expect(text).toContain('useTemplateRef<OrgChartInstance>')
     expect(text).not.toContain('all 29 public methods')

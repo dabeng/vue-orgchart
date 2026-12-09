@@ -1,16 +1,16 @@
 # Migration To Vue 3
 
-Version 2 is a major rewrite. Vue 2 and Vue CLI are removed. Vue 3.5+ is a peer dependency; Node 22.12+/24+ builds with Vite. ESM, CJS, CSS and declarations replace the old UMD-only library output. Build this checkout before consuming it; this task does not publish an npm release.
+Version 8.0.0 is a major rewrite for Vue 3. It requires Vue 3.5 or later within Vue 3. Vite replaces Vue CLI for development, and the package ships ESM, CommonJS, CSS, and TypeScript declarations instead of a single UMD bundle.
 
 ## From The Old Vue Component
 
-The Vue 3 package is published under `@dabeng/vue-orgchart` rather than `vue-organization-chart`. Update the dependency and use `import OrgChart from '@dabeng/vue-orgchart'` and `import '@dabeng/vue-orgchart/style.css'`. Keep local component registration, `:datasource` and `@node-click`. Replace Vue 2 `slot-scope` with `#default="{ nodeData }"` or `#node`. Use `createApp` and `app.use`, not `new Vue`/`Vue.use`. `OrganizationChartContainer.vue` remains an internal compatibility entry, but package exports are the supported import surface.
+The Vue 3 package uses the new npm name `@dabeng/vue-orgchart`. If you use `vue-organization-chart`, replace that dependency and use `import OrgChart from '@dabeng/vue-orgchart'` and `import '@dabeng/vue-orgchart/style.css'`. Keep local component registration, `:datasource` and `@node-click`. Replace Vue 2 `slot-scope` with `#default="{ nodeData }"` or `#node`. Use `createApp` and `app.use`, not `new Vue`/`Vue.use`. `OrganizationChartContainer.vue` remains an internal compatibility entry, but package exports are the supported import surface.
 
 Use `data` or `v-model:data` for new code. The model clones inputs; editing will not mutate the object you supplied. Save `getHierarchy(true)`/`getFlatDatasource()`. Both `v-model:data` and `v-model:datasource` emit after structural mutations.
 
 ## From Native OrgChart
 
-Replace `new OrgChart({chartContainer, data, ...options})` with `<OrgChart ref="chart" :data="data" v-bind="options" />`. Vue creates and destroys the host; no selector, constructor call or manually installed document events are needed. Every listed native public method remains exposed through the ref. Native DOM arguments still work, but IDs are less fragile across Vue updates.
+Replace `new OrgChart({chartContainer, data, ...options})` with `<OrgChart ref="chart" :data="data" v-bind="options" />`. Vue creates and destroys the host; no selector, constructor call or manually installed document events are needed. Use the [Vue method reference](../README.md#methods) for the available methods and their Vue signatures. Where methods take a node reference, IDs are less fragile across Vue updates than DOM elements.
 
 Default `nodeContent` is `title` to preserve old Vue behavior; native OrgChart uses no content by default. Set `node-content=""` to match that. `nodeTemplate` accepts VNodes in addition to trusted HTML. Prefer slots over imperatively inserting markup. `createNode` receives an element only after mounting, without eager navigation controls; it should be idempotent if the callback changes. Custom rendering changes are reactive instead of rebuilding an entire DOM tree.
 
