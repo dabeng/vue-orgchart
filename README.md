@@ -1,22 +1,16 @@
 ![Vue OrgChart](./cover.jpg)
 
-# Vue OrgChart
+# Vue OrgChart [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](./LICENSE) [![npm version](https://img.shields.io/npm/v/@dabeng/vue-orgchart)](https://www.npmjs.com/package/@dabeng/vue-orgchart)
 
-[简体中文](README.zh-cn.md) · [繁體中文](README.zh-tw.md) · [API](docs/api.md) · [Demos](demo/README.md) · [Migration](docs/migration.md) · [Testing](docs/testing.md)
+[简体中文](./README.zh-cn.md) | [繁體中文](./README.zh-tw.md)
 
-Vue 3 organization charts and grouped family trees, rebuilt against the native [OrgChart](https://github.com/dabeng/OrgChart) implementation. No jQuery, DOM-owned data, or Vue 2 runtime. Vite, TypeScript, Composition API and ESM/CJS library builds are included.
+Vue 3 organization charts and grouped family trees based on the behavior of [OrgChart](https://github.com/dabeng/OrgChart). No jQuery or Vue 2 runtime is required.
 
-## Contents
+**Other versions:** [Vanilla TypeScript](https://github.com/dabeng/OrgChart) · [Vanilla JavaScript](https://dabeng.github.io/orgchartjs/) · [Web Components](https://dabeng.github.io/webcomponents-orgchart/) · [Angular](https://dabeng.github.io/angular-orgchart/) · [React](https://dabeng.github.io/react-orgchart/)
 
-- [Usage](#usage)
-- [Reactive Configuration](#reactive-configuration)
-- [Datasource And Data Props](#datasource-and-data-props)
-- [Props](#props)
-- [Component Ref Methods](#component-ref-methods)
-- [Events And v-model](#events-and-v-model)
-- [Slots](#slots)
-- [Styling](#styling)
-- [Data Helpers And Types](#data-helpers-and-types)
+## Foreword
+
+[jOrgChart](https://github.com/wesnolte/jOrgChart) used nested tables to draw a hierarchy. [OrgChart](https://github.com/dabeng/OrgChart) carried the idea forward with nested lists and native DOM rendering. The Vue edition reimplements those chart behaviors as a Vue component with reactive props, scoped slots and events. It does not load the original OrgChart runtime. Original designs and demo portraits are from OrgChart; see the [MIT license](./LICENSE).
 
 ## Features
 
@@ -30,20 +24,176 @@ Vue 3 organization charts and grouped family trees, rebuilt against the native [
 - Keyboard focus, Enter/Space controls, arrow navigation, hidden-node inertness and reduced-motion support.
 - All 46 original demo scenarios, data/model/component/export tests, and desktop/mobile Playwright suites.
 
-## Local Development
+## Installation
 
-Requires Node **22.12+ or 24+**, npm and a modern browser. Node 24 is used by CI.
+Requires Vue **3.5+ within Vue 3**. Once the scoped package is available on npm, install it and import its stylesheet as shown in Usage.
+
+```sh
+npm install @dabeng/vue-orgchart
+```
+
+Before npm publication, run `npm run build-component` and `npm pack` in the checkout, then run `npm install` with the path to the generated `.tgz` in your app.
+
+## Development
+
+Requires Node.js **22.12+ within Node 22, or 24+**. Open the address printed by Vite (normally `http://127.0.0.1:5173`). `npm test` runs Vitest; `npm run build` builds the demos into `demo-dist/`, and `npm run build-component` writes the library, CSS and types to `dist/`. See [testing](./docs/testing.md) for the full command list.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Open the URL printed by Vite, normally `http://127.0.0.1:5173`. Each example is a hash route, for example `/#/family-tree`, `/#/edit-chart` or `/#/10000-nodes`. The first screen is the interactive workbench. Its header logo is 64 pixels on desktop and 30 pixels on narrow screens. The sidebar search placeholder includes the total number of examples. Click the clear button inside the right edge of the search input to restore the full demo list. Its JSON editor, editing controls, layout controls, snapshots and export work across examples. Remote demos fetch repository-owned JSON fixtures, not third-party services.
+## [Demos](https://dabeng.github.io/vue-orgchart/)
+
+On desktop, choose an example in the left sidebar. The right pane contains the live chart and a **Source code** panel with copyable Vue examples. On mobile, open the sidebar with **Demos**. The illustrations below show the shared OrgChart layouts.
+
+- [Render a chart with 10,000 nodes](https://dabeng.github.io/vue-orgchart/#/10000-nodes)
+
+The chart starts with two levels visible. The workbench shows the measured render time on your device.
+
+![Render a chart with 10,000 nodes](https://dabeng.github.io/OrgChart/img/10000-nodes.png)
+
+- [Build a chart from an HTML list](https://dabeng.github.io/vue-orgchart/#/ul-datasource)
+
+- [Build a chart from local JSON](https://dabeng.github.io/vue-orgchart/#/local-datasource)
+
+- [Load flat records with `parent_id`](https://dabeng.github.io/vue-orgchart/#/flat-datasource)
+
+- [Pan and zoom the chart](https://dabeng.github.io/vue-orgchart/#/pan-zoom)
+
+- [Draw the chart from bottom to top](https://dabeng.github.io/vue-orgchart/#/bottom2top)
+
+- [Draw the chart from left to right](https://dabeng.github.io/vue-orgchart/#/left2right)
+
+- [Draw the chart from right to left](https://dabeng.github.io/vue-orgchart/#/right2left)
+
+- [Toggle left and right siblings independently](https://dabeng.github.io/vue-orgchart/#/toggle-sibs-resp)
+
+- [Fetch the entire hierarchy from a remote source](https://dabeng.github.io/vue-orgchart/#/ajax-datasource)
+
+- [Load relatives on demand](https://dabeng.github.io/vue-orgchart/#/ondemand-loading-data)
+
+Fetch in application code. `loadChildren()` deduplicates requests for the same node and passes an abort signal to the loader.
+
+![Load relatives on demand](https://dabeng.github.io/OrgChart/img/ondemand-loading-data.gif)
+
+- [Customize a node with `createNode`](https://dabeng.github.io/vue-orgchart/#/option-createNode)
+
+- [Export the chart as PNG](https://dabeng.github.io/vue-orgchart/#/export-chart)
+
+- [Export a chart containing portraits](https://dabeng.github.io/vue-orgchart/#/export-chart-with-pictures)
+
+Cross-origin portraits require `crossorigin="anonymous"` and a server that permits CORS.
+
+![Export a chart containing portraits](https://dabeng.github.io/OrgChart/img/export-chart-with-pictures.png)
+
+- [Export the chart as PDF](https://dabeng.github.io/vue-orgchart/#/export-chart-pdf)
+
+- [Connect a chart to an OpenLayers map](https://dabeng.github.io/vue-orgchart/#/integrate-map)
+
+- [Add and remove nodes interactively](https://dabeng.github.io/vue-orgchart/#/edit-chart)
+
+- [Edit a chart with mixed horizontal and vertical branches](https://dabeng.github.io/vue-orgchart/#/edit-hybrid-chart)
+
+- [Change reporting lines by dragging nodes](https://dabeng.github.io/vue-orgchart/#/drag-drop)
+
+Use `draggable` to enable interaction and `dropCriteria` for application-specific rules.
+
+- [Save the current hierarchy with `getHierarchy()`](https://dabeng.github.io/vue-orgchart/#/get-hierarchy)
+
+- [Save the current hierarchy as flat records](https://dabeng.github.io/vue-orgchart/#/get-flat-datasource)
+
+- [Color-code nodes by CSS class](https://dabeng.github.io/vue-orgchart/#/color-coded)
+
+- [Switch to vertical layout from a given level](https://dabeng.github.io/vue-orgchart/#/vertical-level)
+
+- [Collapse selected branches initially](https://dabeng.github.io/vue-orgchart/#/default-collapsed)
+
+- [Expand descendants to a given depth](https://dabeng.github.io/vue-orgchart/#/expand-to-given-depth)
+
+- [Refresh the chart with new data or options](https://dabeng.github.io/vue-orgchart/#/reload-data)
+
+- [Render a custom node template](https://dabeng.github.io/vue-orgchart/#/custom-template)
+
+- [Place a node at a specific level](https://dabeng.github.io/vue-orgchart/#/level-offset)
+
+![Place a node at a specific level](https://dabeng.github.io/OrgChart/img/level-offset.png)
+
+- [Use different widths for individual nodes](https://dabeng.github.io/vue-orgchart/#/nodes-of-different-widths)
+
+![Use different widths for individual nodes](https://dabeng.github.io/OrgChart/img/nodes-of-different-widths.png)
+
+- [Adapt the chart to a narrow viewport](https://dabeng.github.io/vue-orgchart/#/responsive-design)
+
+- [Drag nodes in a hybrid chart](https://dabeng.github.io/vue-orgchart/#/drag-drop-hybrid-chart)
+
+- [Arrange only selected branches vertically](https://dabeng.github.io/vue-orgchart/#/data-prop-hybrid)
+
+![Arrange only selected branches vertically](https://dabeng.github.io/OrgChart/img/data-prop-hybrid.png)
+
+- [Replace built-in icons](https://dabeng.github.io/vue-orgchart/#/custom-icons)
+
+- [Pack a branch with many children into a compact layout](https://dabeng.github.io/vue-orgchart/#/data-prop-compact)
+
+![Pack a branch with many children into a compact layout](https://dabeng.github.io/OrgChart/img/data-prop-compact.png)
+
+- [Draw a family tree with spouse groups](https://dabeng.github.io/vue-orgchart/#/family-tree)
+
+![Draw a family tree with spouse groups](https://dabeng.github.io/OrgChart/img/family-tree.png)
+
+- [Build the same family tree from flat records](https://dabeng.github.io/vue-orgchart/#/family-tree-with-flat-datasource)
+
+Convert rows with `family_id` and `parent_id` using `flatToFamily()` before binding them.
+
+- [Add custom property tags to a family tree](https://dabeng.github.io/vue-orgchart/#/familytree-custom-properties)
+
+![Add custom property tags to a family tree](https://dabeng.github.io/OrgChart/img/familytree-custom-properties.png)
+
+- [Navigate the chart with a minimap](https://dabeng.github.io/vue-orgchart/#/minimap)
+
+![Navigate the chart with a minimap](https://dabeng.github.io/OrgChart/img/minimap.png)
+
+- [Center the chart on the selected node](https://dabeng.github.io/vue-orgchart/#/center-on-selected-node)
+
+- [Filter the chart by node name](https://dabeng.github.io/vue-orgchart/#/filter-node)
+
+- [Highlight a reporting path](https://dabeng.github.io/vue-orgchart/#/report-path)
+
+- [Highlight parents, children or siblings](https://dabeng.github.io/vue-orgchart/#/get-related-nodes)
+
+- [Combine hybrid layout, depth, sibling toggles and navigation](https://dabeng.github.io/vue-orgchart/#/options-hybrid-navigation)
+
+- [Combine compact layout, drop rules, pan and zoom](https://dabeng.github.io/vue-orgchart/#/options-compact-drag)
+
+- [Combine horizontal layout, custom fields, templates and icons](https://dabeng.github.io/vue-orgchart/#/options-horizontal-template)
+
+- [Combine bottom-to-top layout, navigation and PDF export](https://dabeng.github.io/vue-orgchart/#/options-export-navigation)
+
+### How to start up demos locally
+
+Run these commands from the repository root.
+
+```sh
+npm ci
+npm run dev
+```
+
+### Expand/collapse regression tests
+
+```sh
+npx playwright install chromium
+npm run test:e2e -- test/e2e/demos.spec.ts -g "collapse|expansion"
+```
+
+### Family tree regression tests
+
+```sh
+npm run test:e2e -- test/e2e/family.spec.ts
+```
 
 ## Usage
 
-Once the scoped package is published, install it with `npm install @dabeng/vue-orgchart`. To use this checkout before publication, build it with `npm run build-component`, then use its package exports.
+### Instantiation Statement
 
 ```vue
 <script setup lang="ts">
@@ -69,49 +219,9 @@ function append() {
 
 Global registration is also supported: `app.use(OrgChart)`. Existing `:datasource` and `@node-click` usage remains supported. Importing the component does not install Vue globally; Vue is a peer dependency.
 
-### Custom Nodes
+<a id="reactive-configuration"></a>
 
-```vue
-<OrgChart :data="data">
-  <template #node="{ nodeData, selected, expanded, loading }">
-    <strong>{{ nodeData.name }}</strong>
-    <small>{{ nodeData.title }}</small>
-  </template>
-</OrgChart>
-```
-
-The default slot has the same props. Prefer slots or VNodes. A string returned by `nodeTemplate` is rendered as trusted HTML: sanitize untrusted values before returning it. Default title/content values are escaped text.
-
-### Flat Records And Families
-
-```ts
-const rows = [
-  { id: 2, parent_id: 0, name: 'Engineering' },
-  { id: 0, parent_id: null, name: 'Company' },
-]
-const family = [[
-  { id: 'mother', name: 'Mother', children: [[{ id: 'child', name: 'Child' }]] },
-  { id: 'father', name: 'Father', outsider: true },
-]]
-```
-
-Flat sources require one root. Numeric/string ID forms match; zero is valid. Invalid IDs, duplicate IDs, missing parents and cycles throw before replacement. Family arrays preserve households and their owning parent's descendants. `flatToFamily(rows, nodeId)` converts rows with `family_id`; plain `parent_id` cannot encode spouse relationships. Sources are copied; save edits using `getHierarchy(true)` or `getFlatDatasource()`.
-
-### Remote And On-demand Data
-
-Fetch remote JSON in the application and bind it to `data`. For cancellable, deduplicated child requests:
-
-```ts
-await chart.value?.loadChildren('engineering', async (node, signal) => {
-  const response = await fetch(`/api/children/${node.id}`, { signal })
-  if (!response.ok) throw new Error(`HTTP ${response.status}`)
-  return response.json()
-})
-```
-
-No relationship metadata is required. Controls describe loaded relations. Errors emit `load-error` and reject; retry is application-owned. Removing nodes, replacing data or unmounting aborts pending loads.
-
-## Reactive Configuration
+### Vue bindings
 
 `OrgChart` is a Vue component. Configure it with props, access commands through a template ref, customize rendering with slots, and subscribe with Vue event listeners. There is no constructor to call and no container selector to configure. The reference below describes the interface actually exposed by this Vue implementation.
 
@@ -143,7 +253,7 @@ function onDrop(payload: { draggedNode: OrgNode; dropZone: OrgNode }) {
 
 The ref is null before mounting and after unmounting. Use it in event handlers, `onMounted`, or after a rendering tick, not at the top level of setup. Prefer reactive props for application settings. Imperative `setOptions` is an alternative, not a second configuration source to mix casually with props: its values override matching props until another imperative value replaces them.
 
-### Datasource And Data Props
+### Structure of Datasource
 
 `data` accepts a nested object, unordered flat records, a nested `HTMLUListElement`, grouped family arrays, an empty array, or `null`. `datasource` is the compatibility alias; non-null `data` takes precedence. Records and child arrays are copied. The original source is not an edit buffer: persist `getHierarchy(true)`, `getFlatDatasource()`, or emitted snapshots instead.
 
@@ -157,6 +267,37 @@ const nested = {
   ],
 }
 ```
+
+#### Flat arrays and grouped families
+
+```ts
+const rows = [
+  { id: 2, parent_id: 0, name: 'Engineering' },
+  { id: 0, parent_id: null, name: 'Company' },
+]
+const family = [[
+  { id: 'mother', name: 'Mother', children: [[{ id: 'child', name: 'Child' }]] },
+  { id: 'father', name: 'Father', outsider: true },
+]]
+```
+
+Flat sources require one root. Numeric/string ID forms match; zero is valid. Invalid IDs, duplicate IDs, missing parents and cycles throw before replacement. Family arrays preserve households and their owning parent's descendants. `flatToFamily(rows, nodeId)` converts rows with `family_id`; plain `parent_id` cannot encode spouse relationships. Sources are copied; save edits using `getHierarchy(true)` or `getFlatDatasource()`.
+
+#### Remote and on-demand data
+
+Fetch remote JSON in the application and bind it to `data`. For cancellable, deduplicated child requests:
+
+```ts
+await chart.value?.loadChildren('engineering', async (node, signal) => {
+  const response = await fetch(`/api/children/${node.id}`, { signal })
+  if (!response.ok) throw new Error(`HTTP ${response.status}`)
+  return response.json()
+})
+```
+
+No relationship metadata is required. Controls describe loaded relations. Errors emit `load-error` and reject; retry is application-owned. Removing nodes, replacing data or unmounting aborts pending loads.
+
+### Data Props
 
 | Field | Type | Required / default | Contract |
 | --- | --- | --- | --- |
@@ -176,7 +317,7 @@ const nested = {
 
 Flat arrays require exactly one root when nonempty. Duplicate/invalid IDs, missing parents and cycles throw before replacing data. Family arrays allow multiple root households; spouses remain separate members and retain their own descendants. ID-less nested data can render, but hierarchy/flat persistence requires IDs on every node. The removed native relationship metadata and preprocessing method are not reintroduced.
 
-### Props
+### Options
 
 The `ChartOptions` type defines the component's props. Use kebab-case in templates (`:visible-level="2"`) and camelCase in an options object (`v-bind="options"`). No prop is required for an empty chart; provide data or datasource to render nodes. A default marked unset means undefined.
 
@@ -233,11 +374,15 @@ Prefer the node/default slot for Vue markup and reactive child components. `node
 
 `initCompleted(chartElement)` and the init event indicate mount/reinitialization, not completion of later image loads or all ResizeObserver measurements. Await Vue's nextTick for the DOM resulting from subsequent edits.
 
-## Component Ref Methods
+### Methods
+
+#### Data and lifecycle contracts
 
 Methods are exposed by `defineExpose` and typed as `OrgChartInstance`. The examples use the `chart` template ref defined in [Usage](#usage), inside a mounted handler where `chart.value` is available. `NodeRef` accepts a string/number ID, a data record containing the configured nodeId, or a rendered node HTMLElement. Use IDs in application code; DOM references are an optional low-level input and can become stale after source replacement. Unknown node references throw an Error. Methods return void unless stated otherwise.
 
 Data snapshots are synchronous. Vue schedules DOM updates: import nextTick from Vue and await it after editing before querying new elements. The ref itself does not expose mutable model/selection state; read snapshots or listen for events instead.
+
+#### API reference
 
 | API group | Methods |
 | --- | --- |
@@ -248,11 +393,11 @@ Data snapshots are synchronous. Vue schedules DOM updates: import nextTick from 
 | Viewport/minimap | setChartScale, getViewport, centerOnNode, resetView, attachMinimap, detachMinimap, updateMinimap |
 | Download | export, exportPNG, exportPDF |
 
-### chart / chartContainer
+#### chart / chartContainer
 
 Read-only element getters on `chart.value`, not additional Vue refs. `chart.value.chart` is the rendered chart HTMLElement, or null when destroyed. `chart.value.chartContainer` is the scroll-container HTMLElement or null before it is attached. They are intended for measurements or integrations; do not use them to mutate structure. The component owns their lifetime.
 
-### init(options = {})
+#### init(options = {})
 
 Parameter: optional partial ChartOptions, default an empty object. Returns OrgChartInstance. Applies configuration, resets expansion/selection and revives a destroyed chart. Existing edits remain unless data is replaced. Normal prop changes do not require init; use it for an explicit reset or restoration.
 
@@ -261,11 +406,11 @@ chart.value?.init({ data: nested, direction: 'b2t', visibleLevel: 2 })
 await nextTick()
 ```
 
-### destroy()
+#### destroy()
 
 No parameters. Returns OrgChartInstance. Idempotently removes the chart, aborts child requests and clears observers, animation frames, pointers and drag state. Vue unmount calls it automatically; manual destruction is rarely necessary. The component ref still exists while mounted, but its chart getter becomes null. Call init with data to revive it.
 
-### setOptions(options) / setOptions(name, value)
+#### setOptions(options) / setOptions(name, value)
 
 Accepts a partial ChartOptions object, or a keyof ChartOptions plus its value. Returns OrgChartInstance. Validates before applying; owned data, viewport, selection and navigation survive normal layout changes. Changing visibleLevel resets expansion; replacing data or changing nodeId reconstructs the model. Imperative values override corresponding props. Prefer binding reactive props for normal Vue state management.
 
@@ -274,19 +419,19 @@ chart.value?.setOptions({ pan: true, zoom: true, direction: 'l2r' })
 chart.value?.setOptions('exportScale', 3)
 ```
 
-### attachMinimap()
+#### attachMinimap()
 
 No parameters. Enables the minimap through an imperative option override; returns OrgChartInstance. Prefer a reactive minimap prop when its visibility is application state.
 
-### detachMinimap()
+#### detachMinimap()
 
 No parameters. Disables the minimap through an imperative option override; returns OrgChartInstance. This overrides a bound minimap prop just like setOptions does.
 
-### updateMinimap(forceRefresh = false)
+#### updateMinimap(forceRefresh = false)
 
 Optional boolean, default false; returns void. Synchronously reads host dimensions and scroll bounds after an integration changes the container. Preview geometry already follows reactive layout, so the flag has no additional rendering effect. Ordinary Vue updates and scrolling refresh it automatically.
 
-### addAncestors(data, parentId)
+#### addAncestors(data, parentId)
 
 Required parameters: ancestor datasource and the string/number ID of the new ancestor that receives the existing root groups. Returns void. Use an existing ID in the supplied ancestor hierarchy; the old roots are appended below that ancestor.
 
@@ -295,7 +440,7 @@ chart.value?.addAncestors({ id: 'board', name: 'Board',
   children: [{ id: 'holding', name: 'Holding company' }] }, 'holding')
 ```
 
-### addDescendants(data, parent)
+#### addDescendants(data, parent)
 
 Required parameters: OrgNode[] or OrgNode[][] descendants, then parent NodeRef. Returns void. This is the data-first alias for addChildren(parent, data); it appends descendants and expands the parent. It does not replace existing children.
 
@@ -303,7 +448,7 @@ Required parameters: OrgNode[] or OrgNode[][] descendants, then parent NodeRef. 
 chart.value?.addDescendants([{ id: 'platform', name: 'Platform' }], 'engineering')
 ```
 
-### addParent(currentRoot, data)
+#### addParent(currentRoot, data)
 
 Required parameters: current root NodeRef and a new parent record with an ID. Returns void. Wraps the current root hierarchy. A non-root argument is rejected; use moveNode for ordinary reparenting.
 
@@ -311,7 +456,7 @@ Required parameters: current root NodeRef and a new parent record with an ID. Re
 chart.value?.addParent('company', { id: 'holding', name: 'Holding company' })
 ```
 
-### addSiblings(node, data)
+#### addSiblings(node, data)
 
 Required parameters: anchor NodeRef and array of new sibling records or household arrays. Returns void. Appends siblings under the same parent. A regular tree root cannot have siblings; add a parent first. A family edit must preserve the surrounding spouses.
 
@@ -319,7 +464,7 @@ Required parameters: anchor NodeRef and array of new sibling records or househol
 chart.value?.addSiblings('engineering', [{ id: 'support', name: 'Support' }])
 ```
 
-### addChildren(node, data)
+#### addChildren(node, data)
 
 Required parameters: parent NodeRef and array of new child records or household arrays. Returns void. Appends children and expands the parent. IDs must remain unique throughout the chart, including the inserted descendants.
 
@@ -329,11 +474,11 @@ await nextTick()
 const platformElement = chart.value?.getNode('platform')
 ```
 
-### removeNodes(node)
+#### removeNodes(node)
 
 Required parameter: NodeRef. Returns void. Removes that member and its descendants, cancels associated pending loads and repairs selection. It does not remove a spouse merely because the spouse shares a household. Removing the last/root tree destroys the chart.
 
-### getHierarchy(includeNodeData = false)
+#### getHierarchy(includeNodeData = false)
 
 Optional boolean; returns a copied IDs/children hierarchy, or full node records when true. Grouped families retain grouped arrays. Returns an error string, not an empty success object, when the chart or required IDs are unavailable. Includes loaded hidden/collapsed nodes.
 
@@ -345,7 +490,7 @@ await fetch('/api/chart', { method: 'PUT',
   headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(hierarchy) })
 ```
 
-### getFlatDatasource()
+#### getFlatDatasource()
 
 No parameters. Returns fresh depth-first records including hidden descendants; recalculates parent_id using nodeId, gives roots null, and omits children, level and internal parentId. Validation errors are the same error strings as getHierarchy. Exporting does not modify owned data.
 
@@ -357,7 +502,7 @@ if (typeof records !== 'string') chart.value.init({ data: records }) // Ordinary
 
 Family records additionally receive generated family_id values. They identify groups in this snapshot, not permanent household IDs. Restore them with `flatToFamily(records, nodeId)` before binding the resulting grouped arrays, not as ordinary flat data.
 
-### getNodeState(node, relation?)
+#### getNodeState(node, relation?)
 
 Required NodeRef; optional relation is parent, children or siblings. Returns `{ exist: boolean, visible: boolean }`; without relation it describes the node itself. Visible means at least one related loaded node is shown, not that unloaded server data exists or that the card intersects the viewport.
 
@@ -367,19 +512,19 @@ const { exist, visible } = chart.value.getNodeState('engineering', 'children')
 if (exist && !visible) chart.value.showChildren('engineering')
 ```
 
-### getParent(node)
+#### getParent(node)
 
 Required NodeRef. Returns the rendered parent HTMLElement or null, including a loaded parent that is currently hidden. A root has no parent.
 
-### getChildren(node)
+#### getChildren(node)
 
 Required NodeRef. Returns an array of direct child HTMLElements, including loaded hidden children. Does not recursively include grandchildren. In families it queries the selected member's own children, not shared-control spouse fallback.
 
-### getSiblings(node)
+#### getSiblings(node)
 
 Required NodeRef. Returns an array of rendered members with the same chart parent, excluding the node itself. Loaded hidden members are included; do not assume one element per household.
 
-### getRelatedNodes(node, relation)
+#### getRelatedNodes(node, relation)
 
 Required NodeRef and parent / children / siblings relation. Generalized query: parent returns HTMLElement or null; children/siblings return element arrays. Use getNodeState to distinguish loaded existence from visibility.
 
@@ -388,27 +533,27 @@ const parent = chart.value?.getRelatedNodes('engineering', 'parent')
 const children = chart.value?.getRelatedNodes('engineering', 'children')
 ```
 
-### hideParent(node)
+#### hideParent(node)
 
 Required NodeRef. Returns void. Hides ancestor cards and sibling households while preserving the chosen descendant path. It does not delete records, and snapshots still include hidden ancestors.
 
-### showParent(node)
+#### showParent(node)
 
 Required NodeRef. Returns void. Restores one parent household without restoring hidden sibling households. Repeatedly call along the ancestor path to restore more levels; it is not an expand-all operation.
 
-### hideChildren(node)
+#### hideChildren(node)
 
 Required NodeRef. Returns void. Collapses the loaded child branch and its deeper branches. Showing children again restores only the immediate child groups, matching native navigation. Either spouse can operate a shared child control when only one member owns the descendants.
 
-### showChildren(node)
+#### showChildren(node)
 
 Required NodeRef. Returns void. Expands the immediate loaded child groups; nested collapsed branches retain their state. It does not fetch unknown children.
 
-### hideSiblings(node, direction?)
+#### hideSiblings(node, direction?)
 
 Required NodeRef; optional direction is left or right, otherwise both sides. Returns void. Hides sibling households and collapses their descendants while retaining the selected household/spouses. Left/right are logical sibling-order sides, displayed vertically in horizontal chart directions.
 
-### showSiblings(node, direction?)
+#### showSiblings(node, direction?)
 
 Same parameters as hideSiblings. Returns void. Restores the selected side's sibling households with descendants still collapsed, and restores their immediate parent if hidden. It does not merge spouses or change parentage.
 
@@ -417,7 +562,7 @@ chart.value?.hideSiblings('engineering', 'right')
 chart.value?.showSiblings('engineering', 'right')
 ```
 
-### setChartScale(multiplier, anchor?)
+#### setChartScale(multiplier, anchor?)
 
 Required positive number multiplier; optional anchor `{ x: number, y: number }` relative to the chart container's viewport. Returns void. This is relative scaling, not an absolute scale setter: 1.2 multiplies the current scale by 1.2. Invalid/nonpositive multipliers are ignored; scale is clamped inclusively to zoomoutLimit/zoominLimit. The anchor stays fixed. No DOM element is needed for the Vue calling form.
 
@@ -426,7 +571,7 @@ chart.value?.setChartScale(1.2, { x: 200, y: 120 })
 chart.value?.setChartScale(0.8)
 ```
 
-### export(filename?, extension?)
+#### export(filename?, extension?)
 
 Optional basename and png/pdf format; defaults to exportFilename/exportFileextension. Returns `Promise<HTMLCanvasElement | false>`. Empty, busy or destroyed charts resolve false. It captures the current visible chart at full logical size, omits controls and removes viewport transforms from the clone. It does not expand collapsed descendants.
 
@@ -441,19 +586,19 @@ try {
 
 html2canvas and jsPDF are lazy imports, not global script requirements. Use crossorigin="anonymous" on images and a server that permits CORS. exportScale changes resolution, not PDF logical size. Browser canvas/PDF limits still apply; do not attempt an unlimited 10,000-node image. Errors emit the Vue export-error event and reject; both success and failure clear the mask. OS display scaling and image resolution can affect output quality. Mark slot elements with data-export-ignore to exclude them from capture.
 
-### exportPNG(canvas, filename = 'OrgChart')
+#### exportPNG(canvas, filename = 'OrgChart')
 
 Required HTMLCanvasElement; optional filename basename defaults to OrgChart. Returns `Promise<void>`. Encodes/downloads the supplied PNG and revokes its object URL. This low-level helper does not capture the component, manage its busy mask or emit its export events. Catch encoding errors yourself. Prefer export for a chart download.
 
-### exportPDF(canvas, filename = 'OrgChart', exportScale = 1)
+#### exportPDF(canvas, filename = 'OrgChart', exportScale = 1)
 
 Required HTMLCanvasElement; optional basename defaults to OrgChart. Optional positive finite exportScale defaults to 1; invalid values use 1. Returns `Promise<void>`. Downloads an already prepared canvas as PDF. Page width/height equal canvas pixel dimensions divided by scale. Does not manage component events/mask; catch errors yourself.
 
-### getNode(node)
+#### getNode(node)
 
 Required NodeRef. Returns the currently registered HTMLElement or null. Unknown node references throw; null means a known record has no registered element yet. Await nextTick after adding data. Returned nodes may exist but be hidden; use getNodeState to inspect logical visibility.
 
-### moveNode(node, target)
+#### moveNode(node, target)
 
 Two required NodeRefs: member to move and new parent. Returns void. Moves the selected member and its descendants, not surrounding spouses. Rejects a regular root, itself, its current parent, a descendant, or a dropCriteria failure before changing structure. Emits node-drop after success; this event is notification, not cancellation. Use dropCriteria for permission checks. Works programmatically without enabling pointer dragging.
 
@@ -461,25 +606,25 @@ Two required NodeRefs: member to move and new parent. Returns void. Moves the se
 chart.value?.moveNode('design', 'engineering')
 ```
 
-### loadChildren(node, loader)
+#### loadChildren(node, loader)
 
 Required NodeRef and `(data: OrgNode, signal: AbortSignal) => Promise<OrgNode[] | OrgNode[][]>`. Returns `Promise<boolean>`. Receives copied node data, deduplicates active requests per node, appends successful children and emits load. Concurrent duplicates, aborted or stale requests resolve false. Other errors emit load-error and reject. Removing nodes, replacing data, destruction and unmounting abort related requests; pass signal to fetch.
 
 The component does not fetch unknown relations automatically or infer server-side children. Connect an application button to this method; no loading callback prop is required. See [Remote And On-demand Data](#remote-and-on-demand-data) for the fetch example.
 
-### expandAll(depth = 999)
+#### expandAll(depth = 999)
 
 Optional nonnegative integer depth, default 999. Returns void. Clears sibling/ancestor hiding and expands loaded records through this one-based depth; 0 hides all nodes, 1 shows roots. Invalid depths throw RangeError. It neither requests remote descendants nor clears the active text filter.
 
-### collapseAll()
+#### collapseAll()
 
 No parameters. Returns void. Equivalent to expandAll(1); clears ancestor/sibling hiding and leaves only roots visible. Nested expansion is reset rather than saved for the next expandAll.
 
-### filterNodes(keyword)
+#### filterNodes(keyword)
 
 Required string. Returns void. Trims the keyword and matches the configured nodeTitle field case-insensitively. Shows matching records with ancestor paths and household members; an empty/whitespace keyword disables filtering. While filtering, relation controls are hidden. Does not delete data or change the saved collapse state.
 
-### clearFilter()
+#### clearFilter()
 
 No parameters. Returns void. Clears the keyword and restores the underlying navigation state. Snapshots always include all loaded data regardless of filtering.
 
@@ -488,23 +633,48 @@ chart.value?.filterNodes('engineering')
 chart.value?.clearFilter()
 ```
 
-### centerOnNode(node)
+#### centerOnNode(node)
 
 Required NodeRef. Returns void. Reveals its ancestor path and adjusts translation after the next Vue tick to center its measured box. Does not clear a filter; clearFilter first if a nonmatching node is filtered out.
 
-### resetView()
+#### resetView()
 
 No parameters. Returns void. Resets scroll/translation and sets scale to 1 clamped to configured limits. Does not change data, collapsed branches, filtering or selection; it is not an alias for init.
 
-### getPath(node)
+#### getPath(node)
 
 Required NodeRef. Returns OrgNode[] containing copied records from root through the selected member, inclusive. Hidden ancestors are included; use this for reporting paths or breadcrumbs.
 
-### getViewport()
+#### getViewport()
 
 No parameters. Returns a fresh Viewport object `{ x: number, y: number, scale: number }`. It is a snapshot, not mutable reactive component state; use pan/zoom events or the toolbar slot's viewport for live UI.
 
-## Events And v-model
+### Slots
+
+| Slot | Scope | Contract |
+| --- | --- | --- |
+| `node` | `{ nodeData, node, selected, expanded, loading }` | nodeData/node are OrgNode aliases; flags are booleans. Replaces node content, not its surrounding controls. |
+| `default` | Same as node | Alternative unnamed node slot; named node takes precedence when both exist. |
+| `toolbar` | `{ chart, viewport }` | chart is OrgChartInstance, not the template ref or DOM chart; viewport is reactive Viewport state. |
+| `empty` | No scope | Empty-chart content rendered when no records are loaded. |
+
+```vue
+<OrgChart :data="data">
+  <template #node="{ nodeData, selected, loading }">
+    <strong :class="{ selected }">{{ nodeData.name }}</strong>
+    <button :disabled="loading" @click.stop="loadTeam(nodeData)">Load team</button>
+  </template>
+  <template #toolbar="{ chart: api, viewport }">
+    <button @click="api.resetView()">Reset</button>
+    <output>{{ Math.round(viewport.scale * 100) }}%</output>
+  </template>
+  <template #empty><p>No organization data</p></template>
+</OrgChart>
+```
+
+The loadTeam handler is application code calling loadChildren as shown above. Stop propagation on interactive slot controls if they should not select a node. Do not mutate structural slot data: use editing methods or replace the bound datasource. Custom slot content is measured by ResizeObserver.
+
+### Events
 
 Subscribe with Vue listeners such as @select, @node-drop and @export-error. Payloads are direct arguments, not CustomEvent.detail. Component events do not bubble through arbitrary ancestor components. The chart does not support canceling an edit with event.preventDefault; validate drops with dropCriteria and validate application commands before calling them.
 
@@ -531,32 +701,9 @@ Subscribe with Vue listeners such as @select, @node-drop and @export-error. Payl
 
 Use the Vue interface above for new integrations. Low-level DOM notifications, where present, are implementation-specific and are not interchangeable with another library's event contract. The [migration guide](docs/migration.md) contains compatibility context separately from this component reference.
 
-## Slots
+### Tips
 
-| Slot | Scope | Contract |
-| --- | --- | --- |
-| `node` | `{ nodeData, node, selected, expanded, loading }` | nodeData/node are OrgNode aliases; flags are booleans. Replaces node content, not its surrounding controls. |
-| `default` | Same as node | Alternative unnamed node slot; named node takes precedence when both exist. |
-| `toolbar` | `{ chart, viewport }` | chart is OrgChartInstance, not the template ref or DOM chart; viewport is reactive Viewport state. |
-| `empty` | No scope | Empty-chart content rendered when no records are loaded. |
-
-```vue
-<OrgChart :data="data">
-  <template #node="{ nodeData, selected, loading }">
-    <strong :class="{ selected }">{{ nodeData.name }}</strong>
-    <button :disabled="loading" @click.stop="loadTeam(nodeData)">Load team</button>
-  </template>
-  <template #toolbar="{ chart: api, viewport }">
-    <button @click="api.resetView()">Reset</button>
-    <output>{{ Math.round(viewport.scale * 100) }}%</output>
-  </template>
-  <template #empty><p>No organization data</p></template>
-</OrgChart>
-```
-
-The loadTeam handler is application code calling loadChildren as shown above. Stop propagation on interactive slot controls if they should not select a node. Do not mutate structural slot data: use editing methods or replace the bound datasource. Custom slot content is measured by ResizeObserver.
-
-## Styling
+#### Styling
 
 Import the package stylesheet once and give the component a height. Override CSS variables on the component root; use :deep when reaching internal classes from a scoped Vue stylesheet.
 
@@ -580,7 +727,7 @@ Import the package stylesheet once and give the component a height. Override CSS
 
 Reduced-motion preferences disable transitions without blocking state changes. Node hooks include .node, .title, .content, .focused, .matched, .oc-drop-target and data-parent/data-level/data-layout. Do not rely on private component nesting for structural editing. Pointer pan starts on background; touch-hold dragging starts after 350ms. Keyboard and hidden-node inert behavior remain available with custom content.
 
-## Data Helpers And Types
+#### Data helpers and types
 
 Import helpers directly from the package, not through the component ref. Inputs are copied; fields must be structured-clone-compatible JSON-like records. Functions belong in props/options, not datasource records.
 
@@ -603,23 +750,10 @@ const familyData = shallowRef<Datasource>(flatToFamily([
 
 Public types include OrgChartInstance, ChartOptions, OrgNode, Datasource, NodeRef, NodeId, Direction, Relation, NodeState, Viewport, Icons and ChartEvent. Datasource is OrgNode | OrgNode[] | OrgNode[][] | HTMLUListElement | null; Direction is t2b | b2t | l2r | r2l; Relation is parent | children | siblings. Import these with type imports for application handlers. Vue remains a peer dependency; there is no native OrgChart runtime dependency.
 
-## Commands
+#### How can I recover the viewport?
 
-| Command | Purpose |
-| --- | --- |
-| `npm run dev` / `npm run serve` | Interactive demos |
-| `npm run lint` | ESLint, Vue and TypeScript checks |
-| `npm run typecheck` | Vue/TypeScript public and test types |
-| `npm test` | Model, layout, component, gesture, export and demo tests |
-| `npm run test:coverage` | V8 report in `coverage/` |
-| `npx playwright install chromium` | Install E2E browser |
-| `npm run test:e2e` | Desktop and mobile Chromium tests |
-| `npm run build` | Demo app in `demo-dist/` |
-| `npm run build-component` | ESM/CJS, CSS and declarations in `dist/` |
-| `npm run check` | All quality/build/browser gates |
+To recover a chart after panning or zooming, call `chart.value?.resetView()`. Use `centerOnNode(id)` to center a particular node instead.
 
-The lockfile pins the resolved versions. Dependencies were queried from npm for this migration; TypeScript uses the latest compatible 6.0 line because `typescript-eslint` does not yet accept TypeScript 7. Lucide uses the maintained `@lucide/vue` package. No unsupported peer dependency bypass is used.
+## Browser Compatibility
 
-## License And Credits
-
-MIT, see [LICENSE](LICENSE). Original OrgChart design and demo portraits are from dabeng/OrgChart. Thanks to the original jOrgChart contributors. The map demo uses a repository-owned schematic continent dataset, not a navigation-grade basemap. The 10,000-node example starts at depth 2; its expand-all control renders all loaded nodes. Render time is measured locally and is not a promise of 500ms on every device.
+Use a current version of Chrome, Edge, Firefox or Safari with `ResizeObserver` and Pointer Events. Internet Explorer is not supported. The automated browser suite covers desktop Chromium and mobile Chromium emulation.

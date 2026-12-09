@@ -54,12 +54,12 @@ npm publish --access public
 
 In the npm settings for `@dabeng/vue-orgchart`, add a GitHub Actions Trusted Publisher for owner `dabeng`, repository `vue-orgchart`, and workflow filename `publish.yaml`. Leave the environment field empty and allow direct `npm publish`. The workflow uses OIDC and does not need an npm token secret.
 
-For subsequent releases, run `npm version patch` (or `minor` or `major`) on a clean worktree to update the package and lockfile, commit them, and create the matching tag. Push the release commit and then the new tag. For example, after publishing `2.0.0` locally:
+For subsequent releases, run `npm version patch` (or `minor` or `major`) on a clean worktree to update the package and lockfile, commit them, and create the matching tag. Push the release commit and then the new tag. For example, starting from `8.0.0`:
 
 ```sh
 npm version patch
 git push origin HEAD
-git push origin v2.0.1
+git push origin v8.0.1
 ```
 
 The tag must be `v` followed by the exact stable version in `package.json`. The CI workflow runs the same checks on branch pushes, pull requests, and release tags. Only a matching release tag that passes those checks publishes the resulting archive to npm with provenance.

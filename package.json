@@ -1,6 +1,6 @@
 {
   "name": "@dabeng/vue-orgchart",
-  "version": "2.0.0",
+  "version": "8.0.0",
   "description": "Accessible Vue 3 organization charts and family trees",
   "type": "module",
   "engines": {

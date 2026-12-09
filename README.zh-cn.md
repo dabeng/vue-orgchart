@@ -1,33 +1,196 @@
 ![Vue OrgChart](./cover.jpg)
 
-# Vue OrgChart
+# Vue OrgChart [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](./LICENSE) [![npm version](https://img.shields.io/npm/v/@dabeng/vue-orgchart)](https://www.npmjs.com/package/@dabeng/vue-orgchart)
 
-[English](README.md) · [繁體中文](README.zh-tw.md) · [完整 API](docs/api.md) · [示例清单](demo/README.md) · [功能对照](docs/parity.md)
+[繁體中文](./README.zh-tw.md) | [English](./README.md)
 
-基于原版 OrgChart 的 Vue 3 重实现。使用 Composition API、TypeScript、Vite，不依赖 jQuery，不包装原版脚本。原版的全部 46 个演示场景在同一个可操作的示例工作台中提供。
+适用于 Vue 3 的组织结构图与家谱组件，基于 [OrgChart](https://github.com/dabeng/OrgChart) 的图表行为，不依赖 jQuery 或 Vue 2。
 
-## 开发和验证
+**其他版本:** [原生 TypeScript](https://github.com/dabeng/OrgChart) · [原生 JavaScript](https://dabeng.github.io/orgchartjs/) · [Web Components](https://dabeng.github.io/webcomponents-orgchart/) · [Angular](https://dabeng.github.io/angular-orgchart/) · [React](https://dabeng.github.io/react-orgchart/)
 
-需要 Node 22.12+ 或 24+，推荐 Node 24。运行：
+## 写在前面的话
+
+[jOrgChart](https://github.com/wesnolte/jOrgChart) 用嵌套表格绘制层级，[OrgChart](https://github.com/dabeng/OrgChart) 延续这一思路，改用嵌套列表和原生 DOM。Vue 版以响应式属性、作用域插槽和事件重新实现这些图表行为，不引入原版运行时。原版设计和示例头像来自 OrgChart，详见 [MIT 许可证](./LICENSE)。
+
+## 功能特性
+
+- 支持嵌套 JSON、乱序 `parent_id` 记录、HTML 列表和按家庭分组的家谱。
+- 支持四种方向、混合或紧凑布局、可变节点尺寸和层级偏移。
+- 可展开或折叠已加载的父节点、子节点和同级节点；支持平移、缩放、小地图和键盘导航。
+- 支持响应式属性、`v-model:data`、按需加载、编辑、拖放和层级或扁平快照。
+- 可通过 Vue 插槽自定义节点，通过 CSS 变量和图标配置调整外观。
+- 支持 PNG/PDF 导出、触摸操作和减少动画偏好。
+
+## 安装
+
+需要 **Vue 3.5 或更新的 Vue 3 版本**。作用域包在 npm 可用后，执行以下命令，并按「使用」小节中的示例导入样式。
+
+```sh
+npm install @dabeng/vue-orgchart
+```
+
+npm 尚未提供所需版本时，在本仓库执行 `npm run build-component` 和 `npm pack`，再在应用里用 `npm install` 安装生成的 `.tgz` 文件。
+
+## 开发
+
+需要 **Node.js 22.12 或更新的 22.x，或 Node.js 24+**。打开 Vite 输出的地址（通常为 `http://127.0.0.1:5173`）。`npm test` 运行 Vitest；`npm run build` 将示例构建到 `demo-dist/`，`npm run build-component` 将库、样式和类型声明输出到 `dist/`。完整命令见[测试说明](./docs/testing.md)。
 
 ```sh
 npm ci
 npm run dev
 ```
 
-打开 Vite 输出的地址，默认 `http://127.0.0.1:5173`。家谱示例为 `/#/family-tree`，编辑示例为 `/#/edit-chart`。远程数据和头像使用仓库本地资源，可以离线演示。
+## [在线示例](https://dabeng.github.io/vue-orgchart/)
+
+桌面端左侧是示例目录，右侧显示可操作的图表和可复制的 Vue 源码（**Source code**）。移动端点 **Demos** 打开目录。下图用于说明 OrgChart 系列共用的图表布局。
+
+- [渲染包含 10,000 个节点的组织图](https://dabeng.github.io/vue-orgchart/#/10000-nodes)
+
+初始只展开前两层；工作台显示当前设备的实测渲染时间。
+
+![渲染包含 10,000 个节点的组织图](https://dabeng.github.io/OrgChart/img/10000-nodes.png)
+
+- [用 HTML 列表生成组织图](https://dabeng.github.io/vue-orgchart/#/ul-datasource)
+
+- [用本地 JSON 生成组织图](https://dabeng.github.io/vue-orgchart/#/local-datasource)
+
+- [载入带 `parent_id` 的扁平记录](https://dabeng.github.io/vue-orgchart/#/flat-datasource)
+
+- [平移和缩放组织图](https://dabeng.github.io/vue-orgchart/#/pan-zoom)
+
+- [从下到上绘制](https://dabeng.github.io/vue-orgchart/#/bottom2top)
+
+- [从左到右绘制](https://dabeng.github.io/vue-orgchart/#/left2right)
+
+- [从右到左绘制](https://dabeng.github.io/vue-orgchart/#/right2left)
+
+- [分别展开和折叠左右同级节点](https://dabeng.github.io/vue-orgchart/#/toggle-sibs-resp)
+
+- [从远程数据源获取完整层级](https://dabeng.github.io/vue-orgchart/#/ajax-datasource)
+
+- [按需加载关联节点](https://dabeng.github.io/vue-orgchart/#/ondemand-loading-data)
+
+由应用发起请求；`loadChildren()` 合并同一节点的并发加载，并向加载函数传入取消信号。
+
+![按需加载关联节点](https://dabeng.github.io/OrgChart/img/ondemand-loading-data.gif)
+
+- [用 `createNode` 自定义节点](https://dabeng.github.io/vue-orgchart/#/option-createNode)
+
+- [将组织图导出为 PNG](https://dabeng.github.io/vue-orgchart/#/export-chart)
+
+- [导出带头像的组织图](https://dabeng.github.io/vue-orgchart/#/export-chart-with-pictures)
+
+跨域头像需设置 `crossorigin="anonymous"`，图片服务器也必须允许 CORS。
+
+![导出带头像的组织图](https://dabeng.github.io/OrgChart/img/export-chart-with-pictures.png)
+
+- [将组织图导出为 PDF](https://dabeng.github.io/vue-orgchart/#/export-chart-pdf)
+
+- [将组织图与 OpenLayers 地图联动](https://dabeng.github.io/vue-orgchart/#/integrate-map)
+
+- [交互式添加和删除节点](https://dabeng.github.io/vue-orgchart/#/edit-chart)
+
+- [编辑横向与纵向混排的组织图](https://dabeng.github.io/vue-orgchart/#/edit-hybrid-chart)
+
+- [拖放节点以调整汇报关系](https://dabeng.github.io/vue-orgchart/#/drag-drop)
+
+用 `draggable` 开启拖放，用 `dropCriteria` 限制可放置的目标。
+
+- [用 `getHierarchy()` 保存当前层级](https://dabeng.github.io/vue-orgchart/#/get-hierarchy)
+
+- [将当前层级保存为扁平记录](https://dabeng.github.io/vue-orgchart/#/get-flat-datasource)
+
+- [用 CSS 类给节点分类着色](https://dabeng.github.io/vue-orgchart/#/color-coded)
+
+- [从指定层级改为垂直布局](https://dabeng.github.io/vue-orgchart/#/vertical-level)
+
+- [初始折叠指定分支](https://dabeng.github.io/vue-orgchart/#/default-collapsed)
+
+- [将后代节点展开到指定深度](https://dabeng.github.io/vue-orgchart/#/expand-to-given-depth)
+
+- [用新数据或选项刷新组织图](https://dabeng.github.io/vue-orgchart/#/reload-data)
+
+- [使用自定义节点模板](https://dabeng.github.io/vue-orgchart/#/custom-template)
+
+- [将节点放在特定层级](https://dabeng.github.io/vue-orgchart/#/level-offset)
+
+![将节点放在特定层级](https://dabeng.github.io/OrgChart/img/level-offset.png)
+
+- [设置不同的节点宽度](https://dabeng.github.io/vue-orgchart/#/nodes-of-different-widths)
+
+![设置不同的节点宽度](https://dabeng.github.io/OrgChart/img/nodes-of-different-widths.png)
+
+- [让组织图适应窄屏](https://dabeng.github.io/vue-orgchart/#/responsive-design)
+
+- [在混合布局中拖放节点](https://dabeng.github.io/vue-orgchart/#/drag-drop-hybrid-chart)
+
+- [只垂直排列选定的分支](https://dabeng.github.io/vue-orgchart/#/data-prop-hybrid)
+
+![只垂直排列选定的分支](https://dabeng.github.io/OrgChart/img/data-prop-hybrid.png)
+
+- [替换内置图标](https://dabeng.github.io/vue-orgchart/#/custom-icons)
+
+- [紧凑排列含有大量子节点的分支](https://dabeng.github.io/vue-orgchart/#/data-prop-compact)
+
+![紧凑排列含有大量子节点的分支](https://dabeng.github.io/OrgChart/img/data-prop-compact.png)
+
+- [绘制包含配偶分组的家谱](https://dabeng.github.io/vue-orgchart/#/family-tree)
+
+![绘制包含配偶分组的家谱](https://dabeng.github.io/OrgChart/img/family-tree.png)
+
+- [从扁平记录构建同一棵家谱树](https://dabeng.github.io/vue-orgchart/#/family-tree-with-flat-datasource)
+
+先用 `flatToFamily()` 转换含 `family_id` 和 `parent_id` 的记录，再绑定给组件。
+
+- [在家谱中显示自定义属性标签](https://dabeng.github.io/vue-orgchart/#/familytree-custom-properties)
+
+![在家谱中显示自定义属性标签](https://dabeng.github.io/OrgChart/img/familytree-custom-properties.png)
+
+- [用小地图浏览组织图](https://dabeng.github.io/vue-orgchart/#/minimap)
+
+![用小地图浏览组织图](https://dabeng.github.io/OrgChart/img/minimap.png)
+
+- [将选中的节点居中显示](https://dabeng.github.io/vue-orgchart/#/center-on-selected-node)
+
+- [按名称筛选节点](https://dabeng.github.io/vue-orgchart/#/filter-node)
+
+- [突出显示汇报路径](https://dabeng.github.io/vue-orgchart/#/report-path)
+
+- [突出显示父、子或同级节点](https://dabeng.github.io/vue-orgchart/#/get-related-nodes)
+
+- [搭配混合布局、展开深度、同级切换与导航](https://dabeng.github.io/vue-orgchart/#/options-hybrid-navigation)
+
+- [搭配紧凑布局、拖放规则、平移和缩放](https://dabeng.github.io/vue-orgchart/#/options-compact-drag)
+
+- [搭配横向布局、自定义字段、模板和图标](https://dabeng.github.io/vue-orgchart/#/options-horizontal-template)
+
+- [搭配自下而上布局、导航与 PDF 导出](https://dabeng.github.io/vue-orgchart/#/options-export-navigation)
+
+### 在本地运行示例
+
+在仓库根目录执行以下命令。
 
 ```sh
-npm test
-npm run test:coverage
-npx playwright install chromium
-npm run test:e2e
-npm run check
+npm ci
+npm run dev
 ```
 
-`npm run build` 构建示例到 `demo-dist/`；`npm run build-component` 构建 ESM、CJS、CSS 和完整类型声明到 `dist/`。本次更改没有发布 npm 包，仓库版本 2.0.0 不代表注册表已提供这个版本。
+### 展开与折叠回归测试
+
+```sh
+npx playwright install chromium
+npm run test:e2e -- test/e2e/demos.spec.ts -g "collapse|expansion"
+```
+
+### 家谱回归测试
+
+```sh
+npm run test:e2e -- test/e2e/family.spec.ts
+```
 
 ## 使用
+
+### 实例化组织结构图
 
 ```vue
 <script setup lang="ts">
@@ -48,15 +211,7 @@ const data = shallowRef<OrgNode>({
 
 保留 `:datasource`、`@node-click` 和 `app.use(OrgChart)`。方法通过组件 `ref` 调用，节点参数可以是 ID、节点数据或原生 HTMLElement。保存编辑结果使用 `getHierarchy(true)` 或 `getFlatDatasource()`，输入对象不会被修改。
 
-## 数据格式
-
-- 普通嵌套 JSON：`children` 为节点数组。
-- 扁平记录：`parent_id` 指向父节点；必须只有一个根。支持乱序、数字/字符串 ID 匹配、ID 为零和自定义 `nodeId`。非法 ID、重复 ID、孤立节点和循环引用会报错。
-- 嵌套 UL：传入 `HTMLUListElement`，`li.id`、`data-name`、`data-title` 会转换为节点字段。
-- 家谱：二维数组表示家庭组，`children` 也是二维数组。每个成员独立拥有其后代；删除或移动成员不影响配偶。
-- 扁平家谱：显式调用 `flatToFamily(rows, nodeId)`，需要 `family_id`；仅有 `parent_id` 无法表示配偶关系。
-
-## Vue 组件接口
+### Vue 组件绑定
 
 以下说明以当前组件的 `ChartOptions`、`OrgChartInstance`、插槽和 Vue emits 为准。配置通过响应式 props 传入；命令通过组件模板 ref 调用。无需构造函数或容器选择器。正常修改配置不需要调用 init。
 
@@ -82,7 +237,42 @@ function addTeam() {
 
 ref 在挂载前与卸载后为 null，应在事件处理函数、onMounted 或渲染完成后调用方法。优先使用响应式 props；setOptions 的命令式值会覆盖对应 prop，直到下一次命令式设置替换它，不宜同时用两套来源控制同一个选项。
 
-### Props
+### 数据源示例
+
+- 普通嵌套 JSON：`children` 为节点数组。
+- 扁平记录：`parent_id` 指向父节点；必须只有一个根。支持乱序、数字/字符串 ID 匹配、ID 为零和自定义 `nodeId`。非法 ID、重复 ID、孤立节点和循环引用会报错。
+- 嵌套 UL：传入 `HTMLUListElement`，`li.id`、`data-name`、`data-title` 会转换为节点字段。
+- 家谱：二维数组表示家庭组，`children` 也是二维数组。每个成员独立拥有其后代；删除或移动成员不影响配偶。
+- 扁平家谱：显式调用 `flatToFamily(rows, nodeId)`，需要 `family_id`；仅有 `parent_id` 无法表示配偶关系。
+
+### 数据属性
+
+| 字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `id` | 非空字符串或有限数字 | 默认标识字段，可用 `nodeId` 更换。持久化要求所有节点都有唯一 ID，`0` 有效。 |
+| `name`、`title` | 字符串 | 默认标题和内容，可分别通过 `nodeTitle`、`nodeContent` 更换。 |
+| `children` | `OrgNode[]` 或 `OrgNode[][]` | 普通子节点数组，或按家庭分组的二维数组。 |
+| `parent_id` | ID 或 `null` | 扁平记录的父节点 ID；`null` 或省略表示根。 |
+| `family_id` | ID | 由 `flatToFamily()` 用来还原家庭分组。 |
+| `collapsed` | 布尔值 | 初始折叠子节点。旧数据也可用子节点的 `slide-up` 类折叠父节点。 |
+| `className` | 字符串 | 附加节点 CSS 类。 |
+| `hybrid`、`compact` | 布尔值 | 垂直或紧凑分支；垂直布局优先。 |
+| `levelOffset` | 数字 | 调整视觉层级，不改变父子关系。 |
+| `width`、`height` | 正数 | 节点尺寸（像素）；自定义内容也可自动测量。 |
+| 自定义字段 | 可结构化复制的值 | 保留给插槽、回调和快照使用。不要在数据里放函数。 |
+
+#### 带 `parent_id` 的扁平数组
+
+```ts
+const rows = [
+  { id: 2, parent_id: 0, name: '工程部' },
+  { id: 0, parent_id: null, name: '公司' },
+]
+```
+
+直接绑定 `:data="rows"`。家谱则先调用 `flatToFamily(rows, nodeId)`，再绑定返回的分组数组。
+
+### 选项
 
 模板使用 kebab-case，如 `:visible-level="2"`；配置对象使用 camelCase。空图不要求任何 prop，非空图提供 data 或 datasource。未设置表示 undefined。
 
@@ -121,43 +311,49 @@ icons 字段为 `theme`、`parentNode`、`expandToUp`、`collapseToDown`、`coll
 
 数据可使用 children、parent_id、family_id、collapsed、className、hybrid、compact、levelOffset、width、height 和自定义可序列化字段。family_id 只供 flatToFamily 转换；parent_id 本身不能表示配偶。levelOffset 仅改变视觉位置，不改变层级。width/height 为正数像素，插槽内容也会被测量。无 ID 的嵌套数据可渲染，但保存快照要求所有节点有 ID。数据中不要放函数。
 
-### Ref 调用约定
+### 方法
+
+#### 数据与生命周期契约
 
 下列方法均通过 chart.value 调用，类型为 OrgChartInstance。`NodeRef` 接受 ID、含配置 ID 字段的数据记录或节点 HTMLElement；推荐 ID。无效节点引用抛 Error。数据查询同步可用；编辑后查询 DOM 需要 await nextTick。未特别说明的方法返回 void。
 
-### chart / chartContainer
+#### API 参考
+
+下面的方法按生命周期、编辑与加载、查询、展开与过滤、视口与小地图、导出排列。优先传递节点 ID；修改后如需读取新 DOM，先 `await nextTick()`。
+
+#### chart / chartContainer
 
 chart.value 上的只读 DOM getter，不是额外的 Vue ref。chart 为内部图表元素，销毁后是 null；chartContainer 为滚动容器，未附加时可为 null。仅用于测量或集成，不应用 DOM 修改数据结构。
 
-### init(options = {})
+#### init(options = {})
 
 可选参数 Partial ChartOptions，默认空对象；返回 OrgChartInstance。显式重新初始化，重置展开/选择；未替换 data 时保留编辑，可以恢复已销毁图表。正常响应式配置不需要此方法。
 
-### setOptions(options) / setOptions(name, value)
+#### setOptions(options) / setOptions(name, value)
 
 传 Partial ChartOptions，或选项名与值；返回 OrgChartInstance。先验证再应用；普通布局变更保留数据、选择、视口及折叠状态。visibleLevel 变更重置展开；替换 data 或 nodeId 重建模型。命令式值覆盖同名 prop，优先使用 props 管理应用状态。
 
-### destroy()
+#### destroy()
 
 无参数；返回 OrgChartInstance。可重复调用，移除图表，取消请求、手势、观察器与帧任务。Vue 卸载自动执行；挂载中的模板 ref 仍存在，内部 chart 变成 null。可用 init({ data }) 恢复。
 
-### addAncestors(data, parentId)
+#### addAncestors(data, parentId)
 
 必填祖先 Datasource 和其中接收旧根的 NodeId；返回 void。向祖先数据中 parentId 对应记录追加现有根组。parentId 必须存在于新祖先层级中。
 
-### addDescendants(data, parent)
+#### addDescendants(data, parent)
 
 必填 OrgNode[] 或 OrgNode[][]，再传父 NodeRef；返回 void。data 在前的 addChildren 别名，追加而非替换，展开接收父节点。
 
-### addParent(currentRoot, data)
+#### addParent(currentRoot, data)
 
 必填当前根 NodeRef 和带 ID 的新父 OrgNode；返回 void。包装根层级，非根参数被拒绝。普通节点改父级使用 moveNode。
 
-### addSiblings(node, data)
+#### addSiblings(node, data)
 
 必填锚点 NodeRef 和新兄弟 OrgNode[] 或 OrgNode[][]；返回 void。在相同父节点下追加分组；普通树根不能直接追加兄弟，需先增加父节点。
 
-### addChildren(node, data)
+#### addChildren(node, data)
 
 必填父 NodeRef 和子 OrgNode[] 或 OrgNode[][]；返回 void。追加并展开父节点，所有新增 ID 必须在整张图中唯一。
 
@@ -167,15 +363,15 @@ await nextTick()
 const element = chart.value?.getNode('design')
 ```
 
-### removeNodes(node)
+#### removeNodes(node)
 
 必填 NodeRef；返回 void。删除该成员及其后代、取消相关请求并修复选择；不因同家庭而删除配偶。删除最后一个/普通树根节点会触发销毁清理。
 
-### moveNode(node, target)
+#### moveNode(node, target)
 
 两个必填 NodeRef：待移动成员和新父节点；返回 void。移动成员及其后代，保留周围配偶；根、自身、现父级、后代和 dropCriteria 拒绝都会抛错。成功后发出 node-drop 通知，不能用该事件取消移动。程序调用不要求 draggable 为 true。
 
-### loadChildren(node, loader)
+#### loadChildren(node, loader)
 
 必填 NodeRef 和 `(copiedData: OrgNode, signal: AbortSignal) => Promise<OrgNode[] | OrgNode[][]>`；返回 `Promise<boolean>`。同节点请求去重，成功追加并发出 load。重复、过期或取消返回 false；其他失败发出 load-error 并拒绝 Promise，调用方仍需 catch。删除节点、替换数据或卸载取消关联请求；组件不会自动请求未知子节点。
 
@@ -191,123 +387,123 @@ async function loadTeam() {
 }
 ```
 
-### getHierarchy(includeNodeData = false)
+#### getHierarchy(includeNodeData = false)
 
 可选 boolean，默认 false。返回复制的 ID/children 层级；true 返回完整记录；家庭保持分组数组。包含已加载的隐藏/折叠后代。空图或缺少必要 ID 时返回错误字符串，持久化前检查 typeof，不会自动提交服务器。
 
-### getFlatDatasource()
+#### getFlatDatasource()
 
 无参数。返回深度优先的完整扁平记录副本，包含隐藏节点；重新计算 parent_id，根为 null，排除 children、level、内部 parentId。错误字符串同 getHierarchy。家庭导出 family_id 是本次快照的临时分组 ID；恢复家庭时先 flatToFamily，不能当普通单根扁平记录直接传入。
 
-### getNode(node)
+#### getNode(node)
 
 必填 NodeRef；返回已注册 HTMLElement 或 null。未知节点抛 Error；null 表示已知记录的元素尚未注册。隐藏元素也可能返回，逻辑可见性用 getNodeState。
 
-### getNodeState(node, relation?)
+#### getNodeState(node, relation?)
 
 必填 NodeRef；可选 parent / children / siblings，不传时查询节点自身。返回 `{ exist: boolean, visible: boolean }`。visible 表示至少一个已加载关系节点逻辑可见，不代表出现在屏幕内或服务器存在未知数据。
 
-### getParent(node)
+#### getParent(node)
 
 必填 NodeRef；返回父 HTMLElement 或 null。包含已加载但隐藏的父节点，根返回 null。
 
-### getChildren(node)
+#### getChildren(node)
 
 必填 NodeRef；返回直接子 HTMLElement[]，包含已加载的隐藏节点，不递归。家庭中返回该成员拥有的孩子，不采用共享控制按钮的配偶回退。
 
-### getSiblings(node)
+#### getSiblings(node)
 
 必填 NodeRef；返回相同图表父节点下除自身外的成员 HTMLElement[]，包含隐藏成员，不等同于每家庭一个元素。
 
-### getRelatedNodes(node, relation)
+#### getRelatedNodes(node, relation)
 
 必填 NodeRef 及 parent / children / siblings。parent 返回 HTMLElement 或 null，其他返回 HTMLElement[]。是否可见另用 getNodeState 判断。
 
-### getPath(node)
+#### getPath(node)
 
 必填 NodeRef；返回从根到该成员的复制 OrgNode[]，包含本节点和已隐藏祖先。用于汇报路径或面包屑。
 
-### hideParent(node)
+#### hideParent(node)
 
 必填 NodeRef；返回 void。隐藏祖先卡片和沿途兄弟家庭，保留当前后代路径；不删除数据。
 
-### showParent(node)
+#### showParent(node)
 
 必填 NodeRef；返回 void。仅恢复一层父家庭，不恢复隐藏的兄弟家庭。恢复所有祖先需沿路径多次调用，并非全部展开。
 
-### hideChildren(node)
+#### hideChildren(node)
 
 必填 NodeRef；返回 void。折叠已加载的后代及其深层分支；再次展开只恢复直接子组，与原版导航一致。仅一方拥有孩子时配偶可操作共享控制。
 
-### showChildren(node)
+#### showChildren(node)
 
 必填 NodeRef；返回 void。展开直接子组，保留更深层折叠，不会请求远程孩子。
 
-### hideSiblings(node, direction?)
+#### hideSiblings(node, direction?)
 
 必填 NodeRef；可选 left / right，不传则两侧；返回 void。按逻辑兄弟顺序隐藏家庭组并折叠其后代，保留当前配偶组；横向布局时两侧会显示为上下。方法的方向参数不依赖 toggleSiblingsResp。
 
-### showSiblings(node, direction?)
+#### showSiblings(node, direction?)
 
 与 hideSiblings 参数相同；返回 void。恢复指定一侧或两侧家庭，其后代保持折叠；直接父家庭若隐藏则一并恢复。不改变父子与配偶关系。
 
-### expandAll(depth = 999)
+#### expandAll(depth = 999)
 
 可选非负整数，默认 999；返回 void。清除兄弟/祖先隐藏并展开到实际深度，0 全隐藏、1 仅根；非法值抛 RangeError。不请求远程节点，也不清除文本过滤。
 
-### collapseAll()
+#### collapseAll()
 
 无参数；返回 void。等同 expandAll(1)，只显示根，并重置嵌套展开状态。
 
-### filterNodes(keyword)
+#### filterNodes(keyword)
 
 必填字符串；返回 void。去除首尾空白后，不区分大小写匹配 nodeTitle 字段，显示命中及祖先路径/家庭成员；空白字符串关闭过滤。过滤时隐藏关系控制，不删除数据或丢失原折叠状态。
 
-### clearFilter()
+#### clearFilter()
 
 无参数；返回 void。清空过滤词，恢复底层导航状态。过滤不影响快照内容。
 
-### setChartScale(multiplier, anchor?)
+#### setChartScale(multiplier, anchor?)
 
 必填正数相对倍率；可选滚动容器视口内 `{ x, y }`；返回 void。1.2 表示当前比例乘 1.2，并非绝对比例。无效/非正倍率忽略；结果限制在包含边界的上下限，锚点固定。Vue 调用不需要 DOM chart 参数。
 
-### getViewport()
+#### getViewport()
 
 无参数；返回复制的 Viewport `{ x, y, scale }`，不是可直接修改的响应式状态。实时展示使用 pan/zoom 事件或 toolbar 插槽。
 
-### centerOnNode(node)
+#### centerOnNode(node)
 
 必填 NodeRef；返回 void。展开祖先路径，在下一次 Vue 更新后居中已测量节点；不会清空过滤，非匹配节点先 clearFilter。
 
-### resetView()
+#### resetView()
 
 无参数；返回 void。重置平移、滚动及比例 1，比例仍受上下限约束；不重置数据、折叠、过滤或选择。
 
-### attachMinimap()
+#### attachMinimap()
 
 无参数；返回 OrgChartInstance。命令式启用小地图并覆盖同名 prop。正常应用状态优先使用绑定 minimap。
 
-### detachMinimap()
+#### detachMinimap()
 
 无参数；返回 OrgChartInstance。命令式关闭小地图，同样覆盖 minimap prop。
 
-### updateMinimap(forceRefresh = false)
+#### updateMinimap(forceRefresh = false)
 
 可选 boolean，默认 false；返回 void。同步读取容器尺寸和滚动位置。预览几何本身是响应式的，该参数不额外重建节点；正常 Vue 更新和滚动自动刷新。
 
-### export(filename?, extension?)
+#### export(filename?, extension?)
 
 可选文件名及 png/pdf，默认使用 exportFilename/exportFileextension；返回 Promise<HTMLCanvasElement 或 false>。空图、忙碌、销毁返回 false；失败发出 export-error 并拒绝，成功/失败都清遮罩。捕获当前可见的完整逻辑布局，移除视口变换/控制按钮，不包含折叠后代。需要 catch；标记 data-export-ignore 可跳过插槽内元素。
 
-### exportPNG(canvas, filename = 'OrgChart')
+#### exportPNG(canvas, filename = 'OrgChart')
 
 必填 HTMLCanvasElement，可选文件名默认 OrgChart；返回 `Promise<void>`。直接下载已有画布并回收 URL；不管理组件遮罩或发出组件导出事件，编码失败需自行捕获。
 
-### exportPDF(canvas, filename = 'OrgChart', exportScale = 1)
+#### exportPDF(canvas, filename = 'OrgChart', exportScale = 1)
 
 必填画布，可选文件名和正有限倍数；返回 `Promise<void>`。无效倍数使用 1，PDF 尺寸为画布像素除以倍数。直接操作已有画布，不管理组件遮罩/事件。
 
-## 插槽和事件
+### 插槽
 
 ```vue
 <OrgChart :data="data">
@@ -326,6 +522,8 @@ async function loadTeam() {
 
 交互按钮用 @click.stop 避免选择节点。插槽中不要直接改结构数据，使用方法或替换绑定源。默认文本转义；HTML 模板自行净化；createNode 只用于明确的 DOM 扩展。
 
+### 事件
+
 | Vue 事件 | 载荷 | 触发时机 |
 | --- | --- | --- |
 | `node-click`、`select` | 复制的 OrgNode | 节点激活/选择。 |
@@ -342,7 +540,9 @@ async function loadTeam() {
 
 这些是 Vue emits，直接接收载荷，不读 event.detail，也不能 preventDefault 取消结构操作。v-model:data 对应 update:data，别名 v-model:datasource 对应 update:datasource；只绑定一个。组件发出自身快照后父级原样回传会保留导航状态；不同来源对象替换会重建模型。选择、过滤和视口变化不发结构更新。
 
-## 样式、数据助手和类型
+### 使用技巧
+
+#### 样式、数据助手和类型
 
 组件设置高度，scoped 样式使用 :deep 访问内部节点。CSS 变量及默认值：--oc-node-width 168px、--oc-row-height 72px、--oc-line-color #96ada6、--oc-hover-color #e7f4ef、--oc-control-color #136b5a、--oc-control-hover-color #d7eee5、--oc-duration 180ms。根据系统减少动画偏好关闭过渡。
 
@@ -350,14 +550,10 @@ async function loadTeam() {
 
 公开类型包括 OrgChartInstance、ChartOptions、OrgNode、Datasource、NodeRef、NodeId、Direction、Relation、NodeState、Viewport、Icons、ChartEvent。Datasource 可为对象、普通/家庭数组、UL 或 null。使用 type import 给应用函数声明类型。完整英文参考见 [README](README.md#component-ref-methods)。
 
-## 导出、性能和兼容说明
+#### 如何恢复视口？
 
-`await chart.value.export('组织架构', 'pdf')` 按需加载 html2canvas/jsPDF。导出当前可见图表，不含折叠后代。头像应使用 `crossorigin="anonymous"`，外部图片服务器必须允许 CORS。忙碌、空图或已销毁时返回 `false`；失败会抛错并清除遮罩。
+图表平移或缩放后找不到时，调用 `chart.value?.resetView()` 恢复初始视口；要定位到特定节点，用 `centerOnNode(id)`。
 
-万节点示例包含 10,000 个真实加载节点，初始展开到第二层。可点击全部展开；显示实测时间，不承诺所有设备 500ms。地图演示使用 OpenLayers 和本地示意大陆数据，不是精确地图服务。
+## 浏览器兼容性检查
 
-键盘支持聚焦节点、Enter/Space 选择或激活按钮、方向键导航及 Escape 清除选择。隐藏节点使用 `inert`，支持系统减少动画偏好。桌面原生拖放和触摸长按拖放都有实现。
-
-依赖采用 npm 查询的最新稳定兼容组合。TypeScript 7 尚不满足 typescript-eslint 的 peer 范围，所以使用兼容的 6.0 系列；未使用 `--force` 或 `--legacy-peer-deps`。详见 [迁移说明](docs/migration.md) 和 [测试说明](docs/testing.md)。
-
-MIT，详见 [LICENSE](LICENSE)。原版结构设计与头像资源来自 dabeng/OrgChart。
+请使用支持 `ResizeObserver` 和 Pointer Events 的现代 Chrome、Edge、Firefox 或 Safari。IE 不受支持。自动化浏览器测试覆盖桌面 Chromium 和移动端 Chromium 模拟环境。
