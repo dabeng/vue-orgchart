@@ -6,7 +6,7 @@
 
 Vue 3 organization charts and grouped family trees based on the behavior of [OrgChart](https://github.com/dabeng/OrgChart). No jQuery or Vue 2 runtime is required.
 
-**Other versions:** [Vanilla TypeScript](https://github.com/dabeng/OrgChart) · [Vanilla JavaScript](https://dabeng.github.io/orgchartjs/) · [Web Components](https://dabeng.github.io/webcomponents-orgchart/) · [Angular](https://dabeng.github.io/angular-orgchart/) · [React](https://dabeng.github.io/react-orgchart/)
+**Other versions:** [Vanilla TypeScript](https://github.com/dabeng/OrgChart) · [Vanilla JavaScript](https://github.com/dabeng/orgchartjs) · [Web Components](https://github.com/dabeng/webcomponents-orgchart) · [Angular](https://github.com/dabeng/angular-orgchart) · [React](https://github.com/dabeng/react-orgchart)
 
 ## Foreword
 
