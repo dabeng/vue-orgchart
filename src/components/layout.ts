@@ -1,4 +1,3 @@
-import { flextree } from 'd3-flextree'
 import type { ChartModel } from './tree'
 import type { ResolvedOptions } from './options'
 import type { NormalizedNode, OrgNode } from './types'
@@ -93,16 +92,17 @@ export function layoutChart(model: ChartModel, options: ResolvedOptions, visible
       for (const child of descendants) { positions.push([indent, cursor]); cursor += child.height + 18 }
       block.width = Math.max(headerWidth, ...descendants.map(child => child.width + indent)); block.height = cursor - 18
     } else {
-      const engine = flextree<{ width: number; height: number; children?: Block[] }>({ nodeSize: node => [node.data.width, node.data.height + (node.data.height ? gap : 0)], spacing: 24 })
-      const hierarchy = engine.hierarchy({ width: headerWidth, height: block.height, children: descendants })
-      engine(hierarchy)
-      const left = Math.min(-headerWidth / 2, ...(hierarchy.children ?? []).map(node => node.x - node.data.width / 2))
-      const right = Math.max(headerWidth / 2, ...(hierarchy.children ?? []).map(node => node.x + node.data.width / 2))
-      for (const node of hierarchy.children ?? []) positions.push([node.x - node.data.width / 2 - left, node.y])
-      for (const box of block.boxes.values()) box.x += -left - headerWidth / 2
-      for (const link of block.links) link.points = link.points.map(([px, py]) => [px - left - headerWidth / 2, py])
-      block.anchorX = -left
-      block.width = right - left; block.height += levelGap + Math.max(...descendants.map(child => child.height))
+      const siblingGap = 24
+      const rowWidth = descendants.reduce((width, child) => width + child.width, siblingGap * (descendants.length - 1))
+      const width = Math.max(headerWidth, rowWidth)
+      const headerX = (width - headerWidth) / 2
+      const childY = block.height + levelGap
+      let childX = (width - rowWidth) / 2
+      for (const child of descendants) { positions.push([childX, childY]); childX += child.width + siblingGap }
+      for (const box of block.boxes.values()) box.x += headerX
+      for (const link of block.links) link.points = link.points.map(([px, py]) => [px + headerX, py])
+      block.anchorX = width / 2
+      block.width = width; block.height = childY + Math.max(...descendants.map(child => child.height))
     }
     const originX = block.anchorX
     const originY = offset + headerHeight

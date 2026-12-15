@@ -70,7 +70,6 @@
   },
   "dependencies": {
     "@lucide/vue": "^1.67.0",
-    "d3-flextree": "^2.1.2",
     "html2canvas": "^1.4.1",
     "jspdf": "^4.2.1"
   },
@@ -79,7 +78,6 @@
     "markdown-it": "^15.0.3",
     "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.64.1",
-    "@types/d3-flextree": "^2.1.4",
     "@types/node": "^26.6.6",
     "@vitejs/plugin-vue": "^6.0.10",
     "@vitest/coverage-v8": "^5.1.0",

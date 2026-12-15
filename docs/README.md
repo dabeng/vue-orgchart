@@ -15,7 +15,7 @@ Vue 3 organization charts, grouped family trees and multi-parent reporting graph
 ## Features
 
 - Nested JSON, unordered flat `parent_id` records, nested UL elements and grouped family arrays.
-- Four directions; vertical, hybrid, compact and callback-selected compact layouts; variable node sizes and level offsets. Standard sibling packing uses `d3-flextree`.
+- Four directions; vertical, hybrid, compact and callback-selected compact layouts; variable node sizes and level offsets.
 - Animated parent/child/sibling navigation, independently toggled sibling sides, initial depth and collapsed branches.
 - Immutable input, reactive props, `v-model:data`, ancestor/descendant insertion, editing, cycle-safe drag/drop and JSON/flat snapshots.
 - Pointer pan, wheel and two-finger zoom, touch-hold drag, inclusive zoom limits and interactive minimap.
@@ -23,6 +23,7 @@ Vue 3 organization charts, grouped family trees and multi-parent reporting graph
 - Lazy-loaded PNG/PDF export, local portrait assets and OpenLayers geographic demo.
 - Keyboard focus, Enter/Space controls, arrow navigation, hidden-node inertness and reduced-motion support.
 - If collapsing a branch moves a focused relation button away from the pointer, it keeps keyboard focus. Press Enter or Space to expand the branch again.
+- On a touchscreen, tap a card to reveal its controls without mouse hover.
 - All 58 v9 gallery scenarios, including matrix reporting, sibling sorting, keyboard navigation and a bill of materials.
 
 ## Installation

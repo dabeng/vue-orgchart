@@ -42,6 +42,23 @@ describe('layout and option contracts', () => {
     expect(layoutChart(new ChartModel(data), resolveOptions({}), () => true, () => false).boxes.size).toBe(1)
     expect(layoutChart(new ChartModel(null), resolveOptions({}), () => true, () => true).boxes.size).toBe(0)
   })
+  it('reserves space for wide descendants and re-centers siblings after collapse', () => {
+    const model = new ChartModel({ id: 'root', children: [
+      { id: 'branch', children: [{ id: 'wide', width: 400 }] }, { id: 'sibling', width: 100 },
+    ] })
+    const render = (open: boolean) => layoutChart(model, resolveOptions({}), () => true, node => open || node.key !== 'branch')
+    const layout = render(true)
+    const root = layout.boxes.get('root')!
+    const wide = layout.boxes.get('wide')!
+    const sibling = layout.boxes.get('sibling')!
+    expect(sibling.x).toBeGreaterThan(wide.x + wide.width)
+    expect(root.x + root.width / 2).toBe((wide.x + sibling.x + sibling.width) / 2)
+    expect(layout.links.find(link => link.target === 'wide')?.points.at(-1)).toEqual([wide.x + wide.width / 2, wide.y])
+    const collapsed = render(false)
+    expect(collapsed.boxes.has('wide')).toBe(false)
+    expect(collapsed.width).toBeLessThan(layout.width)
+    expect(render(true)).toEqual(layout)
+  })
   it('stacks children at the configured level on one spine, with nested groups indented', () => {
     const model = new ChartModel({ id: 'root', children: [
       { id: 'peer' }, { id: 'parent', children: [{ id: 'leaf' }, { id: 'branch', children: [{ id: 'nested' }] }] },

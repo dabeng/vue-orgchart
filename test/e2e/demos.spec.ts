@@ -121,8 +121,13 @@ test('compact branches match the native grids and nested toggles', async ({ page
   })
   async function toggle(name: string, expand: boolean) {
     const node = chart.getByRole('treeitem', { name, exact: true })
-    if (isMobile) await node.tap(); else await node.hover()
+    if (isMobile) {
+      await node.tap()
+      // Touch activation must work even when Chromium does not retain mouse hover.
+      await node.dispatchEvent('mouseleave')
+    } else await node.hover()
     const control = node.getByRole('button', { name: expand ? 'Expand compact layout' : 'Use compact layout' })
+    await expect(control).toBeVisible()
     await expect.poll(() => control.evaluate((element, expand) => {
       const bounds = element.getBoundingClientRect()
       const cardEdge = element.closest('.node')!.querySelector(expand ? '.content' : '.title')!.getBoundingClientRect()

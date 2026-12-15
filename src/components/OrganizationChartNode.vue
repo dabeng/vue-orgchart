@@ -55,6 +55,9 @@ function focusout(event: FocusEvent) {
   if (!focused.value) { pointerFocused.value = false; props.context.focusCard(props.entry.key, false) }
 }
 function isRelationControl(target: EventTarget | null) { return target instanceof Element && !!target.closest('.oc-control') }
+function pointerdown(event: PointerEvent) {
+  pointerFocused.value = event.pointerType !== 'touch' && !isRelationControl(event.target)
+}
 function focusin(event: FocusEvent) {
   if (isRelationControl(event.target)) pointerFocused.value = false
   focused.value = true; props.context.focusCard(props.entry.key, true)
@@ -90,7 +93,7 @@ function keydown(event: KeyboardEvent) {
   <div ref="node" v-show="!!position" class="node" :class="[entry.data.className?.replace(/\bslide-up\b/g, ''), `oc-motion-${motion}`, { focused: context.selected.value === entry.key, 'graph-selected': context.model.value.graph && context.graphActive.value === entry.key, 'graph-muted': context.graphNeighborhood.value && !context.graphNeighborhood.value.has(entry.key), 'oc-drop-target': context.dropTarget.value === entry.key, 'oc-dragging': context.dragging.value === entry.key, matched: context.keyword.value && String(entry.data[options.nodeTitle]).toLowerCase().includes(context.keyword.value.toLowerCase()) }]"
     :id="entry.data[options.nodeId] == null ? undefined : String(entry.data[options.nodeId])" :data-node-key="entry.key" :data-parent="entry.parentKey" :data-level="entry.depth" :data-layout="mode" :style="style"
     role="treeitem" :tabindex="position && (!options.keyboardNavigation || context.tabStop.value === entry.key) ? 0 : -1" :inert="!position" :aria-level="entry.depth" :aria-label="String(entry.data[options.nodeTitle] ?? entry.key)" :aria-expanded="hasChildren ? childrenVisible : undefined" :aria-selected="context.selected.value === entry.key" :aria-busy="context.loading.has(entry.key)" :aria-hidden="!position"
-    :data-oc-drop="context.dropTarget.value === entry.key ? context.dropMarker.value : undefined" :draggable="options.sortableSiblings || (options.draggable ?? options.drag ?? false)" @mouseenter="hovered = true" @mouseleave="hovered = false" @focusin="focusin" @focusout="focusout" @click.stop="context.select(entry)" @keydown.capture="pointerFocused = false" @keydown="keydown" @dragstart="context.dragStart(entry, $event)" @dragover="context.dragOver(entry, $event)" @dragleave="context.dragLeave" @dragend="context.dragEnd" @drop="context.drop(entry, $event)" @pointerdown.capture="pointerFocused = !isRelationControl($event.target)" @pointerdown="context.touchStart(entry, $event)">
+    :data-oc-drop="context.dropTarget.value === entry.key ? context.dropMarker.value : undefined" :draggable="options.sortableSiblings || (options.draggable ?? options.drag ?? false)" @mouseenter="hovered = true" @mouseleave="hovered = false" @focusin="focusin" @focusout="focusout" @click.stop="context.select(entry)" @keydown.capture="pointerFocused = false" @keydown="keydown" @dragstart="context.dragStart(entry, $event)" @dragover="context.dragOver(entry, $event)" @dragleave="context.dragLeave" @dragend="context.dragEnd" @drop="context.drop(entry, $event)" @pointerdown.capture="pointerdown" @pointerdown="context.touchStart(entry, $event)">
     <slot :node-data="cardData" :node="cardData" :selected="context.selected.value === entry.key" :expanded="childrenVisible" :loading="context.loading.has(entry.key)">
       <div v-if="typeof template === 'string'" class="oc-custom-template" v-html="template" />
       <CustomTemplate v-else-if="template" />

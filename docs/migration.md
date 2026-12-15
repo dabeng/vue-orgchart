@@ -24,7 +24,7 @@ The original DOM-mutating implementation and the Vue component do not share priv
 
 ## Dependency Compatibility
 
-Dependencies were resolved from npm's latest stable tags and pinned by the lockfile. TypeScript 7 cannot satisfy typescript-eslint's supported `<6.1` peer range, so the latest compatible TypeScript 6.0 line is used. `@lucide/vue` replaces deprecated `lucide-vue-next`. `d3-flextree` performs variable-size sibling packing; OpenLayers is a demo-only development dependency. Export libraries are runtime dynamic imports. No jQuery, Font Awesome or polyfill script is required.
+Dependencies were resolved from npm's latest stable tags and pinned by the lockfile. TypeScript 7 cannot satisfy typescript-eslint's supported `<6.1` peer range, so the latest compatible TypeScript 6.0 line is used. `@lucide/vue` replaces deprecated `lucide-vue-next`. Tree layout needs no third-party layout engine. OpenLayers is a demo-only development dependency. Export libraries are runtime dynamic imports. No jQuery, Font Awesome or polyfill script is required.
 
 ## Operational Limits
 

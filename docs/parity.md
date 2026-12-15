@@ -9,7 +9,7 @@ The reference is [OrgChart v9.0.0](https://github.com/dabeng/OrgChart/tree/v9.0.
 | Chart themes | Green, red and blue paper, grid, cards, focus, minimap and SVG export colors | browser theme switching |
 | JSON/local/remote/UL/flat sources | ChartModel, flatToTree, ulToTree, application fetch | tree, demos, browser loads |
 | Grouped family source and custom ids | Household arrays, member-owned children, flatToFamily | tree, layout, component, family E2E |
-| Four directions and variable widths | layoutChart + d3-flextree + ResizeObserver | layout nonoverlap, all-demo E2E |
+| Four directions and variable widths | layoutChart + ResizeObserver | layout nonoverlap, all-demo E2E |
 | verticalLevel, hybrid, compact callback/data | Layout mode precedence and subblocks | layout, demo combinations |
 | levelOffset | Visual offset with real depth preserved | layout, level-offset demo |
 | Initial collapse and visibleLevel | Explicit Vue defaults, collapsed set, slide-up compatibility | component depth matrix |
