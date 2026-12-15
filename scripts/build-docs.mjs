@@ -54,8 +54,8 @@ for (const locale of locales) {
       }
     }
   }
-  for (const image of content.querySelectorAll('img[src="../cover.jpg"]')) {
-    image.setAttribute('src', docs + 'cover.jpg');
+  for (const image of content.querySelectorAll('img[src="../cover.png"]')) {
+    image.setAttribute('src', docs + 'cover.png');
     image.classList.add('cover');
   }
   for (const table of content.querySelectorAll('table')) {
@@ -116,6 +116,6 @@ for (const locale of locales) {
   log(`Generated public/docs/${locale.dir}index.html`);
 }
 
-for (const [source, target] of [['cover.jpg', 'cover.jpg'], ['public/logo.png', 'logo.png'], ['docs/style.css', 'style.css']]) {
+for (const [source, target] of [['cover.png', 'cover.png'], ['public/logo.png', 'logo.png'], ['docs/style.css', 'style.css']]) {
   await copyFile(new URL(source, root), new URL('public/docs/' + target, root));
 }

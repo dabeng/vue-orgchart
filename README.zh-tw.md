@@ -1,4 +1,4 @@
-![Vue OrgChart](./cover.jpg)
+![Vue OrgChart](./cover.png)
 
 # Vue OrgChart [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](./LICENSE) [![npm version](https://img.shields.io/npm/v/@dabeng/vue-orgchart)](https://www.npmjs.com/package/@dabeng/vue-orgchart)
 
@@ -17,6 +17,6 @@
 - 用作用域插槽自訂卡片，透過範本參照呼叫圖表方法。
 - 儲存樹狀資料，或用 `getGraph()` 取得含收合關係的完整圖資料；可將目前可見的圖表匯出為 PNG 或 PDF。
 
-## [線上 API 文件](https://dabeng.github.io/vue-orgchart/docs/zh-tw/) · [完整文件](./docs/README.zh-tw.md)
+## [線上文件](https://dabeng.github.io/vue-orgchart/docs/zh-tw/)
 
 ## [線上範例](https://dabeng.github.io/vue-orgchart/)

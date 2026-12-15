@@ -1,4 +1,4 @@
-![Vue OrgChart](./cover.jpg)
+![Vue OrgChart](./cover.png)
 
 # Vue OrgChart [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](./LICENSE) [![npm version](https://img.shields.io/npm/v/@dabeng/vue-orgchart)](https://www.npmjs.com/package/@dabeng/vue-orgchart)
 
@@ -17,6 +17,6 @@ OrgChart 9.0.0 for Vue 3.
 - Use a scoped slot for cards and a template ref to call chart methods.
 - Save tree data or the complete reporting graph with `getGraph()`. Export the visible chart as PNG or PDF.
 
-## [Online API docs](https://dabeng.github.io/vue-orgchart/docs/) · [Documentation](./docs/README.md)
+## [Docs](https://dabeng.github.io/vue-orgchart/docs/)
 
 ## [Demos](https://dabeng.github.io/vue-orgchart/)

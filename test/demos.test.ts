@@ -82,8 +82,10 @@ describe('Vue developer documentation', () => {
   emitted(script)
 
   const languages = ['README.md', 'README.zh-cn.md', 'README.zh-tw.md']
-  it.each(languages)('%s links to the full guide in the same language', file => {
-    expect(source(file)).toContain(`](./docs/${file})`)
+  it.each(languages)('%s has one online docs link in the same language', file => {
+    const locale = /^README\.(zh-(?:cn|tw))\.md$/.exec(file)?.[1]
+    const docsLinks = [...source(file).matchAll(/\]\(((?:https:\/\/dabeng\.github\.io\/vue-orgchart)?\.?\/docs\/[^)]*)\)/g)]
+    expect(docsLinks.map(match => match[1])).toEqual([`https://dabeng.github.io/vue-orgchart/docs/${locale ? `${locale}/` : ''}`])
   })
 
   it.each(languages.map(file => `docs/${file}`))('%s covers actual Vue props, exposed methods and emits', file => {

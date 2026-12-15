@@ -48,7 +48,7 @@
     "dist",
     "README.zh-cn.md",
     "README.zh-tw.md",
-    "cover.jpg",
+    "cover.png",
     "docs/*.md",
     "demo/README.md"
   ],
