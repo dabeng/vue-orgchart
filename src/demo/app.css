@@ -66,3 +66,14 @@ footer { display: flex; justify-content: space-between; margin-top: 20px; font-s
 	.sidebar-collapsed .sidebar { display: none; }
 }
 @media (max-width: 760px) { .workbench { grid-template-columns: minmax(0, 1fr); grid-template-rows: 56px 1fr; } .app-header { padding: 0 12px; gap: 8px; } .app-header h1 { font-size: 19px; } .version { padding-left: 8px; } .sidebar { display: none; position: fixed; top: 56px; bottom: 0; height: auto; width: 250px; z-index: 9; box-shadow: 12px 0 24px #21352a15; } .sidebar.open { display: block; } .mobile-menu { display: inline-grid; } .main-panel { padding: 18px 12px; } .view-heading h2 { font-size: 20px; } .metrics { max-width: 140px; justify-content: end; } .toolbar { padding: 8px; gap: 4px; } .toolbar-spacer { flex-basis: 0; } .settings-row { gap: 9px; } .depth-control { margin-left: 0; } .demo-chart { height: 400px; } .edit-fields input { width: 125px; } .inspector-tabs button { padding: 11px 9px; } }
+.scenario-controls, .scenario-controls form { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+.scenario-controls:not(:empty) { padding: .6rem 0; }
+.scenario-controls label, .theme-picker { font-size: .85rem; }
+.view-heading { display: grid; grid-template-columns: minmax(0,1fr) max-content; grid-template-areas: "category metrics" "heading theme" "description description"; gap: 4px 12px; }
+.view-heading .category-label { grid-area: category; }
+.view-heading h2 { grid-area: heading; margin: 0; }
+.view-heading .theme-picker { grid-area: theme; justify-self: end; align-self: start; white-space: nowrap; }
+.view-heading .metrics { grid-area: metrics; justify-self: end; }
+.view-heading .demo-subtitle { grid-area: description; }
+.graph-demo .direction-control, .graph-demo select[aria-label="Layout"] { display: none; }
+.app-header .repository + a { font-size: 12px; text-decoration: none; color: var(--muted); }

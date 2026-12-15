@@ -3,7 +3,7 @@ import type { ChartModel } from './tree'
 import type { ResolvedOptions } from './options'
 import type { NormalizedNode, OrgNode } from './types'
 export interface Box { x: number; y: number; width: number; height: number }
-export interface Link { key: string; source: string; target: string; points: [number, number][]; spouse?: boolean }
+export interface Link { key: string; source: string; target: string; points: [number, number][]; spouse?: boolean; kind?: string; path?: string }
 interface CompactGroup extends Box { depth: number }
 export interface Layout { width: number; height: number; boxes: Map<string, Box>; links: Link[]; modes: Map<string, string>; compactGroups: Map<string, CompactGroup> }
 interface Block { width: number; height: number; anchorX: number; entryY: number; boxes: Map<string, Box>; links: Link[]; compactGroups: Layout['compactGroups'] }
@@ -11,6 +11,10 @@ export function layoutChart(model: ChartModel, options: ResolvedOptions, visible
   const horizontal = options.direction === 'l2r' || options.direction === 'r2l'
   const modes = new Map<string, string>()
   const gap = 38
+  const sizeOf = (node: NormalizedNode) => sizes.get(node.key) ?? {
+    width: Number(node.data.width) > 0 ? Number(node.data.width) : 130,
+    height: Number(node.data.height) > 0 ? Number(node.data.height) : options.nodeContent && node.data[options.nodeContent] != null ? 42 : 22,
+  }
   const compactInputs = new Map<string, OrgNode>()
   function compactInput(node: NormalizedNode): OrgNode {
     const cached = compactInputs.get(node.key)
@@ -34,18 +38,24 @@ export function layoutChart(model: ChartModel, options: ResolvedOptions, visible
     const compact = !vertical && (compactDepth > 0 || group.some(node => node.data.compact || (typeof options.compact === 'function' ? options.compact(compactInput(node)) : options.compact)))
     const compactGrid = compact && !stackChildren
     for (const node of group) modes.set(node.key, vertical ? 'vertical' : compact ? 'compact' : 'horizontal')
-    const offset = Math.max(0, ...active.map(node => Number(node.data.levelOffset) || 0)) * 110
+    // An offset is measured in card rows, not a fixed number of pixels. ResizeObserver
+    // supplies the real row pitch for custom templates and horizontal orientations too.
+    const offset = active.reduce((max, node) => {
+      const levels = Number(node.data.levelOffset) || 0
+      return levels > 0 ? Math.max(max, levels * (sizeOf(node)[horizontal ? 'width' : 'height'] + gap)) : max
+    }, 0)
     const block: Block = { width: 0, height: 0, anchorX: 0, entryY: offset, boxes: new Map(), links: [], compactGroups: new Map() }
     let headerHeight = 0
     for (const node of active) {
-      const size = sizes.get(node.key) ?? { width: Number(node.data.width) > 0 ? Number(node.data.width) : 168, height: Number(node.data.height) > 0 ? Number(node.data.height) : 72 }
+      const size = sizeOf(node)
       const width = horizontal ? size.height : size.width
       const height = horizontal ? size.width : size.height
       if (block.width) block.width += 18
       block.boxes.set(node.key, { x: block.width, y: offset, width, height })
       block.width += width; headerHeight = Math.max(headerHeight, height)
     }
-    block.width = Math.max(24, block.width); block.height = offset + headerHeight; block.anchorX = block.width / 2
+    if (!active.length) block.width = 24
+    block.height = offset + headerHeight; block.anchorX = block.width / 2
     const members = [...block.boxes.values()]
     for (let index = 1; index < members.length; index++) {
       const previous = members[index - 1]!; const current = members[index]!
@@ -119,7 +129,8 @@ export function layoutChart(model: ChartModel, options: ResolvedOptions, visible
   const rootBlocks = model.roots.map(group => build(group)).filter(block => block.boxes.size)
   const combined: Block = { width: 0, height: 0, anchorX: 0, entryY: 0, boxes: new Map(), links: [], compactGroups: new Map() }
   for (const block of rootBlocks) { merge(combined, block, combined.width, 0); combined.width += block.width + 32; combined.height = Math.max(combined.height, block.height) }
-  combined.width = Math.max(168, combined.width - 32); combined.height = Math.max(72, combined.height)
+  combined.width = rootBlocks.length ? combined.width - 32 : 130
+  if (!rootBlocks.length) combined.height = 42
   const transformPoint = ([px, py]: [number, number]): [number, number] => {
     if (options.direction === 'b2t') return [px + 24, combined.height - py + 24]
     if (options.direction === 'l2r') return [py + 24, px + 24]

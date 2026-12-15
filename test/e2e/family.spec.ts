@@ -23,10 +23,27 @@ test('restores whole sibling households after left and right hiding', async ({ p
   await node.getByRole('button', { name: 'Toggle left siblings' }).click(); await expect(page.locator('.node[id="2"]')).toBeVisible(); await expect(page.locator('.node[id="10"]')).toBeVisible()
 })
 test('repeated nested expansion preserves descendants and keyboard focus', async ({ page }) => {
-  const root = page.locator('.node[id="8"]'); await root.focus()
+  const member = (id: string) => page.locator(`.node[id="${id}"]`)
+  async function toggle(id: string, action: 'Collapse' | 'Expand') {
+    const node = member(id)
+    await node.focus()
+    const control = node.getByRole('button', { name: `${action} children` })
+    await control.press('Enter')
+    await expect(node.getByRole('button', { name: action === 'Collapse' ? 'Expand children' : 'Collapse children' })).toBeFocused()
+  }
+  const root = member('8'), child = member('9'), grandchild = member('5'), leaf = member('7')
+  await expect(leaf).toBeVisible()
   for (let iteration = 0; iteration < 5; iteration++) {
-    await root.getByRole('button', { name: 'Collapse children' }).click(); await expect(page.locator('.node[id="7"]')).not.toBeVisible()
-    await root.getByRole('button', { name: 'Expand children' }).click(); await expect(page.locator('.node[id="7"]')).toBeVisible()
+    await toggle('8', 'Collapse')
+    await expect(leaf).toBeHidden()
+    await toggle('8', 'Expand')
+    await expect(child).toBeVisible()
+    await expect(grandchild).toBeHidden()
+    await toggle('9', 'Expand')
+    await expect(grandchild).toBeVisible()
+    await expect(leaf).toBeHidden()
+    await toggle('5', 'Expand')
+    await expect(leaf).toBeVisible()
   }
   await root.focus(); await page.keyboard.press('Enter'); await expect(root).toHaveAttribute('aria-selected', 'true')
 })

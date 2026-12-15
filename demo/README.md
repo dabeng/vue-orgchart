@@ -2,7 +2,7 @@
 
 Open the [live demo](https://dabeng.github.io/vue-orgchart/).
 
-Run `npm ci` and `npm run dev`. Open `http://127.0.0.1:5173/#/ID` using the IDs below. All 46 source OrgChart demo pages have an equivalent scenario.
+Run `npm ci` and `npm run dev`. Append `/#/ID` to the URL printed by Vite. All 58 OrgChart v9.0.0 demo pages have a Vue scenario. Use **Theme** to switch palettes without resetting the chart.
 
 The demo application lives in [src/demo](../src/demo/), separate from the published chart library in [src/components](../src/components/):
 
@@ -12,6 +12,18 @@ The demo application lives in [src/demo](../src/demo/), separate from the publis
 
 | Original page / route ID | Vue scenario |
 | --- | --- |
+| `multi-parent` | Edit graph JSON; pan, filter or export visible reporting lines |
+| `matrix-reporting` | Select a card to inspect functional and project responsibilities |
+| `layered-layout` | Long and short routes between the same ranks, keyboard highlighting |
+| `global-reporting` | Switch between regional tree and functional matrix |
+| `reorg-timeline` | Change the effective date during a manager handover |
+| `service-coverage` | Reverse service/team projections or remove backup edges |
+| `joint-ventures` | Trace and sum indirect ownership interests |
+| `bicycle-parts` | Multiply per-assembly quantities and aggregate repeated SKUs |
+| `keyboard-navigation` | One tab stop, arrows between relatives, Enter/Space expansion |
+| `sort-siblings` | Edge vs center drops and flat export order |
+| `insert-siblings` | Insert ordered batches before or after an anchor |
+| `update-node` | Patch card fields in place and save the complete JSON |
 | `local-datasource` | Nested JSON |
 | `flat-datasource` | Unordered parent_id records |
 | `ul-datasource` | HTMLUListElement normalization |

@@ -19,6 +19,17 @@ export async function captureChart(chart: HTMLElement, options: ResolvedOptions,
   return html2canvas(chart, {
     backgroundColor: '#ffffff', useCORS: true, scale: Number.isFinite(options.exportScale) && options.exportScale > 0 ? options.exportScale : 1,
     width: layout.width, height: layout.height, scrollX: 0, scrollY: 0,
-    onclone: (_document, cloned) => { cloned.style.transform = 'none'; cloned.querySelectorAll<HTMLElement>('.oc-controls, [data-export-ignore]').forEach(element => { element.style.display = 'none' }) },
+    onclone: (_document, cloned) => {
+      cloned.style.transform = 'none'
+      cloned.querySelectorAll<HTMLElement>('.oc-controls, .graph-toggle, [data-export-ignore]').forEach(element => { element.style.display = 'none' })
+      // html2canvas serializes each SVG separately from the CSS that colors it.
+      const live = chart.querySelectorAll('.oc-connections path, .oc-connections rect')
+      cloned.querySelectorAll('.oc-connections path, .oc-connections rect').forEach((shape, i) => {
+        const original = live[i]
+        if (!original) return
+        const style = getComputedStyle(original)
+        for (const attr of ['fill', 'stroke', 'stroke-width', 'stroke-dasharray', 'opacity']) shape.setAttribute(attr, style.getPropertyValue(attr))
+      })
+    },
   })
 }

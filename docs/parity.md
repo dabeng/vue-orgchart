@@ -1,9 +1,12 @@
 # Native OrgChart Parity
 
-The reference is the local/native OrgChart public API and demo catalogue, including its flat records, grouped families, compact layout and minimap additions. This implementation is Vue-owned data/rendering, not a native OrgChart wrapper. Internal DOM nesting and private methods are intentionally not ported. Native public options and methods are enumerated in [API](api.md); every original demo ID is checked in `test/demos.test.ts`.
+The reference is [OrgChart v9.0.0](https://github.com/dabeng/OrgChart/tree/v9.0.0). The component owns its Vue rendering and state; the package does not import the native runtime or require an adjacent checkout. See the [API](api.md) and [58 gallery scenarios](../demo/README.md).
 
 | Native feature | Vue implementation | Verification |
 | --- | --- | --- |
+| Directed acyclic graph | Validated adjacency, longest-path ranks, long-edge routing, legends, shared-report reachability, graph queries | `v9.test.ts` and graph gallery |
+| Sibling ordering and content updates | Relative batch insertion, edge/gap sorting, in-place `updateNode`, immutable snapshots | v9 component and browser tests |
+| Chart themes | Green, red and blue paper, grid, cards, focus, minimap and SVG export colors | browser theme switching |
 | JSON/local/remote/UL/flat sources | ChartModel, flatToTree, ulToTree, application fetch | tree, demos, browser loads |
 | Grouped family source and custom ids | Household arrays, member-owned children, flatToFamily | tree, layout, component, family E2E |
 | Four directions and variable widths | layoutChart + d3-flextree + ResizeObserver | layout nonoverlap, all-demo E2E |

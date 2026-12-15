@@ -1,5 +1,6 @@
 import { toRaw } from 'vue'
-import type { Datasource, NodeId, NodeRef, NormalizedNode, OrgNode, Relation } from './types'
+import { graphSource, type GraphIndex } from './graph'
+import type { ChartOptions, Datasource, NodeId, NodeRef, NormalizedNode, OrgNode, Relation, SiblingPosition } from './types'
 
 function validId(value: unknown): value is NodeId {
   return (typeof value === 'string' && value.trim() !== '') || (typeof value === 'number' && Number.isFinite(value))
@@ -86,7 +87,14 @@ export class ChartModel {
   roots: NormalizedNode[][] = []
   nodes = new Map<string, NormalizedNode>()
   family = false
-  constructor(source: Datasource, public nodeId = 'id') {
+  readonly graph?: GraphIndex
+  constructor(source: Datasource, public nodeId = 'id', format: ChartOptions['dataFormat'] = 'auto') {
+    this.graph = graphSource(source, nodeId, format)
+    if (this.graph) {
+      this.nodes = this.graph.nodes
+      this.roots = this.graph.order.filter(n => n.depth === 1).map(n => [n])
+      return
+    }
     if (source == null) return
     if (typeof HTMLUListElement !== 'undefined' && source instanceof HTMLUListElement) source = ulToTree(source, nodeId)
     if (source == null || (Array.isArray(source) && !source.length)) return
@@ -130,26 +138,36 @@ export class ChartModel {
   }
   parent(node: NormalizedNode) { return node.parentKey == null ? null : this.nodes.get(node.parentKey)! }
   groups(node: NormalizedNode) { return this.parent(node)?.children ?? this.roots }
-  siblings(node: NormalizedNode) { return this.groups(node).flat().filter(other => other !== node) }
+  siblings(node: NormalizedNode) {
+    return this.graph ? [...new Set(this.graph.parents.get(node.key)!.flatMap(parent => this.children(parent)))].filter(n => n !== node)
+      : this.groups(node).flat().filter(other => other !== node)
+  }
   children(node: NormalizedNode) { return node.children.flat() }
   related(node: NormalizedNode, relation: Relation): NormalizedNode[] {
-    if (relation === 'parent') { const parent = this.parent(node); return parent ? [parent] : [] }
+    if (relation === 'parent') { if (this.graph) return this.graph.parents.get(node.key)!; const parent = this.parent(node); return parent ? [parent] : [] }
     if (relation === 'children') return this.children(node)
     if (relation === 'siblings') return this.siblings(node)
     throw new TypeError(`Invalid relation: ${relation}`)
   }
   ancestors(node: NormalizedNode): NormalizedNode[] {
+    if (this.graph) {
+      const ancestors = new Set(this.graph.parents.get(node.key))
+      for (const n of ancestors) this.graph.parents.get(n.key)!.forEach(p => ancestors.add(p))
+      return [...ancestors]
+    }
     const parents: NormalizedNode[] = []
     let parent = this.parent(node)
     while (parent) { parents.push(parent); parent = this.parent(parent) }
     return parents
   }
   hierarchy(includeData = false): OrgNode | OrgNode[][] | string {
+    if (this.graph) return 'Error: graph data has no single hierarchy; use getGraph()'
     if (!this.nodes.size) return 'Error: chart has no nodes'
     if ([...this.nodes.values()].some(node => !validId(node.data[this.nodeId]))) return 'Error: nodes require ids'
     return this.snapshot(includeData)!
   }
   snapshot(includeData = true): OrgNode | OrgNode[][] | null {
+    if (this.graph) return this.graph.snapshot()
     if (!this.nodes.size) return null
     const serialize = (node: NormalizedNode): OrgNode => {
       const data: OrgNode = includeData ? cloneData(node.data) : { [this.nodeId]: node.data[this.nodeId] }
@@ -193,28 +211,47 @@ export class ChartModel {
     return family ? model.roots : model.roots[0]!.map(node => [node])
   }
   addChildren(reference: NodeRef, data: OrgNode[] | OrgNode[][]) {
+    this.requireTree()
     const parent = this.resolve(reference); const groups = this.incoming(data)
     this.adopt(groups, parent.key, parent.depth + 1); parent.children.push(...groups)
   }
-  addSiblings(reference: NodeRef, data: OrgNode[] | OrgNode[][]) {
+  requireTree() { if (this.graph) throw new Error('This tree operation is not defined for graphs. Replace nodes/edges instead.') }
+  addSiblings(reference: NodeRef, data: OrgNode[] | OrgNode[][], position?: SiblingPosition) {
+    this.requireTree()
+    if (position !== undefined && position !== 'before' && position !== 'after') throw new TypeError('Expected before or after')
     const node = this.resolve(reference)
     if (!node.parentKey && !this.family) throw new Error('A tree root cannot have siblings; add a parent first')
     const groups = this.incoming(data)
-    this.adopt(groups, node.parentKey, node.depth); this.groups(node).push(...groups)
+    if (!this.family && data.some(Array.isArray) && position) throw new TypeError('Expected an array of sibling nodes')
+    const siblings = this.groups(node)
+    const index = position ? siblings.findIndex(group => group.includes(node)) + Number(position === 'after') : siblings.length
+    this.adopt(groups, node.parentKey, node.depth); siblings.splice(index, 0, ...groups)
+  }
+  canSort(from: NormalizedNode, to: NormalizedNode) {
+    return !this.graph && from !== to && from.parentKey === to.parentKey && !this.groups(from).some(group => group.length > 1 && (group.includes(from) || group.includes(to)))
+  }
+  sort(from: NormalizedNode, to: NormalizedNode, position: SiblingPosition) {
+    if (!this.canSort(from, to)) throw new Error('Only siblings can be reordered')
+    const groups = this.groups(from)
+    const [branch] = groups.splice(groups.findIndex(group => group.includes(from)), 1)
+    groups.splice(groups.findIndex(group => group.includes(to)) + Number(position === 'after'), 0, branch!)
   }
   addAncestors(data: Datasource, parentId: NodeId) {
-    const model = new ChartModel(data, this.nodeId); const parent = model.resolve(parentId)
+    this.requireTree()
+    const model = new ChartModel(data, this.nodeId); model.requireTree(); const parent = model.resolve(parentId)
     for (const key of model.nodes.keys()) if (this.nodes.has(key)) throw new Error(`Duplicate node id: ${key}`)
     parent.children.push(...this.roots); this.roots = model.roots; this.family ||= model.family
     this.adopt(this.roots, null, 1)
   }
   addParent(reference: NodeRef, data: OrgNode) {
+    this.requireTree()
     const node = this.resolve(reference)
     if (node.parentKey) throw new Error('addParent requires a root')
     if (!validId(data[this.nodeId])) throw new Error('New parent requires an id')
     this.addAncestors(data, data[this.nodeId] as NodeId)
   }
   remove(reference: NodeRef) {
+    this.requireTree()
     const node = this.resolve(reference); const groups = this.groups(node)
     const group = groups.find(group => group.includes(node))!
     group.splice(group.indexOf(node), 1)
@@ -223,6 +260,7 @@ export class ChartModel {
     erase(node)
   }
   canMove(reference: NodeRef, targetRef: NodeRef) {
+    this.requireTree()
     const node = this.resolve(reference); const target = this.resolve(targetRef)
     return node !== target && !this.ancestors(target).includes(node) && (node.parentKey !== null || this.family) && node.parentKey !== target.key
   }

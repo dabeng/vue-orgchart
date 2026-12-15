@@ -128,6 +128,14 @@ describe('viewport and interaction', () => {
   it('supports drag alias, ignores root dragging and moves a valid branch', () => { const context = setup({ drag: true }); const event = new Event('dragstart', { cancelable: true }) as DragEvent; context.dragStart(context.model.value.resolve('a'), event); expect(event.defaultPrevented).toBe(true); context.dragStart(context.model.value.resolve('b'), new Event('dragstart') as DragEvent); context.dragOver(context.model.value.resolve('c'), new Event('dragover', { cancelable: true }) as DragEvent); expect(context.dropTarget.value).toBe('c'); context.drop(context.model.value.resolve('c')); expect(context.model.value.resolve('b').parentKey).toBe('c'); expect(context.dragging.value).toBeNull() })
   it('lets draggable take precedence over drag', () => { const context = setup({ drag: true, draggable: false }); context.dragStart(context.model.value.resolve('b'), new Event('dragstart', { cancelable: true }) as DragEvent); expect(context.dragging.value).toBeNull() })
   it('starts touch drag after a hold and cancels on unmount', () => { vi.useFakeTimers(); const context = setup({ draggable: true }); context.touchStart(context.model.value.resolve('b'), pointer('pointerdown', 1, 100, 100, 'touch')); vi.advanceTimersByTime(350); expect(context.dragging.value).toBe('b'); context.api.destroy(); expect(context.dragging.value).toBeNull(); expect(vi.getTimerCount()).toBe(0) })
+  it('cancels the sort-only long press when the finger moves before it is armed', () => {
+    vi.useFakeTimers()
+    const context = setup({ sortableSiblings: true })
+    const down = pointer('pointerdown', 1, 100, 100, 'touch')
+    context.touchStart(context.model.value.resolve('b'), down); context.pointerDown(down)
+    context.pointerMove(pointer('pointermove', 1, 125, 100, 'touch')); vi.advanceTimersByTime(350)
+    expect(context.dragging.value).toBeNull()
+  })
   it('returns full ancestors and descendants through aliases', () => { const context = setup(); context.api.addAncestors({ id: 'board', children: [{ id: 'chair' }] }, 'chair'); context.api.addDescendants([{ id: 'new' }], 'c'); expect(context.api.getPath('new').map(node => node.id)).toEqual(['board', 'chair', 'a', 'c', 'new']) })
   it('keeps expansion and selection on v-model echoes', async () => {
     const input = shallowRef<OrgNode | OrgNode[][] | null>(data)

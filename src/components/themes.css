@@ -1,0 +1,54 @@
+.oc-shell {
+  --oc-paper-color: #f7f7f0;
+  --oc-grid-step: 20px;
+  --oc-grid-color: rgba(79,112,99,.055);
+  --oc-grid-major-color: rgba(79,112,99,.09);
+  --oc-line-color: rgba(58,105,94,.8);
+  --oc-node-color: #173c36;
+  --oc-node-content-color: #49615a;
+  --oc-node-background: #fff;
+  --oc-branch-background: var(--oc-node-background);
+  --oc-root-background: var(--oc-node-background);
+  --oc-root-color: var(--oc-node-color);
+  --oc-root-content-color: var(--oc-node-content-color);
+  --oc-node-radius: 0;
+  --oc-node-border-color: transparent;
+  --oc-node-divider-color: transparent;
+  --oc-node-shadow: 0 1px 2px rgba(28,62,52,.38), 0 3px 7px -2px rgba(28,62,52,.32);
+  --oc-hover-color: #d7eae1;
+  --oc-selected-color: #bfdccd;
+  --oc-node-active-shadow: 0 3px 6px rgba(28,62,52,.28), 0 8px 18px -4px rgba(28,62,52,.38);
+  --oc-control-color: #709e88;
+  --oc-control-hover-color: #1d5143;
+  --oc-focus-color: #006c62;
+}
+[data-oc-theme="red"] .oc-shell, .oc-shell[data-oc-theme="red"] {
+  --oc-paper-color: #fbf6f3;
+  --oc-grid-color: rgba(144,88,85,.055);
+  --oc-grid-major-color: rgba(144,88,85,.09);
+  --oc-line-color: rgba(149,75,85,.8);
+  --oc-node-color: #48212c;
+  --oc-node-content-color: #70505a;
+  --oc-node-shadow: 0 1px 2px rgba(80,36,45,.38), 0 3px 7px -2px rgba(80,36,45,.32);
+  --oc-hover-color: #f3dadb;
+  --oc-selected-color: #edc6cb;
+  --oc-node-active-shadow: 0 3px 6px rgba(80,36,45,.28), 0 8px 18px -4px rgba(80,36,45,.38);
+  --oc-control-color: #c67e91;
+  --oc-control-hover-color: #7e293a;
+  --oc-focus-color: #952e49;
+}
+[data-oc-theme="blue"] .oc-shell, .oc-shell[data-oc-theme="blue"] {
+  --oc-paper-color: #f3f6fa;
+  --oc-grid-color: rgba(75,105,143,.055);
+  --oc-grid-major-color: rgba(75,105,143,.09);
+  --oc-line-color: rgba(59,99,145,.8);
+  --oc-node-color: #18364f;
+  --oc-node-content-color: #485e72;
+  --oc-node-shadow: 0 1px 2px rgba(32,54,80,.38), 0 3px 7px -2px rgba(32,54,80,.32);
+  --oc-hover-color: #dbe8f5;
+  --oc-selected-color: #c3d9ee;
+  --oc-node-active-shadow: 0 3px 6px rgba(32,54,80,.28), 0 8px 18px -4px rgba(32,54,80,.38);
+  --oc-control-color: #7398b9;
+  --oc-control-hover-color: #255481;
+  --oc-focus-color: #1d629b;
+}

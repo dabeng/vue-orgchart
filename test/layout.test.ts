@@ -66,7 +66,7 @@ describe('layout and option contracts', () => {
   it('lays out family groups, measured templates and level offsets', () => {
     const model = new ChartModel([[{ id: 'a', levelOffset: 1, children: [[{ id: 'c' }]] }, { id: 'b' }]])
     const layout = layoutChart(model, resolveOptions({}), () => true, () => true, new Map([['a', { width: 250, height: 120 }]]))
-    expect(layout.boxes.get('a')?.width).toBe(250); expect(layout.boxes.get('a')?.y).toBe(134)
+    expect(layout.boxes.get('a')?.width).toBe(250); expect(layout.boxes.get('a')?.y).toBe(24 + 120 + 38)
     expect(layout.links.some(link => link.spouse)).toBe(true)
   })
   it.each(['t2b', 'b2t', 'l2r', 'r2l'] as const)('connects to the offset node edge in %s', direction => {

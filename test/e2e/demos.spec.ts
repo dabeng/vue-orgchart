@@ -152,8 +152,8 @@ test('compact branches match the native grids and nested toggles', async ({ page
 
   await expect(chart.locator('.node')).toHaveCount(26)
   await expect(visibleNodes).toHaveCount(7)
-  await expect(chartNodes(chart, ['1']).locator('.title')).toHaveCSS('background-color', 'rgb(19, 107, 90)')
-  await expect(chart.locator('path[data-target="2"]')).toHaveCSS('stroke', 'rgb(150, 173, 166)')
+  await expect(chartNodes(chart, ['1']).locator('.title')).toHaveCSS('color', 'rgb(23, 60, 54)')
+  await expect(chart.locator('path[data-target="2"]')).toHaveCSS('stroke', 'rgba(58, 105, 94, 0.8)')
   await expect(chartNodes(chart, ['2'])).toHaveCSS('box-shadow', 'rgb(182, 226, 215) 0px 0px 0px 5px')
   await expect(chart.locator('.oc-compact-group')).toHaveCount(0)
   await toggle('Bo Miao', true)
@@ -335,6 +335,62 @@ for (const demo of demos) {
         await expect(neighbor).toBeVisible()
         await expect(branch).toBeInViewport()
       })
+    } else if (demo.kind === 'v9') {
+      await page.getByLabel('Theme', { exact: true }).selectOption('blue')
+      await expect(page.locator('.orgchart')).toHaveCSS('background-color', 'rgb(243, 246, 250)')
+      const card = page.locator('.node:visible').first()
+      await card.focus()
+      if (await card.locator('.graph-toggle').count()) {
+        await card.locator('.graph-toggle').click()
+        await expect(card).toHaveAttribute('aria-expanded', 'false')
+        await card.locator('.graph-toggle').click()
+      }
+      if (demo.id === 'multi-parent') {
+        await page.locator('#finance .graph-toggle').click()
+        await expect(page.locator('#assistant')).toBeVisible()
+        await expect(page.locator('.graph-lines path[data-from="finance"]')).toHaveCount(0)
+      } else if (demo.id === 'keyboard-navigation') {
+        await card.press('Space'); await card.press('ArrowDown')
+        await expect(page.locator('#Platform')).toBeFocused()
+        await page.locator('#Platform').press('ArrowRight')
+        await expect(page.locator('#Product')).toBeFocused()
+      } else if (demo.id === 'global-reporting') {
+        await page.getByLabel('Include functional reporting').check()
+        await expect(page.locator('.graph-lines [data-kind=functional]')).toHaveCount(2)
+        await expect(page.locator('.scenario-controls output')).toContainText('Global R&D VP')
+      } else if (demo.id === 'reorg-timeline') {
+        await page.locator('.scenario-controls select').selectOption('2025-04-01')
+        await expect(page.locator('[data-to=Studio]')).toHaveCount(2)
+      } else if (demo.id === 'service-coverage') {
+        await page.getByLabel('Include backup assignments').uncheck()
+        await page.locator('.scenario-controls select').selectOption('team')
+        await expect(page.locator('[data-from=People][data-to=Onboarding]')).toHaveCount(1)
+        await expect(page.locator('[data-kind=Backup]')).toHaveCount(0)
+      } else if (demo.id === 'update-node') {
+        await page.locator('.scenario-controls input').first().fill('Alex')
+        await page.getByRole('button', { name: 'Apply changes' }).click()
+        await expect(page.locator('#lead .title')).toHaveText('Alex')
+      } else if (demo.id === 'insert-siblings') {
+        await page.getByRole('button', { name: 'Insert after Design' }).click()
+        await expect(page.locator('.scenario-controls output')).toHaveText('Platform → Design → Team 1 → Team 2 → Operations')
+      } else if (demo.id === 'bicycle-parts') {
+        await page.locator('.scenario-controls select').selectOption('5')
+        await expect(page.locator('.scenario-controls output')).toContainText('M5: 30')
+      } else if (demo.id === 'joint-ventures') {
+        await page.locator('.scenario-controls select').selectOption('Beacon')
+        await expect(page.locator('.scenario-controls output')).toContainText('Total: 47.5%')
+      } else if (demo.id === 'sort-siblings') {
+        const target = page.locator('#ops')
+        await target.scrollIntoViewIfNeeded()
+        const r = (await target.boundingBox())!
+        const point = { clientX: r.x + .95 * r.width, clientY: r.y + r.height / 2 }
+        await page.locator('#platform').dispatchEvent('dragstart', point)
+        await target.dispatchEvent('dragover', point)
+        await expect(target).toHaveAttribute('data-oc-drop', 'right')
+        await target.dispatchEvent('drop', point)
+        await page.getByRole('button', { name: 'Show current export order' }).click()
+        await expect(page.locator('.scenario-controls output')).toHaveText('Director → Design → Operations → Platform → API')
+      }
     } else {
       const chart = page.locator('.orgchart')
       const branchLayout = branchLayouts.get(demo.id)

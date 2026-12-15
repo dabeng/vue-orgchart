@@ -6,7 +6,7 @@ npx playwright install chromium
 npm run check
 ```
 
-On Linux CI, install the browser's system dependencies with `npx playwright install --with-deps chromium`. The CI workflow uses Node 24 and uploads coverage/browser reports even after a failure. Playwright starts its own Vite server on port 5180; no manually started server is needed. The normal workbench server uses Vite's default port.
+On Linux CI, install the browser's system dependencies with `npx playwright install --with-deps chromium`. The CI workflow uses Node 24 and uploads coverage/browser reports even after a failure. Playwright starts its own Vite server on an OS-assigned port and captures the URL from stdout; it never reuses a server from another checkout.
 
 ## Focused Checks
 
@@ -18,8 +18,9 @@ On Linux CI, install the browser's system dependencies with `npx playwright inst
 | `test/component.test.ts` | Escaped templates, slots/VNodes/callbacks, default props, loaded relations, keyboard controls, editing, navigation and shared family controls |
 | `test/navigation.test.ts` | Pointer capture, pan, pinch, drag alias/criteria, touch-hold cleanup, minimap, centering and v-model echoes |
 | `test/export.test.ts` | PNG encoding/object URL cleanup, PDF logical dimensions, capture clone, asynchronous busy/error/disposal behavior |
-| `test/demos.test.ts` | Exact original 46-demo catalogue and valid data/options for every scenario |
-| `test/e2e/demos.spec.ts` | All 46 demos on desktop/mobile, node expand/collapse, relation animation in all four directions, image rendering, no runtime errors/page overflow, JSON editing, actual drag/drop, remote loads, real PNG/PDF downloads and nonblank map canvas |
+| `test/v9.test.ts` | Graph validation, rank and shared-report reachability, content updates, ordering, cancelation and roving keyboard controls |
+| `test/demos.test.ts` | Exact v9 catalogue and valid data, options and compilable Vue source for all 58 scenarios |
+| `test/e2e/demos.spec.ts` | Desktop/mobile gallery, node expand/collapse, relation animation in all four directions, image rendering, no runtime errors/page overflow, JSON editing, drag/drop, remote loads, PNG/PDF downloads and nonblank map canvas |
 | `test/e2e/family.spec.ts` | Both spouses' shared controls, all directions and family variants, household restoration, repeated nested operations, focus, removal and reduced-motion cleanup |
 
 The demo matrix uses pointer and keyboard actions on the node controls and checks settled visibility and `aria-expanded`. It covers children, parents and both sibling controls, including initially collapsed, on-demand, compact, vertical, hybrid and family branches. The 10,000-node demo checks the initial full render, horizontal branches, vertical leaf columns, connectors and initialization timings.
@@ -41,7 +42,7 @@ Unit tests use jsdom and mocked export adapters. Browser tests use actual layout
 
 `npm run build` outputs the demo application to `demo-dist/`. `npm run build-component` outputs `dist/vue-orgchart.js`, `dist/vue-orgchart.cjs`, `dist/vue-orgchart.css` and declarations. Vue stays external, export libraries stay as dynamic imports, and demo-only OpenLayers code is not included in the library. `npm pack --dry-run` should list only distribution and package documentation/license files.
 
-The gate runs lint, typecheck, unit coverage, both builds and all browser tests. Run `npm audit --omit=dev` to check published runtime dependencies separately from build/test tooling. Coverage reports describe observed coverage, not a claim that every browser/version or all private native OrgChart internals are identical. Cross-browser Firefox/WebKit and device-specific performance are not currently release gates.
+The gate runs lint, typecheck, unit coverage, both builds, `npm run test:package` and browser tests. The package check extracts a real archive and tests ESM, CommonJS, CSS and TypeScript imports against its public entry points. A normal `npm pack` rebuilds the library via `prepack`. Cross-browser Firefox/WebKit and device-specific performance are not currently release gates.
 
 ## Publishing To npm
 
@@ -54,12 +55,12 @@ npm publish --access public
 
 In the npm settings for `@dabeng/vue-orgchart`, add a GitHub Actions Trusted Publisher for owner `dabeng`, repository `vue-orgchart`, and workflow filename `publish.yaml`. Leave the environment field empty and allow direct `npm publish`. The workflow uses OIDC and does not need an npm token secret.
 
-For subsequent releases, run `npm version patch` (or `minor` or `major`) on a clean worktree to update the package and lockfile, commit them, and create the matching tag. Push the release commit and then the new tag. For example, starting from `8.0.0`:
+For subsequent releases, run `npm version patch` (or `minor` or `major`) on a clean worktree to update the package and lockfile, commit them, and create the matching tag. Push the release commit and then the new tag. For example, starting from `9.0.0`:
 
 ```sh
 npm version patch
 git push origin HEAD
-git push origin v8.0.1
+git push origin v9.0.1
 ```
 
 The tag must be `v` followed by the exact stable version in `package.json`. The CI workflow runs the same checks on branch pushes, pull requests, and release tags. Only a matching release tag that passes those checks publishes the resulting archive to npm with provenance.

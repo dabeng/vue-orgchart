@@ -3,6 +3,7 @@ import { ChartModel } from '../components/tree'
 import mapSource from './GeoMap.vue?raw'
 import highlightSource from './demo-highlights.ts?raw'
 import compactStyles from './compact.css?raw'
+import scenarioControls from './ScenarioControls.vue?raw'
 
 export interface DemoSourceFile { name: string; language: string; code: string }
 
@@ -150,6 +151,28 @@ function onInit() {
   if (id === 'custom-icons') styles.push(".demo-icon { font-style: normal; }", ".icon-parent::before { content: '\\25c6'; }", ".icon-plus::before { content: '+'; }", ".icon-minus::before { content: '-'; }", ".icon-up::before { content: '\\2191'; }", ".icon-down::before { content: '\\2193'; }", ".icon-left::before { content: '\\2190'; }", ".icon-right::before { content: '\\2192'; }")
 
   const action = actions[id]
+  if (demo.kind === 'v9' && !['layered-layout','keyboard-navigation'].includes(id)) {
+    if (id === 'multi-parent') {
+      setup.push(`const editor = ref(JSON.stringify(initialData, null, 2))
+const message = ref('')
+function reload() {
+  try { chart.value?.init({ data: JSON.parse(editor.value), dataFormat: 'graph' }); message.value = 'Graph reloaded' }
+  catch (error) { message.value = String(error) }
+}`)
+      controls.push(`<textarea v-model="editor" aria-label="Graph JSON" /><button @click="reload">Reload graph</button><output>{{ message }}</output>
+  <button @click="chart?.export('graph', 'png')">Export PNG</button><button @click="chart?.export('graph', 'pdf')">Export PDF</button>`)
+    } else {
+      extraImports.push("import ScenarioControls from './ScenarioControls.vue'")
+      dataCode = 'const data = shallowRef<Datasource>(initialData)'
+      setup.push(`const selected = shallowRef<OrgNode | null>(null)
+const snapshot = shallowRef<unknown>()
+function refresh() { snapshot.value = chart.value?.getHierarchy(true) }
+async function replace(next: Datasource) { data.value = next; await nextTick(); refresh() }`)
+      imports.push('nextTick'); attributes.push('@node-click="selected = $event"', '@change="refresh"', '@init="refresh"')
+      controls.push(`<ScenarioControls id="${id}" :chart="chart" :initial="initialData" :snapshot="snapshot" :selected="selected" @replace="replace" />`)
+      files.push({ name: 'ScenarioControls.vue', language: 'vue', code: scenarioControls.replace('../components/public-api', '@dabeng/vue-orgchart') })
+    }
+  }
   if (action) { setup.push(action.script); if (action.template) controls.push(action.template); if (action.event) attributes.push(action.event) }
   if (id === 'report-path' || id === 'get-related-nodes') {
     imports.push('watchPostEffect')

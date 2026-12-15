@@ -1,4 +1,5 @@
 import { h } from 'vue'
+import { additions, scenario } from './v9-demos'
 import { ChartModel, flatToFamily } from '../components/tree'
 import type { ChartOptions, Datasource, OrgNode } from '../components/types'
 export interface Demo { id: string; name: string; category: string; subtitle: string; kind?: string }
@@ -49,6 +50,7 @@ export const demos: Demo[] = [
   { id: 'options-export-navigation', name: 'Export and navigation', category: 'Combinations', subtitle: 'Mixed options: bottom-to-top layout, custom fields, styling, pan, zoom and PDF export.' },
   { id: 'options-horizontal-template', name: 'Horizontal layout and template', category: 'Combinations', subtitle: 'Mixed options: horizontal layout, custom fields, template, icons and sibling toggles.' },
   { id: 'options-hybrid-navigation', name: 'Hybrid layout and navigation', category: 'Combinations', subtitle: 'Mixed options: hybrid layout, visible depth, sibling toggles, pan, zoom and minimap.' },
+  ...additions,
 ]
 export function company(): OrgNode {
   return { id: '1', name: 'Lao Lao', title: 'General manager', city: 'Shanghai', coordinates: [121.47, 31.23], children: [
@@ -80,6 +82,7 @@ export const responsiveViewportQuery = '(max-width: 576px)'
 export function buildDemo(id: string): { data: Datasource; options: ChartOptions; demo: Demo } {
   const demo = demos.find(item => item.id === id) ?? demos[0]!
   const options: ChartOptions = { nodeContent: 'title', pan: false, zoom: false, minimap: false, draggable: false, direction: 't2b', visibleLevel: 999 }
+  if (demo.kind === 'v9') return { demo, options, data: scenario(id, options) }
   let data: Datasource = company()
   const tree = data as OrgNode
   const children = tree.children as OrgNode[]

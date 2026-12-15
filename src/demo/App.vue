@@ -2,6 +2,7 @@
 import { computed, defineAsyncComponent, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, watch, watchPostEffect } from 'vue'
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Check, Code, Copy, Download, Expand, Focus, ListTree, Menu, Minus, PanelLeftClose, PanelLeftOpen, Plus, RefreshCw, Route, Search, Trash2, X, ZoomIn, ZoomOut } from '@lucide/vue'
 import OrgChart from '../components/index.js'
+import ScenarioControls from './ScenarioControls.vue'
 import { ChartModel } from '../components/tree'
 import { buildDemo, demos, isDenseCompactBranch, reloadDatasources, responsiveViewportQuery } from './demos'
 import { demoSource } from './demo-source'
@@ -15,6 +16,7 @@ const GeoMap = defineAsyncComponent(() => import('./GeoMap.vue'))
 function routeId() { return location.hash.replace(/^#\/?/, '') || new URLSearchParams(location.search).get('demo') || location.pathname.match(/\/demo\/([^/]+)\.html$/)?.[1] || 'local-datasource' }
 const currentId = ref(routeId()); const chart = ref<OrgChartInstance | null>(null)
 const datasource = shallowRef<Datasource>(null); const chartOptions = ref<ChartOptions>({})
+const theme = ref('green'), initialSource = shallowRef<Datasource>(null), graphMode = ref(false)
 const responsiveViewport = window.matchMedia(responsiveViewportQuery)
 const currentDemo = computed(() => demos.find(demo => demo.id === currentId.value) ?? demos[0]!)
 const reloadIndex = ref(0)
@@ -74,7 +76,19 @@ async function copySource() {
   try { await navigator.clipboard.writeText(file.code); if (sourceFile.value === file) copyStatus.value = 'Copied' }
   catch { if (sourceFile.value === file) copyStatus.value = 'Could not copy source' }
 }
-function refresh() { if (!chart.value) return; snapshot.value = chart.value.getHierarchy(true); flat.value = chart.value.getFlatDatasource() }
+function refresh() {
+  const api = chart.value
+  if (!api) return
+  const hierarchy = api.getHierarchy(true)
+  graphMode.value = typeof hierarchy === 'string' && hierarchy.includes('getGraph()')
+  if (graphMode.value) { const g = api.getGraph(); snapshot.value = g; flat.value = g.nodes }
+  else { snapshot.value = hierarchy; flat.value = api.getFlatDatasource() }
+}
+async function replaceSource(data: Datasource) {
+  selected.value = null
+  if (data && 'edges' in data) chartOptions.value = { ...chartOptions.value, direction: 't2b', draggable: false, compact: false, verticalLevel: undefined }
+  datasource.value = data; sourceEditor.value = JSON.stringify(data, null, 2); await nextTick(); refresh()
+}
 async function run(action: () => unknown | Promise<unknown>) { error.value = ''; try { await action(); await nextTick(); refresh() } catch (value) { error.value = value instanceof Error ? value.message : String(value) } }
 async function openDemo() {
   loadController?.abort(); loadController = new AbortController(); const controller = loadController
@@ -82,6 +96,7 @@ async function openDemo() {
   reloadIndex.value = 0; reportActive.value = false; onDemand.value = createLoadState(); resetNodeFields()
   const dataStart = performance.now()
   const configuration = buildDemo(currentId.value); datasource.value = configuration.data; chartOptions.value = configuration.options; format.value = configuration.options.exportFileextension ?? 'png'
+  initialSource.value = configuration.data
   datasourceMs = performance.now() - dataStart
   updateResponsiveLayout()
   depth.value = typeof configuration.options.visibleLevel === 'number' && configuration.options.visibleLevel !== 999 ? configuration.options.visibleLevel : 2
@@ -167,7 +182,7 @@ function applySource() {
     if (currentDemo.value.kind === 'loading') {
       loadController?.abort(); loadController = new AbortController(); onDemand.value = createLoadState()
     }
-    datasource.value = parsed; selected.value = null
+    return replaceSource(parsed)
   })
 }
 function changeLayout(event: Event) { const mode = (event.target as HTMLSelectElement).value; chartOptions.value = { ...chartOptions.value, compact: mode === 'compact' || (currentId.value === 'data-prop-compact' && isDenseCompactBranch), verticalLevel: mode === 'vertical' ? (currentId.value === 'vertical-level' ? 3 : 2) : undefined } }
@@ -182,13 +197,13 @@ onMounted(() => { window.addEventListener('hashchange', routeChanged); window.ad
 onBeforeUnmount(() => { loadController?.abort(); window.removeEventListener('hashchange', routeChanged); window.removeEventListener('popstate', routeChanged); responsiveViewport.removeEventListener('change', updateResponsiveLayout) })
 </script>
 <template>
-  <div class="workbench" :class="{ 'sidebar-collapsed': sidebarCollapsed }">
+  <div class="workbench" :class="{ 'sidebar-collapsed': sidebarCollapsed, 'graph-demo': graphMode }" :data-oc-theme="theme">
     <header class="app-header">
       <button class="icon-button desktop-menu" :title="sidebarToggleLabel" :aria-label="sidebarToggleLabel" :aria-expanded="!sidebarCollapsed" aria-controls="demo-sidebar" @click="sidebarCollapsed = !sidebarCollapsed">
         <PanelLeftOpen v-if="sidebarCollapsed" :size="20" aria-hidden="true" /><PanelLeftClose v-else :size="20" aria-hidden="true" />
       </button>
       <button class="icon-button mobile-menu" title="Demos" aria-label="Demos" :aria-expanded="sidebarOpen" aria-controls="demo-sidebar" @click="sidebarOpen = !sidebarOpen"><Menu :size="20" aria-hidden="true" /></button>
-      <img src="/logo.png" width="30" height="30" alt="" /><h1>Vue OrgChart</h1><span class="version">Vue 3</span><a class="repository" href="https://github.com/dabeng/vue-orgchart" target="_blank" rel="noreferrer">GitHub</a>
+      <img src="/logo.png" width="30" height="30" alt="" /><h1>Vue OrgChart</h1><span class="version">Vue 3</span><a class="repository" href="./docs/index.html">Docs</a><a href="https://github.com/dabeng/vue-orgchart" target="_blank" rel="noreferrer">GitHub</a>
     </header>
     <aside id="demo-sidebar" class="sidebar" :class="{ open: sidebarOpen }">
       <div class="sidebar-search">
@@ -205,7 +220,8 @@ onBeforeUnmount(() => { loadController?.abort(); window.removeEventListener('has
     </aside>
     <main class="main-panel">
       <div class="view-heading">
-        <div><span class="category-label">{{ currentDemo.category }}</span><h2>{{ currentDemo.name }}</h2><p class="demo-subtitle">{{ currentDemo.subtitle }}</p></div>
+        <span class="category-label">{{ currentDemo.category }}</span><h2>{{ currentDemo.name }}</h2><p class="demo-subtitle">{{ currentDemo.subtitle }}</p>
+        <label class="theme-picker">Theme <select v-model="theme" aria-label="Theme"><option>green</option><option>red</option><option>blue</option></select></label>
         <div class="metrics"><span><b>{{ stats.nodes.toLocaleString('en-US') }}</b> nodes</span><span v-if="stats.households"><b>{{ stats.households }}</b> families</span><span><b>{{ elapsed }}</b> ms</span></div>
       </div>
       <div class="toolbar"><div class="direction-control" role="group" aria-label="Direction"><button v-for="[direction, icon, label] in [['t2b', ArrowDown, 'Top to bottom'], ['b2t', ArrowUp, 'Bottom to top'], ['l2r', ArrowRight, 'Left to right'], ['r2l', ArrowLeft, 'Right to left']]" :key="String(direction)" class="icon-button" :class="{ active: chartOptions.direction === direction }" :title="String(label)" :aria-label="String(label)" @click="changeDirection(direction as Direction)"><component :is="icon" :size="17" /></button></div><select aria-label="Layout" @change="changeLayout"><option value="horizontal">Hierarchy</option><option value="vertical" :selected="!!chartOptions.verticalLevel">Vertical</option><option value="compact" :selected="chartOptions.compact === true">Compact</option></select><span class="toolbar-separator" /><button class="icon-button" title="Zoom out" aria-label="Zoom out" @click="chart?.setChartScale(.8)"><ZoomOut :size="18" /></button><button class="icon-button" title="Zoom in" aria-label="Zoom in" @click="chart?.setChartScale(1.2)"><ZoomIn :size="18" /></button><button class="icon-button" title="Reset view" aria-label="Reset view" @click="chart?.resetView()"><Focus :size="18" /></button><button class="icon-button" title="Expand all" aria-label="Expand all" @click="run(() => chart?.expandAll())"><Expand :size="18" /></button><button class="icon-button" title="Collapse all" aria-label="Collapse all" @click="run(() => chart?.collapseAll())"><Minus :size="18" /></button><span class="toolbar-spacer" /><button class="icon-button" title="View source" aria-label="View source" @click="sourcePanel?.scrollIntoView({ behavior: 'smooth', block: 'start' })"><Code :size="18" /></button><select v-model="format" aria-label="Export format"><option value="png">PNG</option><option value="pdf">PDF</option></select><button class="command-button" :disabled="!stats.nodes" @click="run(() => chart!.export('OrgChart', format))"><Download :size="16" />Export</button></div>
@@ -223,16 +239,17 @@ onBeforeUnmount(() => { loadController?.abort(); window.removeEventListener('has
         </ul>
         <button v-else-if="currentId === 'get-hierarchy'" class="command-button" @click="showSnapshot('hierarchy')"><ListTree :size="14" />Export hierarchy</button>
         <button v-else-if="currentId === 'get-flat-datasource'" class="command-button" @click="showSnapshot('flat')"><ListTree :size="14" />Export flat datasource</button>
-        <label v-for="[key, label] in [['pan', 'Pan'], ['zoom', 'Zoom'], ['minimap', 'Minimap'], ['draggable', 'Drag and drop']]" :key="key"><input v-model="chartOptions[key as 'pan']" type="checkbox" />{{ label }}</label><label class="depth-control">Depth<input v-model.number="depth" type="number" min="0" max="999" aria-label="Expansion depth" /><button class="icon-button" title="Apply depth" aria-label="Apply depth" @click="run(() => chart?.expandAll(depth))"><Check :size="15" /></button></label><label class="filter-field"><Search :size="14" /><input v-model="filter" placeholder="Filter nodes" aria-label="Filter nodes" @input="run(() => chart?.filterNodes(filter))" /><button v-if="filter" class="icon-button" title="Clear filter" aria-label="Clear filter" @click="filter = ''; run(() => chart?.clearFilter())"><X :size="14" /></button></label><button v-if="currentId !== 'reload-data'" class="icon-button" title="Reload data" aria-label="Reload data" @click="openDemo"><RefreshCw :size="16" /></button>
+        <label v-for="[key, label] in [['pan', 'Pan'], ['zoom', 'Zoom'], ['minimap', 'Minimap'], ...(graphMode ? [] : [['draggable', 'Drag and drop']])]" :key="key"><input v-model="chartOptions[key as 'pan']" type="checkbox" />{{ label }}</label><label class="depth-control">Depth<input v-model.number="depth" type="number" min="0" max="999" aria-label="Expansion depth" /><button class="icon-button" title="Apply depth" aria-label="Apply depth" @click="run(() => chart?.expandAll(depth))"><Check :size="15" /></button></label><label class="filter-field"><Search :size="14" /><input v-model="filter" placeholder="Filter nodes" aria-label="Filter nodes" @input="run(() => chart?.filterNodes(filter))" /><button v-if="filter" class="icon-button" title="Clear filter" aria-label="Clear filter" @click="filter = ''; run(() => chart?.clearFilter())"><X :size="14" /></button></label><button v-if="currentId !== 'reload-data'" class="icon-button" title="Reload data" aria-label="Reload data" @click="openDemo"><RefreshCw :size="16" /></button>
       </div>
       <div v-if="error" class="error-banner" role="alert">{{ error }}<button class="icon-button" title="Dismiss error" aria-label="Dismiss error" @click="error = ''"><X :size="16" /></button></div>
+      <ScenarioControls v-if="currentDemo.kind === 'v9' && chart" :key="`controls-${currentId}`" :id="currentId" :chart="chart" :initial="initialSource" :snapshot="snapshot" :selected="selected" @replace="replaceSource" />
       <div v-if="pending" class="loading-banner" role="status">Loading</div>
       <div v-else-if="currentDemo.kind === 'large'" class="loading-banner" role="status">{{ largeInitialized ? 'Initialization completed. Check the browser console for timing details.' : 'Initializing chart...' }}</div>
       <OrgChart :key="currentDemo.kind === 'large' ? largeRun : currentId" ref="chart" :data="datasource" v-bind="chartOptions" class="demo-chart" :class="{ 'demo-report-active': reportActive && path.length, 'demo-large-chart': currentDemo.kind === 'large' }" @init="onInit" @node-click="select" @deselect="deselect" @change="refresh" @show="refresh" @hide="refresh">
         <template v-if="portraitSlot" #default="{ nodeData, loading }"><div class="portrait-node"><img v-if="currentDemo.kind !== 'loading'" :src="`${baseUrl}avatar/${nodeData.id}.jpg`" :alt="String(nodeData.name)" crossorigin="anonymous" /><strong>{{ nodeData.name }}</strong><span>{{ nodeData.title }}</span><div v-if="currentDemo.kind === 'family-tags'" class="property-tags"><span>{{ nodeData.gender }}</span><span v-if="nodeData.outsider">Spouse</span></div><button v-if="currentDemo.kind === 'loading'" class="load-button" :disabled="loading || onDemand.children.has(nodeData.id!)" @click.stop="requestChildren(nodeData)"><Check v-if="onDemand.children.has(nodeData.id!)" :size="13" /><Plus v-else :size="13" />{{ loading ? 'Loading' : onDemand.children.has(nodeData.id!) ? 'Children loaded' : 'Load children' }}</button></div></template>
       </OrgChart>
       <GeoMap v-if="currentDemo.kind === 'map'" :coordinates="selectedCoordinates" :city="selectedCity" />
-      <section class="edit-section">
+      <section v-if="!graphMode" class="edit-section">
         <header><ListTree :size="17" /><strong>{{ selected?.name || 'No node selected' }}</strong><span v-if="selected">ID {{ selected.id }}</span><button class="icon-button" title="Center node" aria-label="Center node" :disabled="selectedId == null" @click="chart?.centerOnNode(selectedId!)"><Focus :size="16" /></button></header>
         <div class="edit-fields">
           <div v-for="(draft, index) in nodeDrafts" :key="index" class="node-draft">

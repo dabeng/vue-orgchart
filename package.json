@@ -1,17 +1,22 @@
 {
   "name": "@dabeng/vue-orgchart",
-  "version": "8.0.0",
-  "description": "Accessible Vue 3 organization charts and family trees",
+  "version": "9.0.0",
+  "description": "Vue 3 organization charts, multi-parent reporting graphs and family trees",
   "type": "module",
   "engines": {
     "node": "^22.12.0 || >=24.0.0"
   },
   "scripts": {
+    "build:docs": "node scripts/build-docs.mjs",
+    "predev": "npm run build:docs",
+    "preserve": "npm run build:docs",
+    "prebuild": "npm run build:docs",
     "dev": "vite --host 127.0.0.1",
     "serve": "vite --host 127.0.0.1",
     "build": "vue-tsc --noEmit && vite build",
     "deploy:demo": "npm run build && gh-pages -d demo-dist --nojekyll",
     "build-component": "vue-tsc --noEmit && vite build --mode library && vue-tsc -p tsconfig.lib.json",
+    "prepack": "npm run build-component",
     "preview": "vite preview --host 127.0.0.1",
     "typecheck": "vue-tsc --noEmit",
     "lint": "eslint .",
@@ -19,7 +24,8 @@
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "test:e2e": "playwright test",
-    "check": "npm run lint && npm run typecheck && npm run test:coverage && npm run build && npm run build-component && npm run test:e2e"
+    "test:package": "node scripts/check-package.mjs",
+    "check": "npm run lint && npm run typecheck && npm run test:coverage && npm run build && npm run build-component && npm run test:package && npm run test:e2e"
   },
   "main": "./dist/vue-orgchart.cjs",
   "module": "./dist/vue-orgchart.js",
@@ -40,6 +46,8 @@
   },
   "files": [
     "dist",
+    "README.zh-cn.md",
+    "README.zh-tw.md",
     "cover.jpg",
     "docs/*.md",
     "demo/README.md"
@@ -67,6 +75,8 @@
     "jspdf": "^4.2.1"
   },
   "devDependencies": {
+    "github-slugger": "^2.0.0",
+    "markdown-it": "^15.0.3",
     "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.64.1",
     "@types/d3-flextree": "^2.1.4",

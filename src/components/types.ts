@@ -14,7 +14,12 @@ export interface OrgNode {
   levelOffset?: number
   [field: string]: unknown
 }
-export type Datasource = OrgNode | OrgNode[] | OrgNode[][] | HTMLUListElement | null
+export type GraphEdge = { from: NodeId; to: NodeId; kind?: string; [field: string]: unknown }
+export type GraphData = { nodes: (OrgNode & { children?: never; parent_id?: never })[]; edges: GraphEdge[] }
+export type EdgeTypes = Record<string, { label?: string; lineStyle?: 'solid' | 'dashed' }>
+export type SiblingPosition = 'before' | 'after'
+export type NodePatch = Partial<OrgNode> & { [K in 'id' | 'children' | 'parent_id' | 'parentId' | 'family_id' | 'level' | 'relationship' | 'className' | 'collapsed' | 'compact' | 'hybrid' | 'vertical' | 'levelOffset' | 'associatedCompact' | 'outsider']?: never }
+export type Datasource = OrgNode | OrgNode[] | OrgNode[][] | GraphData | HTMLUListElement | null
 export type Direction = 't2b' | 'b2t' | 'l2r' | 'r2l'
 export type Relation = 'parent' | 'children' | 'siblings'
 export type NodeRef = NodeId | HTMLElement | OrgNode
@@ -31,6 +36,10 @@ export interface Icons {
 export interface ChartOptions {
   data?: Datasource
   datasource?: Datasource
+  dataFormat?: 'auto' | 'tree' | 'graph'
+  edgeTypes?: EdgeTypes
+  sortableSiblings?: boolean
+  keyboardNavigation?: boolean
   nodeId?: string
   nodeTitle?: string
   nodeContent?: string

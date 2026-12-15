@@ -37,6 +37,20 @@ describe('Vue chart', () => {
     expect(document.activeElement).not.toBe(node.element)
     expect(wrapper.emitted('deselect')).toHaveLength(1)
   })
+  it('keeps focus on a sibling button when reflow moves the card away from the pointer', async () => {
+    const { wrapper } = render()
+    const node = wrapper.get<HTMLElement>('#c')
+    await node.trigger('mouseenter')
+    const button = node.get<HTMLButtonElement>('.leftEdge')
+    await button.trigger('pointerdown')
+    button.element.focus()
+    await button.trigger('click')
+    expect(wrapper.get('#b').isVisible()).toBe(false)
+    await node.trigger('mouseleave')
+    expect(document.activeElement).toBe(button.element)
+    button.element.click(); await nextTick()
+    expect(wrapper.get('#b').isVisible()).toBe(true)
+  })
   it.each([
     ['t2b', 'top', 'bottom', 'left', 'right', 'down', 'up', 'right', 'left'],
     ['b2t', 'bottom', 'top', 'left', 'right', 'up', 'down', 'right', 'left'],

@@ -1,6 +1,8 @@
 # Migration To Vue 3
 
-Version 8.0.0 is a major rewrite for Vue 3. It requires Vue 3.5 or later within Vue 3. Vite replaces Vue CLI for development, and the package ships ESM, CommonJS, CSS, and TypeScript declarations instead of a single UMD bundle.
+**8.x → 9.0.0:** Keep the existing Vue 3 imports, props, `v-model`, ref methods and slots. The default card and paper styles have changed; recheck CSS overrides, especially `--oc-row-height` (now a 20px text row). Graph detection is automatic; pass `data-format="tree"` if a tree record without an ID happens to contain `nodes` and `edges` metadata. Keyboard roving and sibling sorting are opt-in. The [v9 guide](./README.md#multi-parent-graphs-and-v9-controls) shows graph data and relationship queries.
+
+Version 8.0.0 introduced the Vue 3 rewrite. It requires Vue 3.5 or later within Vue 3. Vite replaces Vue CLI for development, and the package ships ESM, CommonJS, CSS, and TypeScript declarations instead of a single UMD bundle.
 
 ## From The Old Vue Component
 
@@ -10,7 +12,7 @@ Use `data` or `v-model:data` for new code. The model clones inputs; editing will
 
 ## From Native OrgChart
 
-Replace `new OrgChart({chartContainer, data, ...options})` with `<OrgChart ref="chart" :data="data" v-bind="options" />`. Vue creates and destroys the host; no selector, constructor call or manually installed document events are needed. Use the [Vue method reference](../README.md#methods) for the available methods and their Vue signatures. Where methods take a node reference, IDs are less fragile across Vue updates than DOM elements.
+Replace `new OrgChart({chartContainer, data, ...options})` with `<OrgChart ref="chart" :data="data" v-bind="options" />`. Vue creates and destroys the host; no selector, constructor call or manually installed document events are needed. Use the [Vue method reference](./README.md#methods) for the available methods and their Vue signatures. Where methods take a node reference, IDs are less fragile across Vue updates than DOM elements.
 
 Default `nodeContent` is `title` to preserve old Vue behavior; native OrgChart uses no content by default. Set `node-content=""` to match that. `nodeTemplate` accepts VNodes in addition to trusted HTML. Prefer slots over imperatively inserting markup. `createNode` receives an element only after mounting, without eager navigation controls; it should be idempotent if the callback changes. Custom rendering changes are reactive instead of rebuilding an entire DOM tree.
 

@@ -11,9 +11,10 @@ import { resolveOptions } from '../src/components/options'
 describe('demo catalogue', () => {
   it('contains every original demo exactly once', () => {
     const expected = ['10000-nodes','ajax-datasource','bottom2top','center-on-selected-node','color-coded','custom-icons','custom-template','data-prop-compact','data-prop-hybrid','default-collapsed','drag-drop-hybrid-chart','drag-drop','edit-chart','edit-hybrid-chart','expand-to-given-depth','export-chart-pdf','export-chart-with-pictures','export-chart','family-tree-with-flat-datasource','family-tree','familytree-custom-properties','filter-node','flat-datasource','get-flat-datasource','get-hierarchy','get-related-nodes','integrate-map','left2right','level-offset','local-datasource','minimap','nodes-of-different-widths','ondemand-loading-data','option-createNode','options-compact-drag','options-export-navigation','options-horizontal-template','options-hybrid-navigation','pan-zoom','reload-data','report-path','responsive-design','right2left','toggle-sibs-resp','ul-datasource','vertical-level']
+    expected.push('bicycle-parts','global-reporting','insert-siblings','joint-ventures','keyboard-navigation','layered-layout','matrix-reporting','multi-parent','reorg-timeline','service-coverage','sort-siblings','update-node')
     expect(demos.map(demo => demo.id).sort()).toEqual(expected.sort())
   })
-  it.each(demos)('$id has a valid datasource and options', demo => { const config = buildDemo(demo.id); expect(() => resolveOptions(config.options)).not.toThrow(); const model = new ChartModel(config.data); expect(model.nodes.size).toBe(demo.kind === 'remote' ? 0 : demo.kind === 'large' ? 10000 : model.nodes.size); if (model.nodes.size) expect(typeof model.hierarchy()).not.toBe('string') })
+  it.each(demos)('$id has a valid datasource and options', demo => { const config = buildDemo(demo.id); expect(() => resolveOptions(config.options)).not.toThrow(); const model = new ChartModel(config.data); expect(model.nodes.size).toBe(demo.kind === 'remote' ? 0 : demo.kind === 'large' ? 10000 : model.nodes.size); if (model.graph) expect(model.graph.snapshot()).toEqual(config.data); else if (model.nodes.size) expect(typeof model.hierarchy()).not.toBe('string') })
   it.each(demos)('$id has compilable, demo-specific Vue source', demo => {
     const files = demoSource(demo.id)
     expect(files[0]!.name).toBe(`${demo.id}.vue`)
@@ -80,7 +81,12 @@ describe('Vue developer documentation', () => {
   }
   emitted(script)
 
-  it.each(['README.md', 'README.zh-cn.md', 'README.zh-tw.md'])('%s covers actual Vue props, exposed methods and emits', file => {
+  const languages = ['README.md', 'README.zh-cn.md', 'README.zh-tw.md']
+  it.each(languages)('%s links to the full guide in the same language', file => {
+    expect(source(file)).toContain(`](./docs/${file})`)
+  })
+
+  it.each(languages.map(file => `docs/${file}`))('%s covers actual Vue props, exposed methods and emits', file => {
     const text = source(file)
     expect(options).toBeDefined(); expect(methods.length).toBeGreaterThan(0); expect(events.length).toBeGreaterThan(0)
     for (const prop of options!.members) expect(text, `Missing prop ${prop.name?.getText(types)}`).toContain(`\`${prop.name!.getText(types)}\``)
@@ -90,7 +96,7 @@ describe('Vue developer documentation', () => {
     expect(text).not.toContain('all 29 public methods')
   })
 
-  it.each(['README.md', 'README.zh-cn.md', 'README.zh-tw.md'])('%s contains compilable Vue examples and valid local links', file => {
+  it.each(languages.map(file => `docs/${file}`))('%s contains compilable Vue examples and valid local links', file => {
     const text = source(file)
     for (const [index, match] of [...text.matchAll(/```vue\s*\n([\s\S]*?)```/g)].entries()) {
       const example = match[1]!
