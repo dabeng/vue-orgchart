@@ -1,0 +1,1080 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vue OrgChart API · Documentation</title>
+  <link rel="icon" href="./logo.png">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header"><div class="topbar">
+    <a class="brand" href="./index.html"><img src="./logo.png" alt="">Vue OrgChart <span>Documentation</span></a>
+    <nav class="site-links" aria-label="OrgChart">
+      <a href="./../">Demos</a><a href="https://github.com/dabeng/vue-orgchart">GitHub</a>
+    </nav>
+    <nav class="languages" aria-label="Language"><a href="./index.html" lang="en" hreflang="en" aria-current="page">English</a><a href="./zh-cn/index.html" lang="zh-CN" hreflang="zh-CN">简体中文</a><a href="./zh-tw/index.html" lang="zh-TW" hreflang="zh-TW">繁體中文</a></nav>
+  </div></header>
+  <div class="layout">
+    <nav class="sidebar section-tree" aria-label="On this page"><ul><li><a href="#foreword">Foreword</a></li><li><a href="#features">Features</a></li><li><a href="#installation">Installation</a></li><li><a href="#development">Development</a></li><li><details class="disclosure"><summary>Demos</summary><ul><li><a href="#demos" aria-label="Go to section: Demos">Go to section</a></li><li><a href="#how-to-start-up-demos-locally">How to start up demos locally</a></li><li><a href="#expandcollapse-regression-tests">Expand/collapse regression tests</a></li><li><a href="#family-tree-regression-tests">Family tree regression tests</a></li></ul></details></li><li><details class="disclosure"><summary>Usage</summary><ul><li><a href="#usage" aria-label="Go to section: Usage">Go to section</a></li><li><a href="#instantiation-statement">Instantiation Statement</a></li><li><a href="#vue-bindings">Vue bindings</a></li><li><details class="disclosure"><summary>Structure of Datasource</summary><ul><li><a href="#structure-of-datasource" aria-label="Go to section: Structure of Datasource">Go to section</a></li><li><a href="#flat-arrays-and-grouped-families">Flat arrays and grouped families</a></li><li><a href="#remote-and-on-demand-data">Remote and on-demand data</a></li></ul></details></li><li><a href="#data-props">Data Props</a></li><li><details class="disclosure"><summary>Options</summary><ul><li><a href="#options" aria-label="Go to section: Options">Go to section</a></li><li><a href="#rendering-and-dom-callbacks">Rendering And DOM Callbacks</a></li></ul></details></li><li><details class="disclosure"><summary>Methods</summary><ul><li><a href="#methods" aria-label="Go to section: Methods">Go to section</a></li><li><a href="#data-and-lifecycle-contracts">Data and lifecycle contracts</a></li><li><a href="#api-reference">API reference</a></li><li><a href="#chart--chartcontainer">chart / chartContainer</a></li><li><a href="#initoptions--">init(options = {})</a></li><li><a href="#destroy">destroy()</a></li><li><a href="#setoptionsoptions--setoptionsname-value">setOptions(options) / setOptions(name, value)</a></li><li><a href="#attachminimap">attachMinimap()</a></li><li><a href="#detachminimap">detachMinimap()</a></li><li><a href="#updateminimapforcerefresh--false">updateMinimap(forceRefresh = false)</a></li><li><a href="#addancestorsdata-parentid">addAncestors(data, parentId)</a></li><li><a href="#adddescendantsdata-parent">addDescendants(data, parent)</a></li><li><a href="#addparentcurrentroot-data">addParent(currentRoot, data)</a></li><li><a href="#addsiblingsnode-data-position">addSiblings(node, data, position?)</a></li><li><a href="#addchildrennode-data">addChildren(node, data)</a></li><li><a href="#removenodesnode">removeNodes(node)</a></li><li><a href="#gethierarchyincludenodedata--false">getHierarchy(includeNodeData = false)</a></li><li><a href="#getflatdatasource">getFlatDatasource()</a></li><li><a href="#getnodestatenode-relation">getNodeState(node, relation?)</a></li><li><a href="#getparentnode">getParent(node)</a></li><li><a href="#getchildrennode">getChildren(node)</a></li><li><a href="#getsiblingsnode">getSiblings(node)</a></li><li><a href="#getrelatednodesnode-relation">getRelatedNodes(node, relation)</a></li><li><a href="#hideparentnode">hideParent(node)</a></li><li><a href="#showparentnode">showParent(node)</a></li><li><a href="#hidechildrennode">hideChildren(node)</a></li><li><a href="#showchildrennode">showChildren(node)</a></li><li><a href="#hidesiblingsnode-direction">hideSiblings(node, direction?)</a></li><li><a href="#showsiblingsnode-direction">showSiblings(node, direction?)</a></li><li><a href="#setchartscalemultiplier-anchor">setChartScale(multiplier, anchor?)</a></li><li><a href="#exportfilename-extension">export(filename?, extension?)</a></li><li><a href="#exportpngcanvas-filename--orgchart">exportPNG(canvas, filename = 'OrgChart')</a></li><li><a href="#exportpdfcanvas-filename--orgchart-exportscale--1">exportPDF(canvas, filename = 'OrgChart', exportScale = 1)</a></li><li><a href="#getnodenode">getNode(node)</a></li><li><a href="#movenodenode-target">moveNode(node, target)</a></li><li><a href="#loadchildrennode-loader">loadChildren(node, loader)</a></li><li><a href="#expandalldepth--999">expandAll(depth = 999)</a></li><li><a href="#collapseall">collapseAll()</a></li><li><a href="#filternodeskeyword">filterNodes(keyword)</a></li><li><a href="#clearfilter">clearFilter()</a></li><li><a href="#centeronnodenode">centerOnNode(node)</a></li><li><a href="#resetview">resetView()</a></li><li><a href="#getpathnode">getPath(node)</a></li><li><a href="#getviewport">getViewport()</a></li></ul></details></li><li><details class="disclosure"><summary>Multi-parent graphs and v9 controls</summary><ul><li><a href="#multi-parent-graphs-and-v9-controls" aria-label="Go to section: Multi-parent graphs and v9 controls">Go to section</a></li><li><a href="#getgraph">getGraph()</a></li><li><a href="#getedgesfilter--">getEdges(filter = {})</a></li><li><a href="#getparentsnode">getParents(node)</a></li><li><a href="#updatenodeid-patch">updateNode(id, patch)</a></li></ul></details></li><li><a href="#slots">Slots</a></li><li><a href="#events">Events</a></li><li><details class="disclosure"><summary>Tips</summary><ul><li><a href="#tips" aria-label="Go to section: Tips">Go to section</a></li><li><a href="#styling">Styling</a></li><li><a href="#data-helpers-and-types">Data helpers and types</a></li><li><a href="#how-can-i-recover-the-viewport">How can I recover the viewport?</a></li></ul></details></li></ul></details></li><li><a href="#browser-compatibility">Browser Compatibility</a></li></ul></nav>
+    <details class="mobile-toc disclosure">
+      <summary>Browse sections</summary>
+      <nav class="section-tree" aria-label="On this page"><ul><li><a href="#foreword">Foreword</a></li><li><a href="#features">Features</a></li><li><a href="#installation">Installation</a></li><li><a href="#development">Development</a></li><li><details class="disclosure"><summary>Demos</summary><ul><li><a href="#demos" aria-label="Go to section: Demos">Go to section</a></li><li><a href="#how-to-start-up-demos-locally">How to start up demos locally</a></li><li><a href="#expandcollapse-regression-tests">Expand/collapse regression tests</a></li><li><a href="#family-tree-regression-tests">Family tree regression tests</a></li></ul></details></li><li><details class="disclosure"><summary>Usage</summary><ul><li><a href="#usage" aria-label="Go to section: Usage">Go to section</a></li><li><a href="#instantiation-statement">Instantiation Statement</a></li><li><a href="#vue-bindings">Vue bindings</a></li><li><details class="disclosure"><summary>Structure of Datasource</summary><ul><li><a href="#structure-of-datasource" aria-label="Go to section: Structure of Datasource">Go to section</a></li><li><a href="#flat-arrays-and-grouped-families">Flat arrays and grouped families</a></li><li><a href="#remote-and-on-demand-data">Remote and on-demand data</a></li></ul></details></li><li><a href="#data-props">Data Props</a></li><li><details class="disclosure"><summary>Options</summary><ul><li><a href="#options" aria-label="Go to section: Options">Go to section</a></li><li><a href="#rendering-and-dom-callbacks">Rendering And DOM Callbacks</a></li></ul></details></li><li><details class="disclosure"><summary>Methods</summary><ul><li><a href="#methods" aria-label="Go to section: Methods">Go to section</a></li><li><a href="#data-and-lifecycle-contracts">Data and lifecycle contracts</a></li><li><a href="#api-reference">API reference</a></li><li><a href="#chart--chartcontainer">chart / chartContainer</a></li><li><a href="#initoptions--">init(options = {})</a></li><li><a href="#destroy">destroy()</a></li><li><a href="#setoptionsoptions--setoptionsname-value">setOptions(options) / setOptions(name, value)</a></li><li><a href="#attachminimap">attachMinimap()</a></li><li><a href="#detachminimap">detachMinimap()</a></li><li><a href="#updateminimapforcerefresh--false">updateMinimap(forceRefresh = false)</a></li><li><a href="#addancestorsdata-parentid">addAncestors(data, parentId)</a></li><li><a href="#adddescendantsdata-parent">addDescendants(data, parent)</a></li><li><a href="#addparentcurrentroot-data">addParent(currentRoot, data)</a></li><li><a href="#addsiblingsnode-data-position">addSiblings(node, data, position?)</a></li><li><a href="#addchildrennode-data">addChildren(node, data)</a></li><li><a href="#removenodesnode">removeNodes(node)</a></li><li><a href="#gethierarchyincludenodedata--false">getHierarchy(includeNodeData = false)</a></li><li><a href="#getflatdatasource">getFlatDatasource()</a></li><li><a href="#getnodestatenode-relation">getNodeState(node, relation?)</a></li><li><a href="#getparentnode">getParent(node)</a></li><li><a href="#getchildrennode">getChildren(node)</a></li><li><a href="#getsiblingsnode">getSiblings(node)</a></li><li><a href="#getrelatednodesnode-relation">getRelatedNodes(node, relation)</a></li><li><a href="#hideparentnode">hideParent(node)</a></li><li><a href="#showparentnode">showParent(node)</a></li><li><a href="#hidechildrennode">hideChildren(node)</a></li><li><a href="#showchildrennode">showChildren(node)</a></li><li><a href="#hidesiblingsnode-direction">hideSiblings(node, direction?)</a></li><li><a href="#showsiblingsnode-direction">showSiblings(node, direction?)</a></li><li><a href="#setchartscalemultiplier-anchor">setChartScale(multiplier, anchor?)</a></li><li><a href="#exportfilename-extension">export(filename?, extension?)</a></li><li><a href="#exportpngcanvas-filename--orgchart">exportPNG(canvas, filename = 'OrgChart')</a></li><li><a href="#exportpdfcanvas-filename--orgchart-exportscale--1">exportPDF(canvas, filename = 'OrgChart', exportScale = 1)</a></li><li><a href="#getnodenode">getNode(node)</a></li><li><a href="#movenodenode-target">moveNode(node, target)</a></li><li><a href="#loadchildrennode-loader">loadChildren(node, loader)</a></li><li><a href="#expandalldepth--999">expandAll(depth = 999)</a></li><li><a href="#collapseall">collapseAll()</a></li><li><a href="#filternodeskeyword">filterNodes(keyword)</a></li><li><a href="#clearfilter">clearFilter()</a></li><li><a href="#centeronnodenode">centerOnNode(node)</a></li><li><a href="#resetview">resetView()</a></li><li><a href="#getpathnode">getPath(node)</a></li><li><a href="#getviewport">getViewport()</a></li></ul></details></li><li><details class="disclosure"><summary>Multi-parent graphs and v9 controls</summary><ul><li><a href="#multi-parent-graphs-and-v9-controls" aria-label="Go to section: Multi-parent graphs and v9 controls">Go to section</a></li><li><a href="#getgraph">getGraph()</a></li><li><a href="#getedgesfilter--">getEdges(filter = {})</a></li><li><a href="#getparentsnode">getParents(node)</a></li><li><a href="#updatenodeid-patch">updateNode(id, patch)</a></li></ul></details></li><li><a href="#slots">Slots</a></li><li><a href="#events">Events</a></li><li><details class="disclosure"><summary>Tips</summary><ul><li><a href="#tips" aria-label="Go to section: Tips">Go to section</a></li><li><a href="#styling">Styling</a></li><li><a href="#data-helpers-and-types">Data helpers and types</a></li><li><a href="#how-can-i-recover-the-viewport">How can I recover the viewport?</a></li></ul></details></li></ul></details></li><li><a href="#browser-compatibility">Browser Compatibility</a></li></ul></nav>
+    </details>
+    <main id="content" tabindex="-1"><article><p><img src="./cover.png" alt="Vue OrgChart" class="cover"></p>
+<h1>Vue OrgChart <a href="https://github.com/dabeng/vue-orgchart/blob/master/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="License: MIT"></a> <a href="https://www.npmjs.com/package/@dabeng/vue-orgchart"><img src="https://img.shields.io/npm/v/@dabeng/vue-orgchart" alt="npm version"></a></h1>
+<p><a href="./zh-cn/index.html">简体中文</a> | <a href="./zh-tw/index.html">繁體中文</a></p>
+<p>Vue 3 organization charts, grouped family trees and multi-parent reporting graphs. The component implements the behavior of <a href="https://github.com/dabeng/OrgChart/tree/v9.0.0">OrgChart v9.0.0</a> without its runtime. No jQuery or Vue 2 dependency.</p>
+<p><strong>Other versions:</strong> <a href="https://github.com/dabeng/OrgChart">Vanilla TypeScript</a> · <a href="https://github.com/dabeng/orgchartjs">Vanilla JavaScript</a> · <a href="https://github.com/dabeng/webcomponents-orgchart">Web Components</a> · <a href="https://github.com/dabeng/angular-orgchart">Angular</a> · <a href="https://github.com/dabeng/react-orgchart">React</a></p>
+<h2 id="foreword">Foreword</h2>
+<p><a href="https://github.com/wesnolte/jOrgChart">jOrgChart</a> used nested tables to draw a hierarchy. <a href="https://github.com/dabeng/OrgChart">OrgChart</a> carried the idea forward with nested lists and native DOM rendering. The Vue edition reimplements those chart behaviors as a Vue component with reactive props, scoped slots and events. It does not load the original OrgChart runtime. Original designs and demo portraits are from OrgChart; see the <a href="https://github.com/dabeng/vue-orgchart/blob/master/LICENSE">MIT license</a>.</p>
+<h2 id="features">Features</h2>
+<ul>
+<li>Nested JSON, unordered flat <code>parent_id</code> records, nested UL elements and grouped family arrays.</li>
+<li>Four directions; vertical, hybrid, compact and callback-selected compact layouts; variable node sizes and level offsets.</li>
+<li>Animated parent/child/sibling navigation, independently toggled sibling sides, initial depth and collapsed branches.</li>
+<li>Immutable input, reactive props, <code>v-model:data</code>, ancestor/descendant insertion, editing, cycle-safe drag/drop and JSON/flat snapshots.</li>
+<li>Pointer pan, wheel and two-finger zoom, touch-hold drag, inclusive zoom limits and interactive minimap.</li>
+<li>Vue slots/VNodes, trusted HTML templates, <code>createNode</code>, custom icons, field names and CSS variables.</li>
+<li>Lazy-loaded PNG/PDF export, local portrait assets and OpenLayers geographic demo.</li>
+<li>Keyboard focus, Enter/Space controls, arrow navigation, hidden-node inertness and reduced-motion support.</li>
+<li>If collapsing a branch moves a focused relation button away from the pointer, it keeps keyboard focus. Press Enter or Space to expand the branch again.</li>
+<li>On a touchscreen, tap a card to reveal its controls without mouse hover.</li>
+<li>All 58 v9 gallery scenarios, including matrix reporting, sibling sorting, keyboard navigation and a bill of materials.</li>
+</ul>
+<h2 id="installation">Installation</h2>
+<p>Requires Vue <strong>3.5+ within Vue 3</strong>. Once the scoped package is available on npm, install it and import its stylesheet as shown in Usage.</p>
+<pre><code class="language-sh">npm install @dabeng/vue-orgchart
+</code></pre>
+<p>Before npm publication, run <code>npm run build-component</code> and <code>npm pack</code> in the checkout, then run <code>npm install</code> with the path to the generated <code>.tgz</code> in your app.</p>
+<h2 id="development">Development</h2>
+<p>Requires Node.js <strong>22.12+ within Node 22, or 24+</strong>. Open the address printed by Vite (normally <code>http://127.0.0.1:5173</code>). <code>npm test</code> runs Vitest; <code>npm run build</code> builds the demos into <code>demo-dist/</code>, and <code>npm run build-component</code> writes the library, CSS and types to <code>dist/</code>. See <a href="https://github.com/dabeng/vue-orgchart/blob/master/docs/testing.md">testing</a> for the full command list.</p>
+<pre><code class="language-sh">npm ci
+npm run dev
+</code></pre>
+<h2 id="demos"><a href="./../">Demos</a></h2>
+<p>On desktop, choose an example in the left sidebar. The right pane contains the live chart and a <strong>Source code</strong> panel with copyable Vue examples. On mobile, open the sidebar with <strong>Demos</strong>. The illustrations below show the shared OrgChart layouts.</p>
+<ul>
+<li><a href="./../#/10000-nodes">Render a chart with 10,000 nodes</a></li>
+</ul>
+<p>All 10,000 cards are rendered on load. The workbench reports the measured render time on your device.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Explore the v9 examples</th>
+<th>Try it in Vue</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reporting graphs</td>
+<td><a href="./../#/multi-parent">Shared assistant</a>, <a href="./../#/matrix-reporting">matrix responsibilities</a>, <a href="./../#/layered-layout">layered layout</a></td>
+</tr>
+<tr>
+<td>Project real relationships</td>
+<td><a href="./../#/global-reporting">Global reporting</a>, <a href="./../#/reorg-timeline">handover timeline</a>, <a href="./../#/service-coverage">service coverage</a>, <a href="./../#/joint-ventures">joint ownership</a></td>
+</tr>
+<tr>
+<td>Navigate and edit</td>
+<td><a href="./../#/keyboard-navigation">Keyboard navigation</a>, <a href="./../#/sort-siblings">sort siblings</a>, <a href="./../#/insert-siblings">insert siblings</a>, <a href="./../#/update-node">update a card</a>, <a href="./../#/bicycle-parts">bicycle bill of materials</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><img src="https://dabeng.github.io/OrgChart/img/10000-nodes.png" alt="Render a chart with 10,000 nodes"></p>
+<ul>
+<li>
+<p><a href="./../#/ul-datasource">Build a chart from an HTML list</a></p>
+</li>
+<li>
+<p><a href="./../#/local-datasource">Build a chart from local JSON</a></p>
+</li>
+<li>
+<p><a href="./../#/flat-datasource">Load flat records with <code>parent_id</code></a></p>
+</li>
+<li>
+<p><a href="./../#/pan-zoom">Pan and zoom the chart</a></p>
+</li>
+<li>
+<p><a href="./../#/bottom2top">Draw the chart from bottom to top</a></p>
+</li>
+<li>
+<p><a href="./../#/left2right">Draw the chart from left to right</a></p>
+</li>
+<li>
+<p><a href="./../#/right2left">Draw the chart from right to left</a></p>
+</li>
+<li>
+<p><a href="./../#/toggle-sibs-resp">Toggle left and right siblings independently</a></p>
+</li>
+<li>
+<p><a href="./../#/ajax-datasource">Fetch the entire hierarchy from a remote source</a></p>
+</li>
+<li>
+<p><a href="./../#/ondemand-loading-data">Load relatives on demand</a></p>
+</li>
+</ul>
+<p>Fetch in application code. <code>loadChildren()</code> deduplicates requests for the same node and passes an abort signal to the loader.</p>
+<p><img src="https://dabeng.github.io/OrgChart/img/ondemand-loading-data.gif" alt="Load relatives on demand"></p>
+<ul>
+<li>
+<p><a href="./../#/option-createNode">Customize a node with <code>createNode</code></a></p>
+</li>
+<li>
+<p><a href="./../#/export-chart">Export the chart as PNG</a></p>
+</li>
+<li>
+<p><a href="./../#/export-chart-with-pictures">Export a chart containing portraits</a></p>
+</li>
+</ul>
+<p>Cross-origin portraits require <code>crossorigin="anonymous"</code> and a server that permits CORS.</p>
+<p><img src="https://dabeng.github.io/OrgChart/img/export-chart-with-pictures.png" alt="Export a chart containing portraits"></p>
+<ul>
+<li>
+<p><a href="./../#/export-chart-pdf">Export the chart as PDF</a></p>
+</li>
+<li>
+<p><a href="./../#/integrate-map">Connect a chart to an OpenLayers map</a></p>
+</li>
+<li>
+<p><a href="./../#/edit-chart">Add and remove nodes interactively</a></p>
+</li>
+<li>
+<p><a href="./../#/edit-hybrid-chart">Edit a chart with mixed horizontal and vertical branches</a></p>
+</li>
+<li>
+<p><a href="./../#/drag-drop">Change reporting lines by dragging nodes</a></p>
+</li>
+</ul>
+<p>Use <code>draggable</code> to enable interaction and <code>dropCriteria</code> for application-specific rules.</p>
+<ul>
+<li>
+<p><a href="./../#/get-hierarchy">Save the current hierarchy with <code>getHierarchy()</code></a></p>
+</li>
+<li>
+<p><a href="./../#/get-flat-datasource">Save the current hierarchy as flat records</a></p>
+</li>
+<li>
+<p><a href="./../#/color-coded">Color-code nodes by CSS class</a></p>
+</li>
+<li>
+<p><a href="./../#/vertical-level">Switch to vertical layout from a given level</a></p>
+</li>
+<li>
+<p><a href="./../#/default-collapsed">Collapse selected branches initially</a></p>
+</li>
+<li>
+<p><a href="./../#/expand-to-given-depth">Expand descendants to a given depth</a></p>
+</li>
+<li>
+<p><a href="./../#/reload-data">Refresh the chart with new data or options</a></p>
+</li>
+<li>
+<p><a href="./../#/custom-template">Render a custom node template</a></p>
+</li>
+<li>
+<p><a href="./../#/level-offset">Place a node at a specific level</a></p>
+</li>
+</ul>
+<p><img src="https://dabeng.github.io/OrgChart/img/level-offset.png" alt="Place a node at a specific level"></p>
+<ul>
+<li><a href="./../#/nodes-of-different-widths">Use different widths for individual nodes</a></li>
+</ul>
+<p><img src="https://dabeng.github.io/OrgChart/img/nodes-of-different-widths.png" alt="Use different widths for individual nodes"></p>
+<ul>
+<li>
+<p><a href="./../#/responsive-design">Adapt the chart to a narrow viewport</a></p>
+</li>
+<li>
+<p><a href="./../#/drag-drop-hybrid-chart">Drag nodes in a hybrid chart</a></p>
+</li>
+<li>
+<p><a href="./../#/data-prop-hybrid">Arrange only selected branches vertically</a></p>
+</li>
+</ul>
+<p><img src="https://dabeng.github.io/OrgChart/img/data-prop-hybrid.png" alt="Arrange only selected branches vertically"></p>
+<ul>
+<li>
+<p><a href="./../#/custom-icons">Replace built-in icons</a></p>
+</li>
+<li>
+<p><a href="./../#/data-prop-compact">Pack a branch with many children into a compact layout</a></p>
+</li>
+</ul>
+<p><img src="https://dabeng.github.io/OrgChart/img/data-prop-compact.png" alt="Pack a branch with many children into a compact layout"></p>
+<ul>
+<li><a href="./../#/family-tree">Draw a family tree with spouse groups</a></li>
+</ul>
+<p><img src="https://dabeng.github.io/OrgChart/img/family-tree.png" alt="Draw a family tree with spouse groups"></p>
+<ul>
+<li><a href="./../#/family-tree-with-flat-datasource">Build the same family tree from flat records</a></li>
+</ul>
+<p>Convert rows with <code>family_id</code> and <code>parent_id</code> using <code>flatToFamily()</code> before binding them.</p>
+<ul>
+<li><a href="./../#/familytree-custom-properties">Add custom property tags to a family tree</a></li>
+</ul>
+<p><img src="https://dabeng.github.io/OrgChart/img/familytree-custom-properties.png" alt="Add custom property tags to a family tree"></p>
+<ul>
+<li><a href="./../#/minimap">Navigate the chart with a minimap</a></li>
+</ul>
+<p><img src="https://dabeng.github.io/OrgChart/img/minimap.png" alt="Navigate the chart with a minimap"></p>
+<ul>
+<li>
+<p><a href="./../#/center-on-selected-node">Center the chart on the selected node</a></p>
+</li>
+<li>
+<p><a href="./../#/filter-node">Filter the chart by node name</a></p>
+</li>
+<li>
+<p><a href="./../#/report-path">Highlight a reporting path</a></p>
+</li>
+<li>
+<p><a href="./../#/get-related-nodes">Highlight parents, children or siblings</a></p>
+</li>
+<li>
+<p><a href="./../#/options-hybrid-navigation">Combine hybrid layout, depth, sibling toggles and navigation</a></p>
+</li>
+<li>
+<p><a href="./../#/options-compact-drag">Combine compact layout, drop rules, pan and zoom</a></p>
+</li>
+<li>
+<p><a href="./../#/options-horizontal-template">Combine horizontal layout, custom fields, templates and icons</a></p>
+</li>
+<li>
+<p><a href="./../#/options-export-navigation">Combine bottom-to-top layout, navigation and PDF export</a></p>
+</li>
+</ul>
+<h3 id="how-to-start-up-demos-locally">How to start up demos locally</h3>
+<p>Run these commands from the repository root.</p>
+<pre><code class="language-sh">npm ci
+npm run dev
+</code></pre>
+<h3 id="expandcollapse-regression-tests">Expand/collapse regression tests</h3>
+<pre><code class="language-sh">npx playwright install chromium
+npm run test:e2e -- test/e2e/demos.spec.ts -g "collapse|expansion"
+</code></pre>
+<h3 id="family-tree-regression-tests">Family tree regression tests</h3>
+<pre><code class="language-sh">npm run test:e2e -- test/e2e/family.spec.ts
+</code></pre>
+<h2 id="usage">Usage</h2>
+<h3 id="instantiation-statement">Instantiation Statement</h3>
+<pre><code class="language-vue">&lt;script setup lang="ts"&gt;
+import { shallowRef, useTemplateRef } from 'vue'
+import OrgChart, { type OrgNode, type OrgChartInstance } from '@dabeng/vue-orgchart'
+import '@dabeng/vue-orgchart/style.css'
+
+const chart = useTemplateRef&lt;OrgChartInstance&gt;('chart')
+const data = shallowRef&lt;OrgNode&gt;({
+  id: 'ceo', name: 'Alice', title: 'CEO',
+  children: [{ id: 'engineering', name: 'Bob', title: 'Engineering' }],
+})
+function append() {
+  chart.value?.addChildren('engineering', [{ id: 'design', name: 'Claire', title: 'Design' }])
+}
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;OrgChart ref="chart" v-model:data="data" pan zoom minimap draggable /&gt;
+  &lt;button @click="append"&gt;Add employee&lt;/button&gt;
+&lt;/template&gt;
+</code></pre>
+<p>Global registration is also supported: <code>app.use(OrgChart)</code>. Existing <code>:datasource</code> and <code>@node-click</code> usage remains supported. Importing the component does not install Vue globally; Vue is a peer dependency.</p>
+<p><a id="reactive-configuration"></a></p>
+<h3 id="vue-bindings">Vue bindings</h3>
+<p><code>OrgChart</code> is a Vue component. Configure it with props, access commands through a template ref, customize rendering with slots, and subscribe with Vue event listeners. There is no constructor to call and no container selector to configure. The reference below describes the interface actually exposed by this Vue implementation.</p>
+<pre><code class="language-vue">&lt;script setup lang="ts"&gt;
+import { reactive, shallowRef, useTemplateRef } from 'vue'
+import OrgChart, { type ChartOptions, type OrgChartInstance, type OrgNode } from '@dabeng/vue-orgchart'
+import '@dabeng/vue-orgchart/style.css'
+
+const chart = useTemplateRef&lt;OrgChartInstance&gt;('chart')
+const data = shallowRef&lt;OrgNode&gt;({ id: 'company', name: 'Company',
+  children: [{ id: 'engineering', name: 'Engineering' }] })
+const options = reactive&lt;ChartOptions&gt;({ direction: 't2b', visibleLevel: 2, pan: true })
+
+function addTeam() {
+  chart.value?.addChildren('engineering', [{ id: 'platform', name: 'Platform' }])
+}
+function onDrop(payload: { draggedNode: OrgNode; dropZone: OrgNode }) {
+  console.log(payload.draggedNode.id, payload.dropZone.id)
+}
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;OrgChart ref="chart" v-model:data="data" v-bind="options" @node-drop="onDrop" /&gt;
+  &lt;button @click="options.direction = 'l2r'"&gt;Horizontal layout&lt;/button&gt;
+  &lt;button @click="addTeam"&gt;Add team&lt;/button&gt;
+&lt;/template&gt;
+</code></pre>
+<p>The ref is null before mounting and after unmounting. Use it in event handlers, <code>onMounted</code>, or after a rendering tick, not at the top level of setup. Prefer reactive props for application settings. Imperative <code>setOptions</code> is an alternative, not a second configuration source to mix casually with props: its values override matching props until another imperative value replaces them.</p>
+<h3 id="structure-of-datasource">Structure of Datasource</h3>
+<p><code>data</code> accepts a nested object, unordered flat records, a nested <code>HTMLUListElement</code>, grouped family arrays, an empty array, or <code>null</code>. <code>datasource</code> is the compatibility alias; non-null <code>data</code> takes precedence. Records and child arrays are copied. The original source is not an edit buffer: persist <code>getHierarchy(true)</code>, <code>getFlatDatasource()</code>, or emitted snapshots instead.</p>
+<pre><code class="language-ts">const nested = {
+  id: 'company', name: 'Company', title: 'Head office',
+  children: [
+    { id: 'engineering', name: 'Engineering', collapsed: true,
+      children: [{ id: 'design', name: 'Design' }] },
+    { id: 'sales', name: 'Sales', className: 'sales-team' },
+  ],
+}
+</code></pre>
+<h4 id="flat-arrays-and-grouped-families">Flat arrays and grouped families</h4>
+<pre><code class="language-ts">const rows = [
+  { id: 2, parent_id: 0, name: 'Engineering' },
+  { id: 0, parent_id: null, name: 'Company' },
+]
+const family = [[
+  { id: 'mother', name: 'Mother', children: [[{ id: 'child', name: 'Child' }]] },
+  { id: 'father', name: 'Father', outsider: true },
+]]
+</code></pre>
+<p>Flat sources require one root. Numeric/string ID forms match; zero is valid. Invalid IDs, duplicate IDs, missing parents and cycles throw before replacement. Family arrays preserve households and their owning parent's descendants. <code>flatToFamily(rows, nodeId)</code> converts rows with <code>family_id</code>; plain <code>parent_id</code> cannot encode spouse relationships. Sources are copied; save edits using <code>getHierarchy(true)</code> or <code>getFlatDatasource()</code>.</p>
+<h4 id="remote-and-on-demand-data">Remote and on-demand data</h4>
+<p>Fetch remote JSON in the application and bind it to <code>data</code>. For cancellable, deduplicated child requests:</p>
+<pre><code class="language-ts">await chart.value?.loadChildren('engineering', async (node, signal) =&gt; {
+  const response = await fetch(`/api/children/${node.id}`, { signal })
+  if (!response.ok) throw new Error(`HTTP ${response.status}`)
+  return response.json()
+})
+</code></pre>
+<p>No relationship metadata is required. Controls describe loaded relations. Errors emit <code>load-error</code> and reject; retry is application-owned. Removing nodes, replacing data or unmounting aborts pending loads.</p>
+<h3 id="data-props">Data Props</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required / default</th>
+<th>Contract</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Configured <code>nodeId</code> field</td>
+<td>string or finite number</td>
+<td>Required for ID-based editing and persistence</td>
+<td>Nonempty, unique; numeric/string forms of an ID match; zero is valid.</td>
+</tr>
+<tr>
+<td>Configured <code>nodeTitle</code> field</td>
+<td>display value</td>
+<td>Optional; <code>name</code></td>
+<td>Escaped title text in the default template.</td>
+</tr>
+<tr>
+<td>Configured <code>nodeContent</code> field</td>
+<td>display value</td>
+<td>Optional; <code>title</code></td>
+<td>Escaped content text; omitted when missing or nodeContent is empty.</td>
+</tr>
+<tr>
+<td><code>children</code></td>
+<td>record array or household array</td>
+<td>Optional</td>
+<td>Nested child groups; derived internally from parent_id for flat input.</td>
+</tr>
+<tr>
+<td><code>parent_id</code></td>
+<td>string / number / null</td>
+<td>Flat records only</td>
+<td>Null or omitted identifies the single root; input order is retained among siblings.</td>
+</tr>
+<tr>
+<td><code>family_id</code></td>
+<td>string / number</td>
+<td>Flat-family conversion only</td>
+<td><code>flatToFamily()</code> groups spouses before rendering; plain flat input does not infer households.</td>
+</tr>
+<tr>
+<td><code>collapsed</code></td>
+<td>boolean</td>
+<td>false</td>
+<td>Initially hides this node's children.</td>
+</tr>
+<tr>
+<td><code>className</code></td>
+<td>string</td>
+<td>Empty</td>
+<td>Node CSS classes; legacy child <code>slide-up</code> initially collapses its parent.</td>
+</tr>
+<tr>
+<td><code>hybrid</code></td>
+<td>truthy value</td>
+<td>Unset</td>
+<td>Uses vertical branch layout; takes precedence over compact.</td>
+</tr>
+<tr>
+<td><code>compact</code></td>
+<td>truthy value</td>
+<td>Unset</td>
+<td>Compacts this branch and descendants unless vertical/hybrid applies.</td>
+</tr>
+<tr>
+<td><code>levelOffset</code></td>
+<td>number</td>
+<td>0</td>
+<td>Visual depth offset, without changing actual parentage or one-based depth.</td>
+</tr>
+<tr>
+<td><code>width</code>, <code>height</code></td>
+<td>positive number</td>
+<td>Measured/default node size</td>
+<td>Pixel geometry; ResizeObserver also measures custom content.</td>
+</tr>
+<tr>
+<td>Other serializable fields</td>
+<td>JSON-like values</td>
+<td>Optional</td>
+<td>Retained for slots, callbacks, snapshots and application metadata, including gender/outsider.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Flat arrays require exactly one root when nonempty. Duplicate/invalid IDs, missing parents and cycles throw before replacing data. Family arrays allow multiple root households; spouses remain separate members and retain their own descendants. ID-less nested data can render, but hierarchy/flat persistence requires IDs on every node. The removed native relationship metadata and preprocessing method are not reintroduced.</p>
+<h3 id="options">Options</h3>
+<p>The <code>ChartOptions</code> type defines the component's props. Use kebab-case in templates (<code>:visible-level="2"</code>) and camelCase in an options object (<code>v-bind="options"</code>). No prop is required for an empty chart; provide data or datasource to render nodes. A default marked unset means undefined.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>data</code></td>
+<td>object / array / HTMLUListElement / null</td>
+<td>Supply data or datasource for a nonempty chart</td>
+<td>null</td>
+<td>Nested, flat, UL or grouped-family source.</td>
+</tr>
+<tr>
+<td><code>datasource</code></td>
+<td>Same as data</td>
+<td>No</td>
+<td>null</td>
+<td>Vue compatibility alias.</td>
+</tr>
+<tr>
+<td><code>pan</code></td>
+<td>boolean</td>
+<td>No</td>
+<td>false</td>
+<td>Drag chart background to pan; does not intercept node controls.</td>
+</tr>
+<tr>
+<td><code>zoom</code></td>
+<td>boolean</td>
+<td>No</td>
+<td>false</td>
+<td>Wheel and two-finger pinch zoom around their pointer anchor.</td>
+</tr>
+<tr>
+<td><code>minimap</code></td>
+<td>boolean</td>
+<td>No</td>
+<td>false</td>
+<td>Overview with pointer navigation, wheel zoom and keyboard controls; wheel works even if zoom is false.</td>
+</tr>
+<tr>
+<td><code>zoominLimit</code></td>
+<td>number</td>
+<td>No</td>
+<td>7</td>
+<td>Inclusive finite positive maximum scale.</td>
+</tr>
+<tr>
+<td><code>zoomoutLimit</code></td>
+<td>number</td>
+<td>No</td>
+<td>0.5</td>
+<td>Inclusive finite positive minimum; cannot exceed zoominLimit. Invalid limits throw RangeError.</td>
+</tr>
+<tr>
+<td><code>direction</code></td>
+<td>string</td>
+<td>No</td>
+<td>t2b</td>
+<td>t2b = top to bottom; b2t = bottom to top; l2r = left to right; r2l = right to left.</td>
+</tr>
+<tr>
+<td><code>verticalLevel</code></td>
+<td>integer &gt;= 2</td>
+<td>No</td>
+<td>Unset</td>
+<td>Vertical layout from this one-based level onward, including when compact is enabled.</td>
+</tr>
+<tr>
+<td><code>toggleSiblingsResp</code></td>
+<td>boolean</td>
+<td>No</td>
+<td>false</td>
+<td>Independently toggles the two sibling sides when true. Method side arguments work independently of this control option.</td>
+</tr>
+<tr>
+<td><code>visibleLevel</code></td>
+<td>nonnegative integer / boolean</td>
+<td>No</td>
+<td>999</td>
+<td>Initial depth: true = 999, false = first level, 0 = no initial nodes.</td>
+</tr>
+<tr>
+<td><code>nodeTitle</code></td>
+<td>string</td>
+<td>No</td>
+<td>name</td>
+<td>Field displayed in the title.</td>
+</tr>
+<tr>
+<td><code>nodeContent</code></td>
+<td>string</td>
+<td>No</td>
+<td>title</td>
+<td>Field displayed in the content; use an empty string for title-only nodes.</td>
+</tr>
+<tr>
+<td><code>nodeId</code></td>
+<td>string</td>
+<td>No</td>
+<td>id</td>
+<td>Identity field used by DOM IDs, queries, editing and persistence.</td>
+</tr>
+<tr>
+<td><code>nodeTemplate</code></td>
+<td><code>(data) =&gt; VNode / VNode[] / string</code></td>
+<td>No</td>
+<td>Unset</td>
+<td>Custom content; prefer Vue slots/VNodes. HTML strings must be trusted or sanitized.</td>
+</tr>
+<tr>
+<td><code>createNode</code></td>
+<td><code>(element, data) =&gt; void</code></td>
+<td>No</td>
+<td>Unset</td>
+<td>Called after each node mounts with its instance-owned data; controls are not prebuilt.</td>
+</tr>
+<tr>
+<td><code>exportButton</code></td>
+<td>boolean</td>
+<td>No</td>
+<td>false</td>
+<td>Displays the component's export button.</td>
+</tr>
+<tr>
+<td><code>exportButtonName</code></td>
+<td>string</td>
+<td>No</td>
+<td>Export</td>
+<td>Export button text.</td>
+</tr>
+<tr>
+<td><code>exportFilename</code></td>
+<td>string</td>
+<td>No</td>
+<td>OrgChart</td>
+<td>Default download basename, without extension.</td>
+</tr>
+<tr>
+<td><code>exportFileextension</code></td>
+<td>png / pdf</td>
+<td>No</td>
+<td>png</td>
+<td>Default format; PDF dependencies are loaded on demand.</td>
+</tr>
+<tr>
+<td><code>exportScale</code></td>
+<td>number</td>
+<td>No</td>
+<td>2</td>
+<td>Canvas resolution multiplier; logical PDF size is retained. Nonpositive/nonfinite values fall back to 1.</td>
+</tr>
+<tr>
+<td><code>chartClass</code></td>
+<td>string</td>
+<td>No</td>
+<td>Empty</td>
+<td>Extra classes on the rendered .orgchart element, including multiple-instance styling.</td>
+</tr>
+<tr>
+<td><code>draggable</code></td>
+<td>boolean</td>
+<td>No</td>
+<td>false</td>
+<td>Native HTML drag/drop plus touch-hold dragging; root/cycle validation remains enforced.</td>
+</tr>
+<tr>
+<td><code>drag</code></td>
+<td>boolean</td>
+<td>No</td>
+<td>false</td>
+<td>Alias; explicitly supplied draggable takes precedence.</td>
+</tr>
+<tr>
+<td><code>dropCriteria</code></td>
+<td><code>(draggedNode, dragZone, dropZone) =&gt; boolean</code></td>
+<td>No</td>
+<td>Unset</td>
+<td>Receives dragged element, old parent or null, and destination; adds restrictions after structural validation.</td>
+</tr>
+<tr>
+<td><code>initCompleted</code></td>
+<td><code>(chartElement) =&gt; void</code></td>
+<td>No</td>
+<td>Unset</td>
+<td>Called after mount/init; await nextTick for subsequent DOM edits.</td>
+</tr>
+<tr>
+<td><code>icons</code></td>
+<td>partial icon-class object</td>
+<td>No</td>
+<td>Lucide fallback</td>
+<td>Optional shared theme and individual CSS icon classes; include the external icon stylesheet yourself.</td>
+</tr>
+<tr>
+<td><code>compact</code></td>
+<td>boolean / <code>(data) =&gt; boolean</code></td>
+<td>No</td>
+<td>Unset</td>
+<td>True compacts every branch; callback selects branches. Explicit data.compact survives; vertical/hybrid takes precedence.</td>
+</tr>
+</tbody>
+</table></div>
+<pre><code class="language-vue">&lt;OrgChart :data="data" direction="l2r" :visible-level="2"
+  :vertical-level="3" :compact="node =&gt; node.dense === true"
+  toggle-siblings-resp pan zoom minimap draggable
+  :zoomout-limit="0.25" :zoomin-limit="4"
+  :drop-criteria="(dragged, oldParent, target) =&gt; target.id !== 'design'"
+  :icons="{ theme: 'fa-solid fa-sm', parentNode: 'fa-user-tie',
+    expandToUp: 'fa-angles-up', collapseToDown: 'fa-angles-down',
+    collapseToLeft: 'fa-angles-left', expandToRight: 'fa-angles-right',
+    collapsed: 'fa-circle-plus', expanded: 'fa-circle-minus' }" /&gt;
+</code></pre>
+<p>The icon object supports <code>theme</code>, <code>parentNode</code>, <code>expandToUp</code>, <code>collapseToDown</code>, <code>collapseToLeft</code>, <code>expandToRight</code>, <code>collapsed</code>, and <code>expanded</code>. Unspecified icons fall back to Lucide. Relation arrows point inward to collapse and outward to expand; button edges follow chart direction. Compact children retain plus/minus controls.</p>
+<h4 id="rendering-and-dom-callbacks">Rendering And DOM Callbacks</h4>
+<p>Prefer the node/default slot for Vue markup and reactive child components. <code>nodeTemplate(data)</code> is an alternative returning a Vue VNode, VNode array, or trusted HTML string. Default title/content text is escaped; HTML strings are not sanitized by the component.</p>
+<p><code>createNode(element, data)</code> is a DOM escape hatch after each node mounts, not a Vue render function. It receives the instance-owned record. Do not mount another application or manually change children/parentage through this callback. Interaction controls are created on demand, so they are not available as prebuilt elements inside createNode. Use icons or a slot for normal customization.</p>
+<p><code>initCompleted(chartElement)</code> and the init event indicate mount/reinitialization, not completion of later image loads or all ResizeObserver measurements. Await Vue's nextTick for the DOM resulting from subsequent edits.</p>
+<h3 id="methods">Methods</h3>
+<h4 id="data-and-lifecycle-contracts">Data and lifecycle contracts</h4>
+<p>Methods are exposed by <code>defineExpose</code> and typed as <code>OrgChartInstance</code>. The examples use the <code>chart</code> template ref defined in <a href="#usage">Usage</a>, inside a mounted handler where <code>chart.value</code> is available. <code>NodeRef</code> accepts a string/number ID, a data record containing the configured nodeId, or a rendered node HTMLElement. Use IDs in application code; DOM references are an optional low-level input and can become stale after source replacement. Unknown node references throw an Error. Methods return void unless stated otherwise.</p>
+<p>Data snapshots are synchronous. Vue schedules DOM updates: import nextTick from Vue and await it after editing before querying new elements. The ref itself does not expose mutable model/selection state; read snapshots or listen for events instead.</p>
+<h4 id="api-reference">API reference</h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>API group</th>
+<th>Methods</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lifecycle/configuration</td>
+<td>init, setOptions, destroy</td>
+</tr>
+<tr>
+<td>Editing/loading</td>
+<td>addAncestors, addDescendants, addParent, addSiblings, addChildren, removeNodes, moveNode, loadChildren</td>
+</tr>
+<tr>
+<td>Queries</td>
+<td>getHierarchy, getFlatDatasource, getNode, getNodeState, getParent, getChildren, getSiblings, getRelatedNodes, getPath</td>
+</tr>
+<tr>
+<td>Visibility/filtering</td>
+<td>hideParent, showParent, hideChildren, showChildren, hideSiblings, showSiblings, expandAll, collapseAll, filterNodes, clearFilter</td>
+</tr>
+<tr>
+<td>Viewport/minimap</td>
+<td>setChartScale, getViewport, centerOnNode, resetView, attachMinimap, detachMinimap, updateMinimap</td>
+</tr>
+<tr>
+<td>Download</td>
+<td>export, exportPNG, exportPDF</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="chart--chartcontainer">chart / chartContainer</h4>
+<p>Read-only element getters on <code>chart.value</code>, not additional Vue refs. <code>chart.value.chart</code> is the rendered chart HTMLElement, or null when destroyed. <code>chart.value.chartContainer</code> is the scroll-container HTMLElement or null before it is attached. They are intended for measurements or integrations; do not use them to mutate structure. The component owns their lifetime.</p>
+<h4 id="initoptions--">init(options = {})</h4>
+<p>Parameter: optional partial ChartOptions, default an empty object. Returns OrgChartInstance. Applies configuration, resets expansion/selection and revives a destroyed chart. Existing edits remain unless data is replaced. Normal prop changes do not require init; use it for an explicit reset or restoration.</p>
+<pre><code class="language-ts">chart.value?.init({ data: nested, direction: 'b2t', visibleLevel: 2 })
+await nextTick()
+</code></pre>
+<h4 id="destroy">destroy()</h4>
+<p>No parameters. Returns OrgChartInstance. Idempotently removes the chart, aborts child requests and clears observers, animation frames, pointers and drag state. Vue unmount calls it automatically; manual destruction is rarely necessary. The component ref still exists while mounted, but its chart getter becomes null. Call init with data to revive it.</p>
+<h4 id="setoptionsoptions--setoptionsname-value">setOptions(options) / setOptions(name, value)</h4>
+<p>Accepts a partial ChartOptions object, or a keyof ChartOptions plus its value. Returns OrgChartInstance. Validates before applying; owned data, viewport, selection and navigation survive normal layout changes. Changing visibleLevel resets expansion; replacing data or changing nodeId reconstructs the model. Imperative values override corresponding props. Prefer binding reactive props for normal Vue state management.</p>
+<pre><code class="language-ts">chart.value?.setOptions({ pan: true, zoom: true, direction: 'l2r' })
+chart.value?.setOptions('exportScale', 3)
+</code></pre>
+<h4 id="attachminimap">attachMinimap()</h4>
+<p>No parameters. Enables the minimap through an imperative option override; returns OrgChartInstance. Prefer a reactive minimap prop when its visibility is application state.</p>
+<h4 id="detachminimap">detachMinimap()</h4>
+<p>No parameters. Disables the minimap through an imperative option override; returns OrgChartInstance. This overrides a bound minimap prop just like setOptions does.</p>
+<h4 id="updateminimapforcerefresh--false">updateMinimap(forceRefresh = false)</h4>
+<p>Optional boolean, default false; returns void. Synchronously reads host dimensions and scroll bounds after an integration changes the container. Preview geometry already follows reactive layout, so the flag has no additional rendering effect. Ordinary Vue updates and scrolling refresh it automatically.</p>
+<h4 id="addancestorsdata-parentid">addAncestors(data, parentId)</h4>
+<p>Required parameters: ancestor datasource and the string/number ID of the new ancestor that receives the existing root groups. Returns void. Use an existing ID in the supplied ancestor hierarchy; the old roots are appended below that ancestor.</p>
+<pre><code class="language-ts">chart.value?.addAncestors({ id: 'board', name: 'Board',
+  children: [{ id: 'holding', name: 'Holding company' }] }, 'holding')
+</code></pre>
+<h4 id="adddescendantsdata-parent">addDescendants(data, parent)</h4>
+<p>Required parameters: OrgNode[] or OrgNode[][] descendants, then parent NodeRef. Returns void. This is the data-first alias for addChildren(parent, data); it appends descendants and expands the parent. It does not replace existing children.</p>
+<pre><code class="language-ts">chart.value?.addDescendants([{ id: 'platform', name: 'Platform' }], 'engineering')
+</code></pre>
+<h4 id="addparentcurrentroot-data">addParent(currentRoot, data)</h4>
+<p>Required parameters: current root NodeRef and a new parent record with an ID. Returns void. Wraps the current root hierarchy. A non-root argument is rejected; use moveNode for ordinary reparenting.</p>
+<pre><code class="language-ts">chart.value?.addParent('company', { id: 'holding', name: 'Holding company' })
+</code></pre>
+<h4 id="addsiblingsnode-data-position">addSiblings(node, data, position?)</h4>
+<p>Omit <code>position</code> to append, or pass <code>'before'</code> / <code>'after'</code> to insert a batch next to the anchor, preserving batch order. In a family, the anchor is its household. <code>sortableSiblings</code> enables drag to a sibling edge or gap; enable <code>draggable</code> as well for center drops that change the manager. A reorder keeps descendants and expansion state; its <code>node-drop</code> payload includes <code>position</code>.</p>
+<p>Required parameters: anchor NodeRef and array of new sibling records or household arrays. Returns void. Appends siblings under the same parent. A regular tree root cannot have siblings; add a parent first. A family edit must preserve the surrounding spouses.</p>
+<pre><code class="language-ts">chart.value?.addSiblings('engineering', [{ id: 'support', name: 'Support' }])
+</code></pre>
+<h4 id="addchildrennode-data">addChildren(node, data)</h4>
+<p>Required parameters: parent NodeRef and array of new child records or household arrays. Returns void. Appends children and expands the parent. IDs must remain unique throughout the chart, including the inserted descendants.</p>
+<pre><code class="language-ts">chart.value?.addChildren('engineering', [{ id: 'platform', name: 'Platform' }])
+await nextTick()
+const platformElement = chart.value?.getNode('platform')
+</code></pre>
+<h4 id="removenodesnode">removeNodes(node)</h4>
+<p>Required parameter: NodeRef. Returns void. Removes that member and its descendants, cancels associated pending loads and repairs selection. It does not remove a spouse merely because the spouse shares a household. Removing the last/root tree destroys the chart.</p>
+<h4 id="gethierarchyincludenodedata--false">getHierarchy(includeNodeData = false)</h4>
+<p>Optional boolean; returns a copied IDs/children hierarchy, or full node records when true. Grouped families retain grouped arrays. Returns an error string, not an empty success object, when the chart or required IDs are unavailable. Includes loaded hidden/collapsed nodes.</p>
+<pre><code class="language-ts">if (!chart.value) return
+const hierarchy = chart.value.getHierarchy(true)
+if (typeof hierarchy === 'string') throw new Error(hierarchy)
+await fetch('/api/chart', { method: 'PUT',
+  headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(hierarchy) })
+</code></pre>
+<h4 id="getflatdatasource">getFlatDatasource()</h4>
+<p>No parameters. Returns fresh depth-first records including hidden descendants; recalculates parent_id using nodeId, gives roots null, and omits children, level and internal parentId. Validation errors are the same error strings as getHierarchy. Exporting does not modify owned data.</p>
+<pre><code class="language-ts">if (!chart.value) return
+const records = chart.value.getFlatDatasource()
+if (typeof records !== 'string') chart.value.init({ data: records }) // Ordinary tree only.
+</code></pre>
+<p>Family records additionally receive generated family_id values. They identify groups in this snapshot, not permanent household IDs. Restore them with <code>flatToFamily(records, nodeId)</code> before binding the resulting grouped arrays, not as ordinary flat data.</p>
+<h4 id="getnodestatenode-relation">getNodeState(node, relation?)</h4>
+<p>Required NodeRef; optional relation is parent, children or siblings. Returns <code>{ exist: boolean, visible: boolean }</code>; without relation it describes the node itself. Visible means at least one related loaded node is shown, not that unloaded server data exists or that the card intersects the viewport.</p>
+<pre><code class="language-ts">if (!chart.value) return
+const { exist, visible } = chart.value.getNodeState('engineering', 'children')
+if (exist &amp;&amp; !visible) chart.value.showChildren('engineering')
+</code></pre>
+<h4 id="getparentnode">getParent(node)</h4>
+<p>Required NodeRef. Returns the rendered parent HTMLElement or null, including a loaded parent that is currently hidden. A root has no parent.</p>
+<h4 id="getchildrennode">getChildren(node)</h4>
+<p>Required NodeRef. Returns an array of direct child HTMLElements, including loaded hidden children. Does not recursively include grandchildren. In families it queries the selected member's own children, not shared-control spouse fallback.</p>
+<h4 id="getsiblingsnode">getSiblings(node)</h4>
+<p>Required NodeRef. Returns an array of rendered members with the same chart parent, excluding the node itself. Loaded hidden members are included; do not assume one element per household.</p>
+<h4 id="getrelatednodesnode-relation">getRelatedNodes(node, relation)</h4>
+<p>Required NodeRef and parent / children / siblings relation. Generalized query: parent returns HTMLElement or null; children/siblings return element arrays. Use getNodeState to distinguish loaded existence from visibility.</p>
+<pre><code class="language-ts">const parent = chart.value?.getRelatedNodes('engineering', 'parent')
+const children = chart.value?.getRelatedNodes('engineering', 'children')
+</code></pre>
+<h4 id="hideparentnode">hideParent(node)</h4>
+<p>Required NodeRef. Returns void. Hides ancestor cards and sibling households while preserving the chosen descendant path. It does not delete records, and snapshots still include hidden ancestors.</p>
+<h4 id="showparentnode">showParent(node)</h4>
+<p>Required NodeRef. Returns void. Restores one parent household without restoring hidden sibling households. Repeatedly call along the ancestor path to restore more levels; it is not an expand-all operation.</p>
+<h4 id="hidechildrennode">hideChildren(node)</h4>
+<p>Required NodeRef. Returns void. Collapses the loaded child branch and its deeper branches. Showing children again restores only the immediate child groups, matching native navigation. Either spouse can operate a shared child control when only one member owns the descendants.</p>
+<h4 id="showchildrennode">showChildren(node)</h4>
+<p>Required NodeRef. Returns void. Expands the immediate loaded child groups; nested collapsed branches retain their state. It does not fetch unknown children.</p>
+<h4 id="hidesiblingsnode-direction">hideSiblings(node, direction?)</h4>
+<p>Required NodeRef; optional direction is left or right, otherwise both sides. Returns void. Hides sibling households and collapses their descendants while retaining the selected household/spouses. Left/right are logical sibling-order sides, displayed vertically in horizontal chart directions.</p>
+<h4 id="showsiblingsnode-direction">showSiblings(node, direction?)</h4>
+<p>Same parameters as hideSiblings. Returns void. Restores the selected side's sibling households with descendants still collapsed, and restores their immediate parent if hidden. It does not merge spouses or change parentage.</p>
+<pre><code class="language-ts">chart.value?.hideSiblings('engineering', 'right')
+chart.value?.showSiblings('engineering', 'right')
+</code></pre>
+<h4 id="setchartscalemultiplier-anchor">setChartScale(multiplier, anchor?)</h4>
+<p>Required positive number multiplier; optional anchor <code>{ x: number, y: number }</code> relative to the chart container's viewport. Returns void. This is relative scaling, not an absolute scale setter: 1.2 multiplies the current scale by 1.2. Invalid/nonpositive multipliers are ignored; scale is clamped inclusively to zoomoutLimit/zoominLimit. The anchor stays fixed. No DOM element is needed for the Vue calling form.</p>
+<pre><code class="language-ts">chart.value?.setChartScale(1.2, { x: 200, y: 120 })
+chart.value?.setChartScale(0.8)
+</code></pre>
+<h4 id="exportfilename-extension">export(filename?, extension?)</h4>
+<p>Optional basename and png/pdf format; defaults to exportFilename/exportFileextension. Returns <code>Promise&lt;HTMLCanvasElement | false&gt;</code>. Empty, busy or destroyed charts resolve false. It captures the current visible chart at full logical size, omits controls and removes viewport transforms from the clone. It does not expand collapsed descendants.</p>
+<pre><code class="language-ts">try {
+  const canvas = await chart.value?.export('Team', 'pdf')
+  if (canvas) console.log(canvas.width, canvas.height)
+} catch (error) {
+  console.error('Export failed', error)
+}
+</code></pre>
+<p>html2canvas and jsPDF are lazy imports, not global script requirements. Use crossorigin="anonymous" on images and a server that permits CORS. exportScale changes resolution, not PDF logical size. Browser canvas/PDF limits still apply; do not attempt an unlimited 10,000-node image. Errors emit the Vue export-error event and reject; both success and failure clear the mask. OS display scaling and image resolution can affect output quality. Mark slot elements with data-export-ignore to exclude them from capture.</p>
+<h4 id="exportpngcanvas-filename--orgchart">exportPNG(canvas, filename = 'OrgChart')</h4>
+<p>Required HTMLCanvasElement; optional filename basename defaults to OrgChart. Returns <code>Promise&lt;void&gt;</code>. Encodes/downloads the supplied PNG and revokes its object URL. This low-level helper does not capture the component, manage its busy mask or emit its export events. Catch encoding errors yourself. Prefer export for a chart download.</p>
+<h4 id="exportpdfcanvas-filename--orgchart-exportscale--1">exportPDF(canvas, filename = 'OrgChart', exportScale = 1)</h4>
+<p>Required HTMLCanvasElement; optional basename defaults to OrgChart. Optional positive finite exportScale defaults to 1; invalid values use 1. Returns <code>Promise&lt;void&gt;</code>. Downloads an already prepared canvas as PDF. Page width/height equal canvas pixel dimensions divided by scale. Does not manage component events/mask; catch errors yourself.</p>
+<h4 id="getnodenode">getNode(node)</h4>
+<p>Required NodeRef. Returns the currently registered HTMLElement or null. Unknown node references throw; null means a known record has no registered element yet. Await nextTick after adding data. Returned nodes may exist but be hidden; use getNodeState to inspect logical visibility.</p>
+<h4 id="movenodenode-target">moveNode(node, target)</h4>
+<p>Two required NodeRefs: member to move and new parent. Returns void. Moves the selected member and its descendants, not surrounding spouses. Rejects a regular root, itself, its current parent, a descendant, or a dropCriteria failure before changing structure. Emits node-drop after success; this event is notification, not cancellation. Use dropCriteria for permission checks. Works programmatically without enabling pointer dragging.</p>
+<pre><code class="language-ts">chart.value?.moveNode('design', 'engineering')
+</code></pre>
+<h4 id="loadchildrennode-loader">loadChildren(node, loader)</h4>
+<p>Required NodeRef and <code>(data: OrgNode, signal: AbortSignal) =&gt; Promise&lt;OrgNode[] | OrgNode[][]&gt;</code>. Returns <code>Promise&lt;boolean&gt;</code>. Receives copied node data, deduplicates active requests per node, appends successful children and emits load. Concurrent duplicates, aborted or stale requests resolve false. Other errors emit load-error and reject. Removing nodes, replacing data, destruction and unmounting abort related requests; pass signal to fetch.</p>
+<p>The component does not fetch unknown relations automatically or infer server-side children. Connect an application button to this method; no loading callback prop is required. See <a href="#remote-and-on-demand-data">Remote And On-demand Data</a> for the fetch example.</p>
+<h4 id="expandalldepth--999">expandAll(depth = 999)</h4>
+<p>Optional nonnegative integer depth, default 999. Returns void. Clears sibling/ancestor hiding and expands loaded records through this one-based depth; 0 hides all nodes, 1 shows roots. Invalid depths throw RangeError. It neither requests remote descendants nor clears the active text filter.</p>
+<h4 id="collapseall">collapseAll()</h4>
+<p>No parameters. Returns void. Equivalent to expandAll(1); clears ancestor/sibling hiding and leaves only roots visible. Nested expansion is reset rather than saved for the next expandAll.</p>
+<h4 id="filternodeskeyword">filterNodes(keyword)</h4>
+<p>Required string. Returns void. Trims the keyword and matches the configured nodeTitle field case-insensitively. Shows matching records with ancestor paths and household members; an empty/whitespace keyword disables filtering. While filtering, relation controls are hidden. Does not delete data or change the saved collapse state.</p>
+<h4 id="clearfilter">clearFilter()</h4>
+<p>No parameters. Returns void. Clears the keyword and restores the underlying navigation state. Snapshots always include all loaded data regardless of filtering.</p>
+<pre><code class="language-ts">chart.value?.filterNodes('engineering')
+chart.value?.clearFilter()
+</code></pre>
+<h4 id="centeronnodenode">centerOnNode(node)</h4>
+<p>Required NodeRef. Returns void. Reveals its ancestor path and adjusts translation after the next Vue tick to center its measured box. Does not clear a filter; clearFilter first if a nonmatching node is filtered out.</p>
+<h4 id="resetview">resetView()</h4>
+<p>No parameters. Returns void. Resets scroll/translation and sets scale to 1 clamped to configured limits. Does not change data, collapsed branches, filtering or selection; it is not an alias for init.</p>
+<h4 id="getpathnode">getPath(node)</h4>
+<p>Required NodeRef. Returns OrgNode[] containing copied records from root through the selected member, inclusive. Hidden ancestors are included; use this for reporting paths or breadcrumbs.</p>
+<h4 id="getviewport">getViewport()</h4>
+<p>No parameters. Returns a fresh Viewport object <code>{ x: number, y: number, scale: number }</code>. It is a snapshot, not mutable reactive component state; use pan/zoom events or the toolbar slot's viewport for live UI.</p>
+<h3 id="multi-parent-graphs-and-v9-controls">Multi-parent graphs and v9 controls</h3>
+<pre><code class="language-vue">&lt;script setup lang="ts"&gt;
+import OrgChart, { type GraphData } from '@dabeng/vue-orgchart'
+import '@dabeng/vue-orgchart/style.css'
+const data: GraphData = {
+  nodes: [{ id: 'eng', name: 'Engineering' }, { id: 'project', name: 'Project' }, { id: 'lin', name: 'Lin' }],
+  edges: [{ from: 'eng', to: 'lin' }, { from: 'project', to: 'lin', kind: 'delivery' }]
+}
+&lt;/script&gt;
+&lt;template&gt;
+  &lt;OrgChart :data="data" :edge-types="{ delivery: { label: 'Project delivery', lineStyle: 'dashed' } }" keyboard-navigation data-oc-theme="blue" /&gt;
+&lt;/template&gt;
+</code></pre>
+<p><code>dataFormat</code> defaults to <code>'auto'</code>: <code>{ nodes, edges }</code> without a tree ID or <code>children</code> is a graph. Force <code>'tree'</code> for ambiguous application metadata or <code>'graph'</code> for strict validation. IDs must be unique; unknown endpoints, duplicate edges and cycles are rejected. <code>edgeTypes</code> supplies legend labels and <code>solid</code>/<code>dashed</code> strokes. Collapsing a manager removes its outgoing routes, not reports reachable from another expanded manager. Graphs are top-down only: no tree edits, drag, sibling sorting, compact or vertical layout. Replace graph structure via props or <code>init({ data })</code>; <code>getHierarchy()</code> and <code>getFlatDatasource()</code> return a diagnostic string.</p>
+<p><code>keyboardNavigation</code> opts into one card tab stop: Up goes to a visible manager, Down to a visible report, Left/Right to visible peers, Enter/Space toggles reports, Tab leaves. Otherwise the existing Vue selection and focus controls remain. Set <code>data-oc-theme="red"</code> or <code>"blue"</code> on the component or its container to switch the default green paper, cards, connectors and controls without rebuilding the chart.</p>
+<h4 id="getgraph">getGraph()</h4>
+<p>Returns an independent <code>{ nodes, edges }</code> snapshot including hidden records, original ID types, order and custom fields. Graph only.</p>
+<h4 id="getedgesfilter--">getEdges(filter = {})</h4>
+<p>Returns copied graph edges in source order. Combine <code>from</code>, <code>to</code> and <code>kind</code> to query a relationship.</p>
+<h4 id="getparentsnode">getParents(node)</h4>
+<p>Returns all immediate parent elements. In graph mode <code>getParent(node)</code> returns <code>null</code> unless there is exactly one parent.</p>
+<h4 id="updatenodeid-patch">updateNode(id, patch)</h4>
+<p>Updates content and custom fields in place on trees or graphs; returns the existing card or <code>null</code> if absent. IDs, relationship, layout and other structural fields cannot be patched. The Vue slots and snapshots update without replacing the card, rerunning <code>createNode</code>, or reopening its branch.</p>
+<p>After Vue renders a nonempty patch, the card dispatches a bubbling <code>update.orgchart</code> DOM event. <code>event.detail.node</code> is the same card and <code>event.detail.data</code> is the updated record.</p>
+<h3 id="slots">Slots</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Slot</th>
+<th>Scope</th>
+<th>Contract</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>node</code></td>
+<td><code>{ nodeData, node, selected, expanded, loading }</code></td>
+<td>nodeData/node are OrgNode aliases; flags are booleans. Replaces node content, not its surrounding controls.</td>
+</tr>
+<tr>
+<td><code>default</code></td>
+<td>Same as node</td>
+<td>Alternative unnamed node slot; named node takes precedence when both exist.</td>
+</tr>
+<tr>
+<td><code>toolbar</code></td>
+<td><code>{ chart, viewport }</code></td>
+<td>chart is OrgChartInstance, not the template ref or DOM chart; viewport is reactive Viewport state.</td>
+</tr>
+<tr>
+<td><code>empty</code></td>
+<td>No scope</td>
+<td>Empty-chart content rendered when no records are loaded.</td>
+</tr>
+</tbody>
+</table></div>
+<pre><code class="language-vue">&lt;OrgChart :data="data"&gt;
+  &lt;template #node="{ nodeData, selected, loading }"&gt;
+    &lt;strong :class="{ selected }"&gt;{{ nodeData.name }}&lt;/strong&gt;
+    &lt;button :disabled="loading" @click.stop="loadTeam(nodeData)"&gt;Load team&lt;/button&gt;
+  &lt;/template&gt;
+  &lt;template #toolbar="{ chart: api, viewport }"&gt;
+    &lt;button @click="api.resetView()"&gt;Reset&lt;/button&gt;
+    &lt;output&gt;{{ Math.round(viewport.scale * 100) }}%&lt;/output&gt;
+  &lt;/template&gt;
+  &lt;template #empty&gt;&lt;p&gt;No organization data&lt;/p&gt;&lt;/template&gt;
+&lt;/OrgChart&gt;
+</code></pre>
+<p>The loadTeam handler is application code calling loadChildren as shown above. Stop propagation on interactive slot controls if they should not select a node. Do not mutate structural slot data: use editing methods or replace the bound datasource. Custom slot content is measured by ResizeObserver.</p>
+<h3 id="events">Events</h3>
+<p>Subscribe with Vue listeners such as @select, @node-drop and @export-error. Payloads are direct arguments, not CustomEvent.detail. Component events do not bubble through arbitrary ancestor components. The chart does not support canceling an edit with event.preventDefault; validate drops with dropCriteria and validate application commands before calling them.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Vue event</th>
+<th>Payload</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>node-click</code>, <code>select</code></td>
+<td>Copied node record</td>
+<td>Node activation/selection.</td>
+</tr>
+<tr>
+<td><code>deselect</code></td>
+<td>None</td>
+<td>A canvas background click or Escape clears the selection.</td>
+</tr>
+<tr>
+<td><code>change</code>, <code>update:data</code>, <code>update:datasource</code></td>
+<td>Full copied hierarchy or null</td>
+<td>Structural edits; last-root removal emits null.</td>
+</tr>
+<tr>
+<td><code>init</code></td>
+<td>Chart HTMLElement</td>
+<td>Mount or the next DOM update after init.</td>
+</tr>
+<tr>
+<td><code>show</code>, <code>hide</code></td>
+<td><code>{ node, relation }</code></td>
+<td>Parent/children/siblings visibility action.</td>
+</tr>
+<tr>
+<td><code>node-drop</code></td>
+<td><code>{ draggedNode, dropZone }</code></td>
+<td>Successful move/drop.</td>
+</tr>
+<tr>
+<td><code>load</code></td>
+<td><code>{ node, data }</code></td>
+<td>Successful asynchronous child insertion.</td>
+</tr>
+<tr>
+<td><code>load-error</code></td>
+<td><code>{ node, error }</code></td>
+<td>Non-aborted child request failure; the method Promise also rejects.</td>
+</tr>
+<tr>
+<td><code>zoom</code>, <code>pan</code></td>
+<td><code>{ x, y, scale }</code></td>
+<td>Viewport change.</td>
+</tr>
+<tr>
+<td><code>export</code></td>
+<td><code>{ canvas, filename, extension }</code></td>
+<td>Successful capture/download.</td>
+</tr>
+<tr>
+<td><code>export-error</code></td>
+<td><code>{ error }</code></td>
+<td>Export failure; rejected Promise still needs handling.</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>v-model:data</code> subscribes to update:data. <code>v-model:datasource</code> uses the alias event. Edits emit copied full snapshots; a parent's echo of the same published snapshot preserves expansion and selection. Replacing the source with a different value reconstructs the model and resets loaded/navigation state. Selection, viewport changes and filtering do not emit structural update snapshots. Use one source binding rather than binding both aliases.</p>
+<pre><code class="language-vue">&lt;OrgChart v-model:data="data" @select="selected = $event"
+  @node-drop="onDrop" @export-error="({ error }) =&gt; console.error(error)" /&gt;
+</code></pre>
+<p>Use the Vue interface above for new integrations. Low-level DOM notifications, where present, are implementation-specific and are not interchangeable with another library's event contract. The <a href="https://github.com/dabeng/vue-orgchart/blob/master/docs/migration.md">migration guide</a> contains compatibility context separately from this component reference.</p>
+<h3 id="tips">Tips</h3>
+<h4 id="styling">Styling</h4>
+<p>Import the package stylesheet once and give the component a height. Override CSS variables on the component root; use :deep when reaching internal classes from a scoped Vue stylesheet.</p>
+<pre><code class="language-vue">&lt;template&gt;&lt;OrgChart class="team-chart" :data="data" /&gt;&lt;/template&gt;
+&lt;style scoped&gt;
+.team-chart { height: 600px; --oc-node-width: 190px; --oc-line-color: #527d72; }
+.team-chart :deep(.sales-team .title) { background: #8d3452; }
+&lt;/style&gt;
+</code></pre>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--oc-node-width</code></td>
+<td>130px</td>
+<td>Default node width.</td>
+</tr>
+<tr>
+<td><code>--oc-row-height</code></td>
+<td>20px</td>
+<td>Minimum title/content row height.</td>
+</tr>
+<tr>
+<td><code>--oc-line-color</code></td>
+<td>rgba(58,105,94,.8)</td>
+<td>Connector stroke.</td>
+</tr>
+<tr>
+<td><code>--oc-hover-color</code></td>
+<td>#d7eae1</td>
+<td>Hover/focus node background.</td>
+</tr>
+<tr>
+<td><code>--oc-control-color</code></td>
+<td>#709e88</td>
+<td>Relation control foreground.</td>
+</tr>
+<tr>
+<td><code>--oc-control-hover-color</code></td>
+<td>#1d5143</td>
+<td>Relation control hover foreground.</td>
+</tr>
+<tr>
+<td><code>--oc-duration</code></td>
+<td>300ms</td>
+<td>Node/link transition duration.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Reduced-motion preferences disable transitions without blocking state changes. Node hooks include .node, .title, .content, .focused, .matched, .oc-drop-target and data-parent/data-level/data-layout. Do not rely on private component nesting for structural editing. Pointer pan starts on background; touch-hold dragging starts after 350ms. Keyboard and hidden-node inert behavior remain available with custom content.</p>
+<h4 id="data-helpers-and-types">Data helpers and types</h4>
+<p>Import helpers directly from the package, not through the component ref. Inputs are copied; fields must be structured-clone-compatible JSON-like records. Functions belong in props/options, not datasource records.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Export</th>
+<th>Signature / result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>flatToTree</code></td>
+<td><code>(rows: OrgNode[], nodeId = 'id') =&gt; OrgNode</code> or null; validates a single-root parent_id table.</td>
+</tr>
+<tr>
+<td><code>ulToTree</code></td>
+<td><code>(element: HTMLUListElement, nodeId = 'id') =&gt; OrgNode</code> or null; converts a nested list.</td>
+</tr>
+<tr>
+<td><code>flatToFamily</code></td>
+<td><code>(rows: OrgNode[], nodeId = 'id') =&gt; OrgNode[][]</code>; converts family_id/parent_id records into household arrays.</td>
+</tr>
+<tr>
+<td><code>OrgChart</code></td>
+<td>Named component export; also the default export, with optional app.use registration.</td>
+</tr>
+</tbody>
+</table></div>
+<pre><code class="language-ts">import { flatToFamily, type Datasource } from '@dabeng/vue-orgchart'
+import { shallowRef } from 'vue'
+const familyData = shallowRef&lt;Datasource&gt;(flatToFamily([
+  { id: 'mother', family_id: 'parents', parent_id: null, name: 'Mother' },
+  { id: 'father', family_id: 'parents', parent_id: null, name: 'Father' },
+  { id: 'child', family_id: 'children', parent_id: 'mother', name: 'Child' },
+]))
+</code></pre>
+<p>Public types include OrgChartInstance, ChartOptions, OrgNode, Datasource, NodeRef, NodeId, Direction, Relation, NodeState, Viewport, Icons and ChartEvent. Datasource is OrgNode | OrgNode[] | OrgNode[][] | HTMLUListElement | null; Direction is t2b | b2t | l2r | r2l; Relation is parent | children | siblings. Import these with type imports for application handlers. Vue remains a peer dependency; there is no native OrgChart runtime dependency.</p>
+<h4 id="how-can-i-recover-the-viewport">How can I recover the viewport?</h4>
+<p>To recover a chart after panning or zooming, call <code>chart.value?.resetView()</code>. Use <code>centerOnNode(id)</code> to center a particular node instead.</p>
+<h2 id="browser-compatibility">Browser Compatibility</h2>
+<p>Use a current version of Chrome, Edge, Firefox or Safari with <code>ResizeObserver</code> and Pointer Events. Internet Explorer is not supported. The automated browser suite covers desktop Chromium and mobile Chromium emulation.</p>
+</article></main>
+  </div>
+</body>
+</html>

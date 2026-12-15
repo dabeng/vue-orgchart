@@ -1,0 +1,792 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vue OrgChart API · 文档</title>
+  <link rel="icon" href="../logo.png">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip" href="#content">跳到正文</a>
+  <header class="site-header"><div class="topbar">
+    <a class="brand" href="../zh-cn/index.html"><img src="../logo.png" alt="">Vue OrgChart <span>文档</span></a>
+    <nav class="site-links" aria-label="OrgChart">
+      <a href="../../">演示</a><a href="https://github.com/dabeng/vue-orgchart">GitHub</a>
+    </nav>
+    <nav class="languages" aria-label="Language"><a href="../index.html" lang="en" hreflang="en">English</a><a href="../zh-cn/index.html" lang="zh-CN" hreflang="zh-CN" aria-current="page">简体中文</a><a href="../zh-tw/index.html" lang="zh-TW" hreflang="zh-TW">繁體中文</a></nav>
+  </div></header>
+  <div class="layout">
+    <nav class="sidebar section-tree" aria-label="本页目录"><ul><li><details class="disclosure"><summary>9.0：多上级关系图</summary><ul><li><a href="#90%E5%A4%9A%E4%B8%8A%E7%BA%A7%E5%85%B3%E7%B3%BB%E5%9B%BE" aria-label="跳到本节: 9.0：多上级关系图">跳到本节</a></li><li><a href="#getgraph">getGraph()</a></li><li><a href="#getedgesfilter--">getEdges(filter = {})</a></li><li><a href="#getparentsnode">getParents(node)</a></li><li><a href="#updatenodeid-patch">updateNode(id, patch)</a></li></ul></details></li><li><a href="#%E5%86%99%E5%9C%A8%E5%89%8D%E9%9D%A2%E7%9A%84%E8%AF%9D">写在前面的话</a></li><li><a href="#%E5%8A%9F%E8%83%BD%E7%89%B9%E6%80%A7">功能特性</a></li><li><a href="#%E5%AE%89%E8%A3%85">安装</a></li><li><a href="#%E5%BC%80%E5%8F%91">开发</a></li><li><details class="disclosure"><summary>在线示例</summary><ul><li><a href="#%E5%9C%A8%E7%BA%BF%E7%A4%BA%E4%BE%8B" aria-label="跳到本节: 在线示例">跳到本节</a></li><li><a href="#%E5%9C%A8%E6%9C%AC%E5%9C%B0%E8%BF%90%E8%A1%8C%E7%A4%BA%E4%BE%8B">在本地运行示例</a></li><li><a href="#%E5%B1%95%E5%BC%80%E4%B8%8E%E6%8A%98%E5%8F%A0%E5%9B%9E%E5%BD%92%E6%B5%8B%E8%AF%95">展开与折叠回归测试</a></li><li><a href="#%E5%AE%B6%E8%B0%B1%E5%9B%9E%E5%BD%92%E6%B5%8B%E8%AF%95">家谱回归测试</a></li></ul></details></li><li><details class="disclosure"><summary>使用</summary><ul><li><a href="#%E4%BD%BF%E7%94%A8" aria-label="跳到本节: 使用">跳到本节</a></li><li><a href="#%E5%AE%9E%E4%BE%8B%E5%8C%96%E7%BB%84%E7%BB%87%E7%BB%93%E6%9E%84%E5%9B%BE">实例化组织结构图</a></li><li><a href="#vue-%E7%BB%84%E4%BB%B6%E7%BB%91%E5%AE%9A">Vue 组件绑定</a></li><li><a href="#%E6%95%B0%E6%8D%AE%E6%BA%90%E7%A4%BA%E4%BE%8B">数据源示例</a></li><li><details class="disclosure"><summary>数据属性</summary><ul><li><a href="#%E6%95%B0%E6%8D%AE%E5%B1%9E%E6%80%A7" aria-label="跳到本节: 数据属性">跳到本节</a></li><li><a href="#%E5%B8%A6-parent_id-%E7%9A%84%E6%89%81%E5%B9%B3%E6%95%B0%E7%BB%84">带 parent_id 的扁平数组</a></li></ul></details></li><li><a href="#%E9%80%89%E9%A1%B9">选项</a></li><li><details class="disclosure"><summary>方法</summary><ul><li><a href="#%E6%96%B9%E6%B3%95" aria-label="跳到本节: 方法">跳到本节</a></li><li><a href="#%E6%95%B0%E6%8D%AE%E4%B8%8E%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F%E5%A5%91%E7%BA%A6">数据与生命周期契约</a></li><li><a href="#api-%E5%8F%82%E8%80%83">API 参考</a></li><li><a href="#chart--chartcontainer">chart / chartContainer</a></li><li><a href="#initoptions--">init(options = {})</a></li><li><a href="#setoptionsoptions--setoptionsname-value">setOptions(options) / setOptions(name, value)</a></li><li><a href="#destroy">destroy()</a></li><li><a href="#addancestorsdata-parentid">addAncestors(data, parentId)</a></li><li><a href="#adddescendantsdata-parent">addDescendants(data, parent)</a></li><li><a href="#addparentcurrentroot-data">addParent(currentRoot, data)</a></li><li><a href="#addsiblingsnode-data-position">addSiblings(node, data, position?)</a></li><li><a href="#addchildrennode-data">addChildren(node, data)</a></li><li><a href="#removenodesnode">removeNodes(node)</a></li><li><a href="#movenodenode-target">moveNode(node, target)</a></li><li><a href="#loadchildrennode-loader">loadChildren(node, loader)</a></li><li><a href="#gethierarchyincludenodedata--false">getHierarchy(includeNodeData = false)</a></li><li><a href="#getflatdatasource">getFlatDatasource()</a></li><li><a href="#getnodenode">getNode(node)</a></li><li><a href="#getnodestatenode-relation">getNodeState(node, relation?)</a></li><li><a href="#getparentnode">getParent(node)</a></li><li><a href="#getchildrennode">getChildren(node)</a></li><li><a href="#getsiblingsnode">getSiblings(node)</a></li><li><a href="#getrelatednodesnode-relation">getRelatedNodes(node, relation)</a></li><li><a href="#getpathnode">getPath(node)</a></li><li><a href="#hideparentnode">hideParent(node)</a></li><li><a href="#showparentnode">showParent(node)</a></li><li><a href="#hidechildrennode">hideChildren(node)</a></li><li><a href="#showchildrennode">showChildren(node)</a></li><li><a href="#hidesiblingsnode-direction">hideSiblings(node, direction?)</a></li><li><a href="#showsiblingsnode-direction">showSiblings(node, direction?)</a></li><li><a href="#expandalldepth--999">expandAll(depth = 999)</a></li><li><a href="#collapseall">collapseAll()</a></li><li><a href="#filternodeskeyword">filterNodes(keyword)</a></li><li><a href="#clearfilter">clearFilter()</a></li><li><a href="#setchartscalemultiplier-anchor">setChartScale(multiplier, anchor?)</a></li><li><a href="#getviewport">getViewport()</a></li><li><a href="#centeronnodenode">centerOnNode(node)</a></li><li><a href="#resetview">resetView()</a></li><li><a href="#attachminimap">attachMinimap()</a></li><li><a href="#detachminimap">detachMinimap()</a></li><li><a href="#updateminimapforcerefresh--false">updateMinimap(forceRefresh = false)</a></li><li><a href="#exportfilename-extension">export(filename?, extension?)</a></li><li><a href="#exportpngcanvas-filename--orgchart">exportPNG(canvas, filename = 'OrgChart')</a></li><li><a href="#exportpdfcanvas-filename--orgchart-exportscale--1">exportPDF(canvas, filename = 'OrgChart', exportScale = 1)</a></li></ul></details></li><li><a href="#%E6%8F%92%E6%A7%BD">插槽</a></li><li><a href="#%E4%BA%8B%E4%BB%B6">事件</a></li><li><details class="disclosure"><summary>使用技巧</summary><ul><li><a href="#%E4%BD%BF%E7%94%A8%E6%8A%80%E5%B7%A7" aria-label="跳到本节: 使用技巧">跳到本节</a></li><li><a href="#%E6%A0%B7%E5%BC%8F%E6%95%B0%E6%8D%AE%E5%8A%A9%E6%89%8B%E5%92%8C%E7%B1%BB%E5%9E%8B">样式、数据助手和类型</a></li><li><a href="#%E5%A6%82%E4%BD%95%E6%81%A2%E5%A4%8D%E8%A7%86%E5%8F%A3">如何恢复视口？</a></li></ul></details></li></ul></details></li><li><a href="#%E6%B5%8F%E8%A7%88%E5%99%A8%E5%85%BC%E5%AE%B9%E6%80%A7%E6%A3%80%E6%9F%A5">浏览器兼容性检查</a></li></ul></nav>
+    <details class="mobile-toc disclosure">
+      <summary>浏览章节</summary>
+      <nav class="section-tree" aria-label="本页目录"><ul><li><details class="disclosure"><summary>9.0：多上级关系图</summary><ul><li><a href="#90%E5%A4%9A%E4%B8%8A%E7%BA%A7%E5%85%B3%E7%B3%BB%E5%9B%BE" aria-label="跳到本节: 9.0：多上级关系图">跳到本节</a></li><li><a href="#getgraph">getGraph()</a></li><li><a href="#getedgesfilter--">getEdges(filter = {})</a></li><li><a href="#getparentsnode">getParents(node)</a></li><li><a href="#updatenodeid-patch">updateNode(id, patch)</a></li></ul></details></li><li><a href="#%E5%86%99%E5%9C%A8%E5%89%8D%E9%9D%A2%E7%9A%84%E8%AF%9D">写在前面的话</a></li><li><a href="#%E5%8A%9F%E8%83%BD%E7%89%B9%E6%80%A7">功能特性</a></li><li><a href="#%E5%AE%89%E8%A3%85">安装</a></li><li><a href="#%E5%BC%80%E5%8F%91">开发</a></li><li><details class="disclosure"><summary>在线示例</summary><ul><li><a href="#%E5%9C%A8%E7%BA%BF%E7%A4%BA%E4%BE%8B" aria-label="跳到本节: 在线示例">跳到本节</a></li><li><a href="#%E5%9C%A8%E6%9C%AC%E5%9C%B0%E8%BF%90%E8%A1%8C%E7%A4%BA%E4%BE%8B">在本地运行示例</a></li><li><a href="#%E5%B1%95%E5%BC%80%E4%B8%8E%E6%8A%98%E5%8F%A0%E5%9B%9E%E5%BD%92%E6%B5%8B%E8%AF%95">展开与折叠回归测试</a></li><li><a href="#%E5%AE%B6%E8%B0%B1%E5%9B%9E%E5%BD%92%E6%B5%8B%E8%AF%95">家谱回归测试</a></li></ul></details></li><li><details class="disclosure"><summary>使用</summary><ul><li><a href="#%E4%BD%BF%E7%94%A8" aria-label="跳到本节: 使用">跳到本节</a></li><li><a href="#%E5%AE%9E%E4%BE%8B%E5%8C%96%E7%BB%84%E7%BB%87%E7%BB%93%E6%9E%84%E5%9B%BE">实例化组织结构图</a></li><li><a href="#vue-%E7%BB%84%E4%BB%B6%E7%BB%91%E5%AE%9A">Vue 组件绑定</a></li><li><a href="#%E6%95%B0%E6%8D%AE%E6%BA%90%E7%A4%BA%E4%BE%8B">数据源示例</a></li><li><details class="disclosure"><summary>数据属性</summary><ul><li><a href="#%E6%95%B0%E6%8D%AE%E5%B1%9E%E6%80%A7" aria-label="跳到本节: 数据属性">跳到本节</a></li><li><a href="#%E5%B8%A6-parent_id-%E7%9A%84%E6%89%81%E5%B9%B3%E6%95%B0%E7%BB%84">带 parent_id 的扁平数组</a></li></ul></details></li><li><a href="#%E9%80%89%E9%A1%B9">选项</a></li><li><details class="disclosure"><summary>方法</summary><ul><li><a href="#%E6%96%B9%E6%B3%95" aria-label="跳到本节: 方法">跳到本节</a></li><li><a href="#%E6%95%B0%E6%8D%AE%E4%B8%8E%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F%E5%A5%91%E7%BA%A6">数据与生命周期契约</a></li><li><a href="#api-%E5%8F%82%E8%80%83">API 参考</a></li><li><a href="#chart--chartcontainer">chart / chartContainer</a></li><li><a href="#initoptions--">init(options = {})</a></li><li><a href="#setoptionsoptions--setoptionsname-value">setOptions(options) / setOptions(name, value)</a></li><li><a href="#destroy">destroy()</a></li><li><a href="#addancestorsdata-parentid">addAncestors(data, parentId)</a></li><li><a href="#adddescendantsdata-parent">addDescendants(data, parent)</a></li><li><a href="#addparentcurrentroot-data">addParent(currentRoot, data)</a></li><li><a href="#addsiblingsnode-data-position">addSiblings(node, data, position?)</a></li><li><a href="#addchildrennode-data">addChildren(node, data)</a></li><li><a href="#removenodesnode">removeNodes(node)</a></li><li><a href="#movenodenode-target">moveNode(node, target)</a></li><li><a href="#loadchildrennode-loader">loadChildren(node, loader)</a></li><li><a href="#gethierarchyincludenodedata--false">getHierarchy(includeNodeData = false)</a></li><li><a href="#getflatdatasource">getFlatDatasource()</a></li><li><a href="#getnodenode">getNode(node)</a></li><li><a href="#getnodestatenode-relation">getNodeState(node, relation?)</a></li><li><a href="#getparentnode">getParent(node)</a></li><li><a href="#getchildrennode">getChildren(node)</a></li><li><a href="#getsiblingsnode">getSiblings(node)</a></li><li><a href="#getrelatednodesnode-relation">getRelatedNodes(node, relation)</a></li><li><a href="#getpathnode">getPath(node)</a></li><li><a href="#hideparentnode">hideParent(node)</a></li><li><a href="#showparentnode">showParent(node)</a></li><li><a href="#hidechildrennode">hideChildren(node)</a></li><li><a href="#showchildrennode">showChildren(node)</a></li><li><a href="#hidesiblingsnode-direction">hideSiblings(node, direction?)</a></li><li><a href="#showsiblingsnode-direction">showSiblings(node, direction?)</a></li><li><a href="#expandalldepth--999">expandAll(depth = 999)</a></li><li><a href="#collapseall">collapseAll()</a></li><li><a href="#filternodeskeyword">filterNodes(keyword)</a></li><li><a href="#clearfilter">clearFilter()</a></li><li><a href="#setchartscalemultiplier-anchor">setChartScale(multiplier, anchor?)</a></li><li><a href="#getviewport">getViewport()</a></li><li><a href="#centeronnodenode">centerOnNode(node)</a></li><li><a href="#resetview">resetView()</a></li><li><a href="#attachminimap">attachMinimap()</a></li><li><a href="#detachminimap">detachMinimap()</a></li><li><a href="#updateminimapforcerefresh--false">updateMinimap(forceRefresh = false)</a></li><li><a href="#exportfilename-extension">export(filename?, extension?)</a></li><li><a href="#exportpngcanvas-filename--orgchart">exportPNG(canvas, filename = 'OrgChart')</a></li><li><a href="#exportpdfcanvas-filename--orgchart-exportscale--1">exportPDF(canvas, filename = 'OrgChart', exportScale = 1)</a></li></ul></details></li><li><a href="#%E6%8F%92%E6%A7%BD">插槽</a></li><li><a href="#%E4%BA%8B%E4%BB%B6">事件</a></li><li><details class="disclosure"><summary>使用技巧</summary><ul><li><a href="#%E4%BD%BF%E7%94%A8%E6%8A%80%E5%B7%A7" aria-label="跳到本节: 使用技巧">跳到本节</a></li><li><a href="#%E6%A0%B7%E5%BC%8F%E6%95%B0%E6%8D%AE%E5%8A%A9%E6%89%8B%E5%92%8C%E7%B1%BB%E5%9E%8B">样式、数据助手和类型</a></li><li><a href="#%E5%A6%82%E4%BD%95%E6%81%A2%E5%A4%8D%E8%A7%86%E5%8F%A3">如何恢复视口？</a></li></ul></details></li></ul></details></li><li><a href="#%E6%B5%8F%E8%A7%88%E5%99%A8%E5%85%BC%E5%AE%B9%E6%80%A7%E6%A3%80%E6%9F%A5">浏览器兼容性检查</a></li></ul></nav>
+    </details>
+    <main id="content" tabindex="-1"><article><p><img src="../cover.png" alt="Vue OrgChart" class="cover"></p>
+<h1>Vue OrgChart <a href="https://github.com/dabeng/vue-orgchart/blob/master/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="License: MIT"></a> <a href="https://www.npmjs.com/package/@dabeng/vue-orgchart"><img src="https://img.shields.io/npm/v/@dabeng/vue-orgchart" alt="npm version"></a></h1>
+<p><a href="../zh-tw/index.html">繁體中文</a> | <a href="../index.html">English</a></p>
+<p>适用于 Vue 3 的组织结构图与家谱组件，基于 <a href="https://github.com/dabeng/OrgChart">OrgChart</a> 的图表行为，不依赖 jQuery 或 Vue 2。</p>
+<h3 id="90多上级关系图">9.0：多上级关系图</h3>
+<p>同一个节点可以向多个上级汇报，不必复制卡片。<code>dataFormat</code> 默认为 <code>auto</code>：包含 <code>nodes</code> 和 <code>edges</code>、但没有树节点 ID 或 <code>children</code> 的对象会被识别为图。可指定 <code>tree</code> 或 <code>graph</code> 消除歧义。节点 ID 必须唯一，边的两端必须存在；重复边和环路会报错。</p>
+<pre><code class="language-vue">&lt;template&gt;
+  &lt;OrgChart :data="{ nodes: [{ id: 1, name: '工程部' }, { id: 2, name: '项目组' }, { id: 3, name: '林' }], edges: [{ from: 1, to: 3 }, { from: 2, to: 3, kind: 'project' }] }"
+    :edge-types="{ project: { label: '项目管理', lineStyle: 'dashed' } }" keyboard-navigation data-oc-theme="blue" /&gt;
+&lt;/template&gt;
+</code></pre>
+<p><code>edgeTypes</code> 配置图例和实线／虚线。折叠一个上级不会隐藏仍可从其他上级到达的节点。图仅支持自上而下布局，不支持树结构编辑、拖动、紧凑或垂直布局；请替换数据或调用 <code>init({ data })</code>。<code>getHierarchy()</code> 与 <code>getFlatDatasource()</code> 在图模式中返回提示字符串。默认插槽和 <code>node</code> 插槽无需改动。</p>
+<p>启用 <code>keyboardNavigation</code> 后，Tab 进入或离开卡片区域，上／下移动到可见上级／下属，左／右移动到相邻同级，Enter 或空格展开／收起。未启用时保留原来的选择行为。通过 <code>data-oc-theme</code> 切换绿色（默认）、红色 <code>red</code> 或蓝色 <code>blue</code>，不会重置图表。示例目录现有 58 项。</p>
+<h4 id="getgraph">getGraph()</h4>
+<p>返回包含所有节点和边的独立副本，包括已隐藏的数据。仅用于图。</p>
+<h4 id="getedgesfilter--">getEdges(filter = {})</h4>
+<p>按 <code>from</code>、<code>to</code>、<code>kind</code> 组合筛选边，以输入顺序返回副本。</p>
+<h4 id="getparentsnode">getParents(node)</h4>
+<p>返回所有直接上级的元素。多上级节点的 <code>getParent()</code> 返回 <code>null</code>。</p>
+<h4 id="updatenodeid-patch">updateNode(id, patch)</h4>
+<p>原位更新显示字段或自定义字段，返回原卡片；找不到则返回 <code>null</code>。不能修改 ID、层级、布局等结构字段，不会重置折叠状态。</p>
+<p>Vue 渲染非空更新后，卡片会派发可冒泡的 DOM 事件 <code>update.orgchart</code>。<code>event.detail.node</code> 是原卡片，<code>event.detail.data</code> 是更新后的记录。</p>
+<p><strong>其他版本:</strong> <a href="https://github.com/dabeng/OrgChart">原生 TypeScript</a> · <a href="https://github.com/dabeng/orgchartjs">原生 JavaScript</a> · <a href="https://github.com/dabeng/webcomponents-orgchart">Web Components</a> · <a href="https://github.com/dabeng/angular-orgchart">Angular</a> · <a href="https://github.com/dabeng/react-orgchart">React</a></p>
+<h2 id="写在前面的话">写在前面的话</h2>
+<p><a href="https://github.com/wesnolte/jOrgChart">jOrgChart</a> 用嵌套表格绘制层级，<a href="https://github.com/dabeng/OrgChart">OrgChart</a> 延续这一思路，改用嵌套列表和原生 DOM。Vue 版以响应式属性、作用域插槽和事件重新实现这些图表行为，不引入原版运行时。原版设计和示例头像来自 OrgChart，详见 <a href="https://github.com/dabeng/vue-orgchart/blob/master/LICENSE">MIT 许可证</a>。</p>
+<h2 id="功能特性">功能特性</h2>
+<ul>
+<li>支持嵌套 JSON、乱序 <code>parent_id</code> 记录、HTML 列表和按家庭分组的家谱。</li>
+<li>支持四种方向、混合或紧凑布局、可变节点尺寸和层级偏移。</li>
+<li>可展开或折叠已加载的父节点、子节点和同级节点；支持平移、缩放、小地图和键盘导航。</li>
+<li>折叠分支后，即使布局变化让按钮移出鼠标指针所在的位置，按钮仍保留键盘焦点；按 Enter 或空格即可再次展开。</li>
+<li>在触屏上，轻点卡片即可显示控制按钮，不需要鼠标悬停。</li>
+<li>支持响应式属性、<code>v-model:data</code>、按需加载、编辑、拖放和层级或扁平快照。</li>
+<li>可通过 Vue 插槽自定义节点，通过 CSS 变量和图标配置调整外观。</li>
+<li>支持 PNG/PDF 导出、触摸操作和减少动画偏好。</li>
+</ul>
+<h2 id="安装">安装</h2>
+<p>需要 <strong>Vue 3.5 或更新的 Vue 3 版本</strong>。作用域包在 npm 可用后，执行以下命令，并按「使用」小节中的示例导入样式。</p>
+<pre><code class="language-sh">npm install @dabeng/vue-orgchart
+</code></pre>
+<p>npm 尚未提供所需版本时，在本仓库执行 <code>npm run build-component</code> 和 <code>npm pack</code>，再在应用里用 <code>npm install</code> 安装生成的 <code>.tgz</code> 文件。</p>
+<h2 id="开发">开发</h2>
+<p>需要 <strong>Node.js 22.12 或更新的 22.x，或 Node.js 24+</strong>。打开 Vite 输出的地址（通常为 <code>http://127.0.0.1:5173</code>）。<code>npm test</code> 运行 Vitest；<code>npm run build</code> 将示例构建到 <code>demo-dist/</code>，<code>npm run build-component</code> 将库、样式和类型声明输出到 <code>dist/</code>。完整命令见<a href="https://github.com/dabeng/vue-orgchart/blob/master/docs/testing.md">测试说明</a>。</p>
+<pre><code class="language-sh">npm ci
+npm run dev
+</code></pre>
+<h2 id="在线示例"><a href="../../">在线示例</a></h2>
+<p>桌面端左侧是示例目录，右侧显示可操作的图表和可复制的 Vue 源码（<strong>Source code</strong>）。移动端点 <strong>Demos</strong> 打开目录。下图用于说明 OrgChart 系列共用的图表布局。</p>
+<ul>
+<li><a href="../../#/10000-nodes">渲染包含 10,000 个节点的组织图</a></li>
+</ul>
+<p>加载时渲染全部 10,000 张卡片，工作台显示当前设备的实测渲染时间。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>9.0 示例</th>
+<th>在线体验</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>汇报关系图</td>
+<td><a href="../../#/multi-parent">共享助理</a>、<a href="../../#/matrix-reporting">矩阵职责</a>、<a href="../../#/layered-layout">分层布局</a></td>
+</tr>
+<tr>
+<td>实际场景</td>
+<td><a href="../../#/global-reporting">跨地区汇报</a>、<a href="../../#/reorg-timeline">交接时间线</a>、<a href="../../#/service-coverage">服务覆盖</a>、<a href="../../#/joint-ventures">合资持股</a></td>
+</tr>
+<tr>
+<td>导航与编辑</td>
+<td><a href="../../#/keyboard-navigation">键盘导航</a>、<a href="../../#/sort-siblings">同级排序</a>、<a href="../../#/insert-siblings">定点插入</a>、<a href="../../#/update-node">原位更新</a>、<a href="../../#/bicycle-parts">自行车物料清单</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><img src="https://dabeng.github.io/OrgChart/img/10000-nodes.png" alt="渲染包含 10,000 个节点的组织图"></p>
+<ul>
+<li>
+<p><a href="../../#/ul-datasource">用 HTML 列表生成组织图</a></p>
+</li>
+<li>
+<p><a href="../../#/local-datasource">用本地 JSON 生成组织图</a></p>
+</li>
+<li>
+<p><a href="../../#/flat-datasource">载入带 <code>parent_id</code> 的扁平记录</a></p>
+</li>
+<li>
+<p><a href="../../#/pan-zoom">平移和缩放组织图</a></p>
+</li>
+<li>
+<p><a href="../../#/bottom2top">从下到上绘制</a></p>
+</li>
+<li>
+<p><a href="../../#/left2right">从左到右绘制</a></p>
+</li>
+<li>
+<p><a href="../../#/right2left">从右到左绘制</a></p>
+</li>
+<li>
+<p><a href="../../#/toggle-sibs-resp">分别展开和折叠左右同级节点</a></p>
+</li>
+<li>
+<p><a href="../../#/ajax-datasource">从远程数据源获取完整层级</a></p>
+</li>
+<li>
+<p><a href="../../#/ondemand-loading-data">按需加载关联节点</a></p>
+</li>
+</ul>
+<p>由应用发起请求；<code>loadChildren()</code> 合并同一节点的并发加载，并向加载函数传入取消信号。</p>
+<p><img src="https://dabeng.github.io/OrgChart/img/ondemand-loading-data.gif" alt="按需加载关联节点"></p>
+<ul>
+<li>
+<p><a href="../../#/option-createNode">用 <code>createNode</code> 自定义节点</a></p>
+</li>
+<li>
+<p><a href="../../#/export-chart">将组织图导出为 PNG</a></p>
+</li>
+<li>
+<p><a href="../../#/export-chart-with-pictures">导出带头像的组织图</a></p>
+</li>
+</ul>
+<p>跨域头像需设置 <code>crossorigin="anonymous"</code>，图片服务器也必须允许 CORS。</p>
+<p><img src="https://dabeng.github.io/OrgChart/img/export-chart-with-pictures.png" alt="导出带头像的组织图"></p>
+<ul>
+<li>
+<p><a href="../../#/export-chart-pdf">将组织图导出为 PDF</a></p>
+</li>
+<li>
+<p><a href="../../#/integrate-map">将组织图与 OpenLayers 地图联动</a></p>
+</li>
+<li>
+<p><a href="../../#/edit-chart">交互式添加和删除节点</a></p>
+</li>
+<li>
+<p><a href="../../#/edit-hybrid-chart">编辑横向与纵向混排的组织图</a></p>
+</li>
+<li>
+<p><a href="../../#/drag-drop">拖放节点以调整汇报关系</a></p>
+</li>
+</ul>
+<p>用 <code>draggable</code> 开启拖放，用 <code>dropCriteria</code> 限制可放置的目标。</p>
+<ul>
+<li>
+<p><a href="../../#/get-hierarchy">用 <code>getHierarchy()</code> 保存当前层级</a></p>
+</li>
+<li>
+<p><a href="../../#/get-flat-datasource">将当前层级保存为扁平记录</a></p>
+</li>
+<li>
+<p><a href="../../#/color-coded">用 CSS 类给节点分类着色</a></p>
+</li>
+<li>
+<p><a href="../../#/vertical-level">从指定层级改为垂直布局</a></p>
+</li>
+<li>
+<p><a href="../../#/default-collapsed">初始折叠指定分支</a></p>
+</li>
+<li>
+<p><a href="../../#/expand-to-given-depth">将后代节点展开到指定深度</a></p>
+</li>
+<li>
+<p><a href="../../#/reload-data">用新数据或选项刷新组织图</a></p>
+</li>
+<li>
+<p><a href="../../#/custom-template">使用自定义节点模板</a></p>
+</li>
+<li>
+<p><a href="../../#/level-offset">将节点放在特定层级</a></p>
+</li>
+</ul>
+<p><img src="https://dabeng.github.io/OrgChart/img/level-offset.png" alt="将节点放在特定层级"></p>
+<ul>
+<li><a href="../../#/nodes-of-different-widths">设置不同的节点宽度</a></li>
+</ul>
+<p><img src="https://dabeng.github.io/OrgChart/img/nodes-of-different-widths.png" alt="设置不同的节点宽度"></p>
+<ul>
+<li>
+<p><a href="../../#/responsive-design">让组织图适应窄屏</a></p>
+</li>
+<li>
+<p><a href="../../#/drag-drop-hybrid-chart">在混合布局中拖放节点</a></p>
+</li>
+<li>
+<p><a href="../../#/data-prop-hybrid">只垂直排列选定的分支</a></p>
+</li>
+</ul>
+<p><img src="https://dabeng.github.io/OrgChart/img/data-prop-hybrid.png" alt="只垂直排列选定的分支"></p>
+<ul>
+<li>
+<p><a href="../../#/custom-icons">替换内置图标</a></p>
+</li>
+<li>
+<p><a href="../../#/data-prop-compact">紧凑排列含有大量子节点的分支</a></p>
+</li>
+</ul>
+<p><img src="https://dabeng.github.io/OrgChart/img/data-prop-compact.png" alt="紧凑排列含有大量子节点的分支"></p>
+<ul>
+<li><a href="../../#/family-tree">绘制包含配偶分组的家谱</a></li>
+</ul>
+<p><img src="https://dabeng.github.io/OrgChart/img/family-tree.png" alt="绘制包含配偶分组的家谱"></p>
+<ul>
+<li><a href="../../#/family-tree-with-flat-datasource">从扁平记录构建同一棵家谱树</a></li>
+</ul>
+<p>先用 <code>flatToFamily()</code> 转换含 <code>family_id</code> 和 <code>parent_id</code> 的记录，再绑定给组件。</p>
+<ul>
+<li><a href="../../#/familytree-custom-properties">在家谱中显示自定义属性标签</a></li>
+</ul>
+<p><img src="https://dabeng.github.io/OrgChart/img/familytree-custom-properties.png" alt="在家谱中显示自定义属性标签"></p>
+<ul>
+<li><a href="../../#/minimap">用小地图浏览组织图</a></li>
+</ul>
+<p><img src="https://dabeng.github.io/OrgChart/img/minimap.png" alt="用小地图浏览组织图"></p>
+<ul>
+<li>
+<p><a href="../../#/center-on-selected-node">将选中的节点居中显示</a></p>
+</li>
+<li>
+<p><a href="../../#/filter-node">按名称筛选节点</a></p>
+</li>
+<li>
+<p><a href="../../#/report-path">突出显示汇报路径</a></p>
+</li>
+<li>
+<p><a href="../../#/get-related-nodes">突出显示父、子或同级节点</a></p>
+</li>
+<li>
+<p><a href="../../#/options-hybrid-navigation">搭配混合布局、展开深度、同级切换与导航</a></p>
+</li>
+<li>
+<p><a href="../../#/options-compact-drag">搭配紧凑布局、拖放规则、平移和缩放</a></p>
+</li>
+<li>
+<p><a href="../../#/options-horizontal-template">搭配横向布局、自定义字段、模板和图标</a></p>
+</li>
+<li>
+<p><a href="../../#/options-export-navigation">搭配自下而上布局、导航与 PDF 导出</a></p>
+</li>
+</ul>
+<h3 id="在本地运行示例">在本地运行示例</h3>
+<p>在仓库根目录执行以下命令。</p>
+<pre><code class="language-sh">npm ci
+npm run dev
+</code></pre>
+<h3 id="展开与折叠回归测试">展开与折叠回归测试</h3>
+<pre><code class="language-sh">npx playwright install chromium
+npm run test:e2e -- test/e2e/demos.spec.ts -g "collapse|expansion"
+</code></pre>
+<h3 id="家谱回归测试">家谱回归测试</h3>
+<pre><code class="language-sh">npm run test:e2e -- test/e2e/family.spec.ts
+</code></pre>
+<h2 id="使用">使用</h2>
+<h3 id="实例化组织结构图">实例化组织结构图</h3>
+<pre><code class="language-vue">&lt;script setup lang="ts"&gt;
+import { shallowRef, useTemplateRef } from 'vue'
+import OrgChart, { type OrgNode, type OrgChartInstance } from '@dabeng/vue-orgchart'
+import '@dabeng/vue-orgchart/style.css'
+
+const chart = useTemplateRef&lt;OrgChartInstance&gt;('chart')
+const data = shallowRef&lt;OrgNode&gt;({
+  id: '1', name: 'Lao Lao', title: '总经理',
+  children: [{ id: '2', name: 'Bo Miao', title: '部门经理' }],
+})
+&lt;/script&gt;
+&lt;template&gt;
+  &lt;OrgChart ref="chart" v-model:data="data" pan zoom minimap draggable /&gt;
+&lt;/template&gt;
+</code></pre>
+<p>保留 <code>:datasource</code>、<code>@node-click</code> 和 <code>app.use(OrgChart)</code>。方法通过组件 <code>ref</code> 调用，节点参数可以是 ID、节点数据或原生 HTMLElement。保存编辑结果使用 <code>getHierarchy(true)</code> 或 <code>getFlatDatasource()</code>，输入对象不会被修改。</p>
+<h3 id="vue-组件绑定">Vue 组件绑定</h3>
+<p>以下说明以当前组件的 <code>ChartOptions</code>、<code>OrgChartInstance</code>、插槽和 Vue emits 为准。配置通过响应式 props 传入；命令通过组件模板 ref 调用。无需构造函数或容器选择器。正常修改配置不需要调用 init。</p>
+<pre><code class="language-vue">&lt;script setup lang="ts"&gt;
+import { reactive, shallowRef, useTemplateRef } from 'vue'
+import OrgChart, { type ChartOptions, type OrgChartInstance, type OrgNode } from '@dabeng/vue-orgchart'
+import '@dabeng/vue-orgchart/style.css'
+const chart = useTemplateRef&lt;OrgChartInstance&gt;('chart')
+const data = shallowRef&lt;OrgNode&gt;({ id: 'company', name: 'Company',
+  children: [{ id: 'engineering', name: 'Engineering' }] })
+const options = reactive&lt;ChartOptions&gt;({ direction: 't2b', visibleLevel: 2, pan: true })
+function addTeam() {
+  chart.value?.addChildren('engineering', [{ id: 'platform', name: 'Platform' }])
+}
+&lt;/script&gt;
+&lt;template&gt;
+  &lt;OrgChart ref="chart" v-model:data="data" v-bind="options" /&gt;
+  &lt;button @click="options.direction = 'l2r'"&gt;Horizontal layout&lt;/button&gt;
+  &lt;button @click="addTeam"&gt;Add team&lt;/button&gt;
+&lt;/template&gt;
+</code></pre>
+<p>ref 在挂载前与卸载后为 null，应在事件处理函数、onMounted 或渲染完成后调用方法。优先使用响应式 props；setOptions 的命令式值会覆盖对应 prop，直到下一次命令式设置替换它，不宜同时用两套来源控制同一个选项。</p>
+<h3 id="数据源示例">数据源示例</h3>
+<ul>
+<li>普通嵌套 JSON：<code>children</code> 为节点数组。</li>
+<li>扁平记录：<code>parent_id</code> 指向父节点；必须只有一个根。支持乱序、数字/字符串 ID 匹配、ID 为零和自定义 <code>nodeId</code>。非法 ID、重复 ID、孤立节点和循环引用会报错。</li>
+<li>嵌套 UL：传入 <code>HTMLUListElement</code>，<code>li.id</code>、<code>data-name</code>、<code>data-title</code> 会转换为节点字段。</li>
+<li>家谱：二维数组表示家庭组，<code>children</code> 也是二维数组。每个成员独立拥有其后代；删除或移动成员不影响配偶。</li>
+<li>扁平家谱：显式调用 <code>flatToFamily(rows, nodeId)</code>，需要 <code>family_id</code>；仅有 <code>parent_id</code> 无法表示配偶关系。</li>
+</ul>
+<h3 id="数据属性">数据属性</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>非空字符串或有限数字</td>
+<td>默认标识字段，可用 <code>nodeId</code> 更换。持久化要求所有节点都有唯一 ID，<code>0</code> 有效。</td>
+</tr>
+<tr>
+<td><code>name</code>、<code>title</code></td>
+<td>字符串</td>
+<td>默认标题和内容，可分别通过 <code>nodeTitle</code>、<code>nodeContent</code> 更换。</td>
+</tr>
+<tr>
+<td><code>children</code></td>
+<td><code>OrgNode[]</code> 或 <code>OrgNode[][]</code></td>
+<td>普通子节点数组，或按家庭分组的二维数组。</td>
+</tr>
+<tr>
+<td><code>parent_id</code></td>
+<td>ID 或 <code>null</code></td>
+<td>扁平记录的父节点 ID；<code>null</code> 或省略表示根。</td>
+</tr>
+<tr>
+<td><code>family_id</code></td>
+<td>ID</td>
+<td>由 <code>flatToFamily()</code> 用来还原家庭分组。</td>
+</tr>
+<tr>
+<td><code>collapsed</code></td>
+<td>布尔值</td>
+<td>初始折叠子节点。旧数据也可用子节点的 <code>slide-up</code> 类折叠父节点。</td>
+</tr>
+<tr>
+<td><code>className</code></td>
+<td>字符串</td>
+<td>附加节点 CSS 类。</td>
+</tr>
+<tr>
+<td><code>hybrid</code>、<code>compact</code></td>
+<td>布尔值</td>
+<td>垂直或紧凑分支；垂直布局优先。</td>
+</tr>
+<tr>
+<td><code>levelOffset</code></td>
+<td>数字</td>
+<td>调整视觉层级，不改变父子关系。</td>
+</tr>
+<tr>
+<td><code>width</code>、<code>height</code></td>
+<td>正数</td>
+<td>节点尺寸（像素）；自定义内容也可自动测量。</td>
+</tr>
+<tr>
+<td>自定义字段</td>
+<td>可结构化复制的值</td>
+<td>保留给插槽、回调和快照使用。不要在数据里放函数。</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="带-parent_id-的扁平数组">带 <code>parent_id</code> 的扁平数组</h4>
+<pre><code class="language-ts">const rows = [
+  { id: 2, parent_id: 0, name: '工程部' },
+  { id: 0, parent_id: null, name: '公司' },
+]
+</code></pre>
+<p>直接绑定 <code>:data="rows"</code>。家谱则先调用 <code>flatToFamily(rows, nodeId)</code>，再绑定返回的分组数组。</p>
+<h3 id="选项">选项</h3>
+<p>模板使用 kebab-case，如 <code>:visible-level="2"</code>；配置对象使用 camelCase。空图不要求任何 prop，非空图提供 data 或 datasource。未设置表示 undefined。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>类型</th>
+<th>默认值</th>
+<th>含义和约束</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>data</code></td>
+<td>Datasource</td>
+<td>null</td>
+<td>嵌套对象、扁平数组、家庭数组、UL 或 null；输入被复制。</td>
+</tr>
+<tr>
+<td><code>datasource</code></td>
+<td>Datasource</td>
+<td>null</td>
+<td>data 的别名；两者同时非空时 data 优先，建议只绑定一个。</td>
+</tr>
+<tr>
+<td><code>nodeId</code></td>
+<td>string</td>
+<td>id</td>
+<td>唯一标识字段；持久化和 ID 编辑要求非空字符串或有限数字。</td>
+</tr>
+<tr>
+<td><code>nodeTitle</code></td>
+<td>string</td>
+<td>name</td>
+<td>默认节点标题字段，按文本转义；也是过滤匹配字段。</td>
+</tr>
+<tr>
+<td><code>nodeContent</code></td>
+<td>string</td>
+<td>title</td>
+<td>内容字段；空字符串表示只显示标题。</td>
+</tr>
+<tr>
+<td><code>direction</code></td>
+<td>Direction</td>
+<td>t2b</td>
+<td>t2b 上到下、b2t 下到上、l2r 左到右、r2l 右到左。</td>
+</tr>
+<tr>
+<td><code>visibleLevel</code></td>
+<td>非负整数或 boolean</td>
+<td>999</td>
+<td>初始展开深度；true = 999，false = 1，0 隐藏全部初始节点。</td>
+</tr>
+<tr>
+<td><code>verticalLevel</code></td>
+<td>整数 &gt;= 2</td>
+<td>未设置</td>
+<td>从指定实际层级开始使用垂直布局；优先于 compact。</td>
+</tr>
+<tr>
+<td><code>compact</code></td>
+<td>boolean 或 <code>(data: OrgNode) =&gt; boolean</code></td>
+<td>未设置</td>
+<td>全局或按节点选择紧凑分支；保留数据 compact，垂直/hybrid 优先。</td>
+</tr>
+<tr>
+<td><code>toggleSiblingsResp</code></td>
+<td>boolean</td>
+<td>false</td>
+<td>控制两个兄弟按钮是否分别切换对应一侧。</td>
+</tr>
+<tr>
+<td><code>pan</code></td>
+<td>boolean</td>
+<td>false</td>
+<td>从图表背景拖动平移，不拦截节点按钮点击。</td>
+</tr>
+<tr>
+<td><code>zoom</code></td>
+<td>boolean</td>
+<td>false</td>
+<td>滚轮及双指锚点缩放。</td>
+</tr>
+<tr>
+<td><code>minimap</code></td>
+<td>boolean</td>
+<td>false</td>
+<td>小地图指针、滚轮和键盘导航；其滚轮缩放独立于 zoom。</td>
+</tr>
+<tr>
+<td><code>zoomoutLimit</code></td>
+<td>number</td>
+<td>0.5</td>
+<td>包含边界的最小比例；必须是有限正数。</td>
+</tr>
+<tr>
+<td><code>zoominLimit</code></td>
+<td>number</td>
+<td>7</td>
+<td>包含边界的最大比例；不得小于最小值，否则抛 RangeError。</td>
+</tr>
+<tr>
+<td><code>draggable</code></td>
+<td>boolean</td>
+<td>false</td>
+<td>HTML 拖放和触摸长按拖放；仍检查根、自身和后代循环。</td>
+</tr>
+<tr>
+<td><code>drag</code></td>
+<td>boolean</td>
+<td>false</td>
+<td>拖放别名；显式 draggable 优先。</td>
+</tr>
+<tr>
+<td><code>dropCriteria</code></td>
+<td><code>(dragged, oldParent, target) =&gt; boolean</code></td>
+<td>未设置</td>
+<td>DOM 节点、旧父节点或 null、目标节点；在结构检查后添加业务限制。</td>
+</tr>
+<tr>
+<td><code>chartClass</code></td>
+<td>string</td>
+<td>空字符串</td>
+<td>内部图表附加 class，适合区分多个组件实例。</td>
+</tr>
+<tr>
+<td><code>nodeTemplate</code></td>
+<td><code>(data) =&gt; VNode / VNode[] / string</code></td>
+<td>未设置</td>
+<td>优先用节点插槽；HTML 字符串必须可信或已净化。</td>
+</tr>
+<tr>
+<td><code>createNode</code></td>
+<td><code>(element: HTMLElement, data: OrgNode) =&gt; void</code></td>
+<td>未设置</td>
+<td>每个节点挂载后的 DOM 扩展钩子，不是 Vue 渲染函数；此时没有预建交互按钮。</td>
+</tr>
+<tr>
+<td><code>initCompleted</code></td>
+<td><code>(chartElement: HTMLElement) =&gt; void</code></td>
+<td>未设置</td>
+<td>挂载/重新初始化后调用，不保证图片已加载或测量已完成。</td>
+</tr>
+<tr>
+<td><code>icons</code></td>
+<td>Partial Icons</td>
+<td>Lucide 回退</td>
+<td>外部 CSS 图标类；自行加载相应样式表。</td>
+</tr>
+<tr>
+<td><code>exportButton</code></td>
+<td>boolean</td>
+<td>false</td>
+<td>组件内置导出按钮。</td>
+</tr>
+<tr>
+<td><code>exportButtonName</code></td>
+<td>string</td>
+<td>Export</td>
+<td>导出按钮文字。</td>
+</tr>
+<tr>
+<td><code>exportFilename</code></td>
+<td>string</td>
+<td>OrgChart</td>
+<td>默认文件名，不含扩展名。</td>
+</tr>
+<tr>
+<td><code>exportFileextension</code></td>
+<td>png / pdf</td>
+<td>png</td>
+<td>默认导出格式。</td>
+</tr>
+<tr>
+<td><code>exportScale</code></td>
+<td>number</td>
+<td>2</td>
+<td>画布分辨率倍数；非有限或非正值使用 1，PDF 逻辑尺寸不放大。</td>
+</tr>
+</tbody>
+</table></div>
+<p>icons 字段为 <code>theme</code>、<code>parentNode</code>、<code>expandToUp</code>、<code>collapseToDown</code>、<code>collapseToLeft</code>、<code>expandToRight</code>、<code>collapsed</code>、<code>expanded</code>。未指定字段回退到 Lucide。theme 是公共 CSS 类；其余是各图标类。关系可见时箭头向内收起，隐藏时向外展开，紧凑子节点使用加减号。</p>
+<p>数据可使用 children、parent_id、family_id、collapsed、className、hybrid、compact、levelOffset、width、height 和自定义可序列化字段。family_id 只供 flatToFamily 转换；parent_id 本身不能表示配偶。levelOffset 仅改变视觉位置，不改变层级。width/height 为正数像素，插槽内容也会被测量。无 ID 的嵌套数据可渲染，但保存快照要求所有节点有 ID。数据中不要放函数。</p>
+<h3 id="方法">方法</h3>
+<h4 id="数据与生命周期契约">数据与生命周期契约</h4>
+<p>下列方法均通过 chart.value 调用，类型为 OrgChartInstance。<code>NodeRef</code> 接受 ID、含配置 ID 字段的数据记录或节点 HTMLElement；推荐 ID。无效节点引用抛 Error。数据查询同步可用；编辑后查询 DOM 需要 await nextTick。未特别说明的方法返回 void。</p>
+<h4 id="api-参考">API 参考</h4>
+<p>下面的方法按生命周期、编辑与加载、查询、展开与过滤、视口与小地图、导出排列。优先传递节点 ID；修改后如需读取新 DOM，先 <code>await nextTick()</code>。</p>
+<h4 id="chart--chartcontainer">chart / chartContainer</h4>
+<p>chart.value 上的只读 DOM getter，不是额外的 Vue ref。chart 为内部图表元素，销毁后是 null；chartContainer 为滚动容器，未附加时可为 null。仅用于测量或集成，不应用 DOM 修改数据结构。</p>
+<h4 id="initoptions--">init(options = {})</h4>
+<p>可选参数 Partial ChartOptions，默认空对象；返回 OrgChartInstance。显式重新初始化，重置展开/选择；未替换 data 时保留编辑，可以恢复已销毁图表。正常响应式配置不需要此方法。</p>
+<h4 id="setoptionsoptions--setoptionsname-value">setOptions(options) / setOptions(name, value)</h4>
+<p>传 Partial ChartOptions，或选项名与值；返回 OrgChartInstance。先验证再应用；普通布局变更保留数据、选择、视口及折叠状态。visibleLevel 变更重置展开；替换 data 或 nodeId 重建模型。命令式值覆盖同名 prop，优先使用 props 管理应用状态。</p>
+<h4 id="destroy">destroy()</h4>
+<p>无参数；返回 OrgChartInstance。可重复调用，移除图表，取消请求、手势、观察器与帧任务。Vue 卸载自动执行；挂载中的模板 ref 仍存在，内部 chart 变成 null。可用 init({ data }) 恢复。</p>
+<h4 id="addancestorsdata-parentid">addAncestors(data, parentId)</h4>
+<p>必填祖先 Datasource 和其中接收旧根的 NodeId；返回 void。向祖先数据中 parentId 对应记录追加现有根组。parentId 必须存在于新祖先层级中。</p>
+<h4 id="adddescendantsdata-parent">addDescendants(data, parent)</h4>
+<p>必填 OrgNode[] 或 OrgNode[][]，再传父 NodeRef；返回 void。data 在前的 addChildren 别名，追加而非替换，展开接收父节点。</p>
+<h4 id="addparentcurrentroot-data">addParent(currentRoot, data)</h4>
+<p>必填当前根 NodeRef 和带 ID 的新父 OrgNode；返回 void。包装根层级，非根参数被拒绝。普通节点改父级使用 moveNode。</p>
+<h4 id="addsiblingsnode-data-position">addSiblings(node, data, position?)</h4>
+<p>省略位置时追加；传入 <code>before</code> 或 <code>after</code>，可在目标或其家庭组前后按顺序批量插入。开启 <code>sortableSiblings</code> 后可拖到同级边缘或间隙排序；同时开启 <code>draggable</code> 时，拖到中央可更改上级。排序事件包含 <code>position</code>。</p>
+<p>必填锚点 NodeRef 和新兄弟 OrgNode[] 或 OrgNode[][]；返回 void。在相同父节点下追加分组；普通树根不能直接追加兄弟，需先增加父节点。</p>
+<h4 id="addchildrennode-data">addChildren(node, data)</h4>
+<p>必填父 NodeRef 和子 OrgNode[] 或 OrgNode[][]；返回 void。追加并展开父节点，所有新增 ID 必须在整张图中唯一。</p>
+<pre><code class="language-ts">chart.value?.addChildren('engineering', [{ id: 'design', name: 'Design' }])
+await nextTick()
+const element = chart.value?.getNode('design')
+</code></pre>
+<h4 id="removenodesnode">removeNodes(node)</h4>
+<p>必填 NodeRef；返回 void。删除该成员及其后代、取消相关请求并修复选择；不因同家庭而删除配偶。删除最后一个/普通树根节点会触发销毁清理。</p>
+<h4 id="movenodenode-target">moveNode(node, target)</h4>
+<p>两个必填 NodeRef：待移动成员和新父节点；返回 void。移动成员及其后代，保留周围配偶；根、自身、现父级、后代和 dropCriteria 拒绝都会抛错。成功后发出 node-drop 通知，不能用该事件取消移动。程序调用不要求 draggable 为 true。</p>
+<h4 id="loadchildrennode-loader">loadChildren(node, loader)</h4>
+<p>必填 NodeRef 和 <code>(copiedData: OrgNode, signal: AbortSignal) =&gt; Promise&lt;OrgNode[] | OrgNode[][]&gt;</code>；返回 <code>Promise&lt;boolean&gt;</code>。同节点请求去重，成功追加并发出 load。重复、过期或取消返回 false；其他失败发出 load-error 并拒绝 Promise，调用方仍需 catch。删除节点、替换数据或卸载取消关联请求；组件不会自动请求未知子节点。</p>
+<pre><code class="language-ts">async function loadTeam() {
+  try {
+    await chart.value?.loadChildren('engineering', async (node, signal) =&gt; {
+      const response = await fetch(`/api/children/${node.id}`, { signal })
+      if (!response.ok) throw new Error(`HTTP ${response.status}`)
+      return response.json()
+    })
+  } catch (error) { console.error(error) }
+}
+</code></pre>
+<h4 id="gethierarchyincludenodedata--false">getHierarchy(includeNodeData = false)</h4>
+<p>可选 boolean，默认 false。返回复制的 ID/children 层级；true 返回完整记录；家庭保持分组数组。包含已加载的隐藏/折叠后代。空图或缺少必要 ID 时返回错误字符串，持久化前检查 typeof，不会自动提交服务器。</p>
+<h4 id="getflatdatasource">getFlatDatasource()</h4>
+<p>无参数。返回深度优先的完整扁平记录副本，包含隐藏节点；重新计算 parent_id，根为 null，排除 children、level、内部 parentId。错误字符串同 getHierarchy。家庭导出 family_id 是本次快照的临时分组 ID；恢复家庭时先 flatToFamily，不能当普通单根扁平记录直接传入。</p>
+<h4 id="getnodenode">getNode(node)</h4>
+<p>必填 NodeRef；返回已注册 HTMLElement 或 null。未知节点抛 Error；null 表示已知记录的元素尚未注册。隐藏元素也可能返回，逻辑可见性用 getNodeState。</p>
+<h4 id="getnodestatenode-relation">getNodeState(node, relation?)</h4>
+<p>必填 NodeRef；可选 parent / children / siblings，不传时查询节点自身。返回 <code>{ exist: boolean, visible: boolean }</code>。visible 表示至少一个已加载关系节点逻辑可见，不代表出现在屏幕内或服务器存在未知数据。</p>
+<h4 id="getparentnode">getParent(node)</h4>
+<p>必填 NodeRef；返回父 HTMLElement 或 null。包含已加载但隐藏的父节点，根返回 null。</p>
+<h4 id="getchildrennode">getChildren(node)</h4>
+<p>必填 NodeRef；返回直接子 HTMLElement[]，包含已加载的隐藏节点，不递归。家庭中返回该成员拥有的孩子，不采用共享控制按钮的配偶回退。</p>
+<h4 id="getsiblingsnode">getSiblings(node)</h4>
+<p>必填 NodeRef；返回相同图表父节点下除自身外的成员 HTMLElement[]，包含隐藏成员，不等同于每家庭一个元素。</p>
+<h4 id="getrelatednodesnode-relation">getRelatedNodes(node, relation)</h4>
+<p>必填 NodeRef 及 parent / children / siblings。parent 返回 HTMLElement 或 null，其他返回 HTMLElement[]。是否可见另用 getNodeState 判断。</p>
+<h4 id="getpathnode">getPath(node)</h4>
+<p>必填 NodeRef；返回从根到该成员的复制 OrgNode[]，包含本节点和已隐藏祖先。用于汇报路径或面包屑。</p>
+<h4 id="hideparentnode">hideParent(node)</h4>
+<p>必填 NodeRef；返回 void。隐藏祖先卡片和沿途兄弟家庭，保留当前后代路径；不删除数据。</p>
+<h4 id="showparentnode">showParent(node)</h4>
+<p>必填 NodeRef；返回 void。仅恢复一层父家庭，不恢复隐藏的兄弟家庭。恢复所有祖先需沿路径多次调用，并非全部展开。</p>
+<h4 id="hidechildrennode">hideChildren(node)</h4>
+<p>必填 NodeRef；返回 void。折叠已加载的后代及其深层分支；再次展开只恢复直接子组，与原版导航一致。仅一方拥有孩子时配偶可操作共享控制。</p>
+<h4 id="showchildrennode">showChildren(node)</h4>
+<p>必填 NodeRef；返回 void。展开直接子组，保留更深层折叠，不会请求远程孩子。</p>
+<h4 id="hidesiblingsnode-direction">hideSiblings(node, direction?)</h4>
+<p>必填 NodeRef；可选 left / right，不传则两侧；返回 void。按逻辑兄弟顺序隐藏家庭组并折叠其后代，保留当前配偶组；横向布局时两侧会显示为上下。方法的方向参数不依赖 toggleSiblingsResp。</p>
+<h4 id="showsiblingsnode-direction">showSiblings(node, direction?)</h4>
+<p>与 hideSiblings 参数相同；返回 void。恢复指定一侧或两侧家庭，其后代保持折叠；直接父家庭若隐藏则一并恢复。不改变父子与配偶关系。</p>
+<h4 id="expandalldepth--999">expandAll(depth = 999)</h4>
+<p>可选非负整数，默认 999；返回 void。清除兄弟/祖先隐藏并展开到实际深度，0 全隐藏、1 仅根；非法值抛 RangeError。不请求远程节点，也不清除文本过滤。</p>
+<h4 id="collapseall">collapseAll()</h4>
+<p>无参数；返回 void。等同 expandAll(1)，只显示根，并重置嵌套展开状态。</p>
+<h4 id="filternodeskeyword">filterNodes(keyword)</h4>
+<p>必填字符串；返回 void。去除首尾空白后，不区分大小写匹配 nodeTitle 字段，显示命中及祖先路径/家庭成员；空白字符串关闭过滤。过滤时隐藏关系控制，不删除数据或丢失原折叠状态。</p>
+<h4 id="clearfilter">clearFilter()</h4>
+<p>无参数；返回 void。清空过滤词，恢复底层导航状态。过滤不影响快照内容。</p>
+<h4 id="setchartscalemultiplier-anchor">setChartScale(multiplier, anchor?)</h4>
+<p>必填正数相对倍率；可选滚动容器视口内 <code>{ x, y }</code>；返回 void。1.2 表示当前比例乘 1.2，并非绝对比例。无效/非正倍率忽略；结果限制在包含边界的上下限，锚点固定。Vue 调用不需要 DOM chart 参数。</p>
+<h4 id="getviewport">getViewport()</h4>
+<p>无参数；返回复制的 Viewport <code>{ x, y, scale }</code>，不是可直接修改的响应式状态。实时展示使用 pan/zoom 事件或 toolbar 插槽。</p>
+<h4 id="centeronnodenode">centerOnNode(node)</h4>
+<p>必填 NodeRef；返回 void。展开祖先路径，在下一次 Vue 更新后居中已测量节点；不会清空过滤，非匹配节点先 clearFilter。</p>
+<h4 id="resetview">resetView()</h4>
+<p>无参数；返回 void。重置平移、滚动及比例 1，比例仍受上下限约束；不重置数据、折叠、过滤或选择。</p>
+<h4 id="attachminimap">attachMinimap()</h4>
+<p>无参数；返回 OrgChartInstance。命令式启用小地图并覆盖同名 prop。正常应用状态优先使用绑定 minimap。</p>
+<h4 id="detachminimap">detachMinimap()</h4>
+<p>无参数；返回 OrgChartInstance。命令式关闭小地图，同样覆盖 minimap prop。</p>
+<h4 id="updateminimapforcerefresh--false">updateMinimap(forceRefresh = false)</h4>
+<p>可选 boolean，默认 false；返回 void。同步读取容器尺寸和滚动位置。预览几何本身是响应式的，该参数不额外重建节点；正常 Vue 更新和滚动自动刷新。</p>
+<h4 id="exportfilename-extension">export(filename?, extension?)</h4>
+<p>可选文件名及 png/pdf，默认使用 exportFilename/exportFileextension；返回 Promise&lt;HTMLCanvasElement 或 false&gt;。空图、忙碌、销毁返回 false；失败发出 export-error 并拒绝，成功/失败都清遮罩。捕获当前可见的完整逻辑布局，移除视口变换/控制按钮，不包含折叠后代。需要 catch；标记 data-export-ignore 可跳过插槽内元素。</p>
+<h4 id="exportpngcanvas-filename--orgchart">exportPNG(canvas, filename = 'OrgChart')</h4>
+<p>必填 HTMLCanvasElement，可选文件名默认 OrgChart；返回 <code>Promise&lt;void&gt;</code>。直接下载已有画布并回收 URL；不管理组件遮罩或发出组件导出事件，编码失败需自行捕获。</p>
+<h4 id="exportpdfcanvas-filename--orgchart-exportscale--1">exportPDF(canvas, filename = 'OrgChart', exportScale = 1)</h4>
+<p>必填画布，可选文件名和正有限倍数；返回 <code>Promise&lt;void&gt;</code>。无效倍数使用 1，PDF 尺寸为画布像素除以倍数。直接操作已有画布，不管理组件遮罩/事件。</p>
+<h3 id="插槽">插槽</h3>
+<pre><code class="language-vue">&lt;OrgChart :data="data"&gt;
+  &lt;template #node="{ nodeData, selected, expanded, loading }"&gt;
+    &lt;strong&gt;{{ nodeData.name }}&lt;/strong&gt;
+    &lt;small&gt;{{ nodeData.title }}&lt;/small&gt;
+  &lt;/template&gt;
+&lt;/OrgChart&gt;
+</code></pre>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>插槽</th>
+<th>参数与行为</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>node</code>、<code>default</code></td>
+<td><code>{ nodeData, node, selected, expanded, loading }</code>；node 为数据别名，其余三个状态为 boolean。同时提供时 node 优先；替换内容，不移除周围控制。</td>
+</tr>
+<tr>
+<td><code>toolbar</code></td>
+<td><code>{ chart, viewport }</code>；chart 是 OrgChartInstance，不是 ref 或 DOM 元素；viewport 为响应式状态。</td>
+</tr>
+<tr>
+<td><code>empty</code></td>
+<td>无作用域参数，未加载记录时显示。</td>
+</tr>
+</tbody>
+</table></div>
+<p>交互按钮用 @click.stop 避免选择节点。插槽中不要直接改结构数据，使用方法或替换绑定源。默认文本转义；HTML 模板自行净化；createNode 只用于明确的 DOM 扩展。</p>
+<h3 id="事件">事件</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Vue 事件</th>
+<th>载荷</th>
+<th>触发时机</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>node-click</code>、<code>select</code></td>
+<td>复制的 OrgNode</td>
+<td>节点激活/选择。</td>
+</tr>
+<tr>
+<td><code>deselect</code></td>
+<td>无</td>
+<td>点击画布空白处或按 Escape 取消选择。</td>
+</tr>
+<tr>
+<td><code>change</code>、<code>update:data</code>、<code>update:datasource</code></td>
+<td>完整层级副本或 null</td>
+<td>结构编辑，最后根删除时 null。</td>
+</tr>
+<tr>
+<td><code>init</code></td>
+<td>HTMLElement</td>
+<td>组件挂载或 init 的下一次 DOM 更新后。</td>
+</tr>
+<tr>
+<td><code>show</code>、<code>hide</code></td>
+<td><code>{ node, relation }</code></td>
+<td>父/子/兄弟可见性操作；node 为数据。</td>
+</tr>
+<tr>
+<td><code>node-drop</code></td>
+<td><code>{ draggedNode, dropZone }</code></td>
+<td>移动成功后，二者为数据快照，不是 DOM。</td>
+</tr>
+<tr>
+<td><code>load</code></td>
+<td><code>{ node, data }</code></td>
+<td>子请求成功插入。</td>
+</tr>
+<tr>
+<td><code>load-error</code></td>
+<td><code>{ node, error }</code></td>
+<td>非取消的请求失败，Promise 同时拒绝。</td>
+</tr>
+<tr>
+<td><code>pan</code>、<code>zoom</code></td>
+<td><code>{ x, y, scale }</code></td>
+<td>视口变化。</td>
+</tr>
+<tr>
+<td><code>export</code></td>
+<td><code>{ canvas, filename, extension }</code></td>
+<td>捕获及下载成功。</td>
+</tr>
+<tr>
+<td><code>export-error</code></td>
+<td><code>{ error }</code></td>
+<td>导出失败，Promise 仍需 catch。</td>
+</tr>
+</tbody>
+</table></div>
+<p>这些是 Vue emits，直接接收载荷，不读 event.detail，也不能 preventDefault 取消结构操作。v-model:data 对应 update:data，别名 v-model:datasource 对应 update:datasource；只绑定一个。组件发出自身快照后父级原样回传会保留导航状态；不同来源对象替换会重建模型。选择、过滤和视口变化不发结构更新。</p>
+<h3 id="使用技巧">使用技巧</h3>
+<h4 id="样式数据助手和类型">样式、数据助手和类型</h4>
+<p>组件设置高度，scoped 样式使用 :deep 访问内部节点。默认卡片宽度 <code>--oc-node-width</code> 为 130px，每行最小高度 <code>--oc-row-height</code> 为 20px，过渡时长 <code>--oc-duration</code> 为 300ms。连接线、背景和控件颜色随主题切换。尊重系统减少动画偏好。</p>
+<p><code>flatToTree(rows, nodeId = 'id')</code> 返回 OrgNode 或 null；<code>ulToTree(element, nodeId = 'id')</code> 返回 OrgNode 或 null；<code>flatToFamily(rows, nodeId = 'id')</code> 返回 OrgNode[][]。从包直接导入，而非通过 ref 调用。转换不修改输入；普通扁平表是单根，家庭表需要 family_id。</p>
+<p>公开类型包括 OrgChartInstance、ChartOptions、OrgNode、Datasource、NodeRef、NodeId、Direction、Relation、NodeState、Viewport、Icons、ChartEvent。Datasource 可为对象、普通/家庭数组、UL 或 null。使用 type import 给应用函数声明类型。完整英文参考见 <a href="../index.html#methods">README</a>。</p>
+<h4 id="如何恢复视口">如何恢复视口？</h4>
+<p>图表平移或缩放后找不到时，调用 <code>chart.value?.resetView()</code> 恢复初始视口；要定位到特定节点，用 <code>centerOnNode(id)</code>。</p>
+<h2 id="浏览器兼容性检查">浏览器兼容性检查</h2>
+<p>请使用支持 <code>ResizeObserver</code> 和 Pointer Events 的现代 Chrome、Edge、Firefox 或 Safari。IE 不受支持。自动化浏览器测试覆盖桌面 Chromium 和移动端 Chromium 模拟环境。</p>
+</article></main>
+  </div>
+</body>
+</html>
